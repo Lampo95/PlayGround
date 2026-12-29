@@ -136,24 +136,96 @@ const innInterior=interiors[0].room;
 
 function humanoid(color=0x7f8c74,armor=0x62675f,enemy=false) {
   const g=new THREE.Group();
-  const skin=std(enemy?0x74736b:0xcdb08a,.9);
-  const cloth=std(color,.92);
-  const metal=std(armor,.48,.45);
+  const skin=std(enemy?0x74736b:0xcdb08a,.92);
+  const cloth=std(color,.88);
+  const clothDark=std(enemy?0x343936:0x4a5149,.95);
+  const metal=std(armor,.38,.62);
+  const metalDark=std(enemy?0x303638:0x4a504e,.46,.58);
+  const leather=std(enemy?0x382d25:0x654b36,.86,.05);
+  const gold=std(0xd7b56f,.42,.48);
   g.userData.parts={};
-  function limb(w,h,d,px,py,pz,mat) {
-    const q=new THREE.Group(); const c=mesh(new THREE.CapsuleGeometry(w,h,5,8),mat,[0,-h/2,0],q);
-    c.castShadow=true; q.position.set(px,py,pz); g.add(q); return q;
+
+  function limb(w,h,d,px,py,pz,mat,segments=6) {
+    const q=new THREE.Group();
+    const c=mesh(new THREE.CapsuleGeometry(w,h,segments,8),mat,[0,-h/2,0],q);
+    c.castShadow=true; c.receiveShadow=true;
+    q.position.set(px,py,pz); g.add(q); return q;
   }
-  const torso=mesh(new THREE.BoxGeometry(1.35,1.8,.72),cloth,[0,2.7,0],g); g.userData.parts.torso=torso;
-  mesh(new THREE.BoxGeometry(1.48,1.35,.78),metal,[0,2.92,.04],g);
-  mesh(new THREE.SphereGeometry(.48,14,10),skin,[0,4.18,0],g);
-  mesh(new THREE.SphereGeometry(.52,12,8,0,Math.PI*2,0,Math.PI*.47),metal,[0,4.44,0],g);
+
+  // Anatomia a volumi semplici, con spalle, tronco sagomato e bacino.
+  mesh(new THREE.BoxGeometry(1.18,1.62,.66),cloth,[0,2.72,0],g);
+  mesh(new THREE.BoxGeometry(.92,.32,.72),clothDark,[0,1.94,.02],g);
+  mesh(new THREE.BoxGeometry(.96,.46,.74),leather,[0,1.72,.02],g);
+  mesh(new THREE.BoxGeometry(.54,.08,.77),metalDark,[0,1.73,.03],g);
+  mesh(new THREE.BoxGeometry(.16,.16,.82),gold,[0,1.73,.42],g);
+
+  // Cotta superiore, apertura centrale, cuciture e placca toracica.
+  mesh(new THREE.BoxGeometry(1.42,1.28,.78),metal,[0,3.05,.03],g);
+  mesh(new THREE.BoxGeometry(.08,1.16,.8),metalDark,[0,3.05,.45],g);
+  mesh(new THREE.BoxGeometry(.18,.10,.82),gold,[-.42,3.55,.43],g);
+  mesh(new THREE.BoxGeometry(.18,.10,.82),gold,[.42,3.55,.43],g);
+  for(const x of [-.46,.46]){
+    mesh(new THREE.BoxGeometry(.05,.92,.04),metalDark,[x,3.02,.46],g);
+  }
+
+  // Mantello corto con bordo frangiato e fibbia sul petto.
+  if(!enemy){
+    mesh(new THREE.CylinderGeometry(.86,.62,1.35,8,1,true),clothDark,[0,2.86,-.49],g).rotation.y=Math.PI/8;
+    mesh(new THREE.BoxGeometry(.18,.18,.08),gold,[.58,3.28,.48],g);
+    mesh(new THREE.BoxGeometry(.08,.36,.1),cloth,[.58,3.11,.48],g);
+  }else{
+    mesh(new THREE.ConeGeometry(.82,1.25,7),clothDark,[0,2.25,-.48],g);
+  }
+
+  // Testa schematica: cranio, mascella, orecchie, naso e sopracciglia.
+  mesh(new THREE.SphereGeometry(.48,12,8),skin,[0,4.18,0],g);
+  mesh(new THREE.BoxGeometry(.56,.34,.35),skin,[0,4.00,.35],g);
+  mesh(new THREE.BoxGeometry(.08,.12,.09),skin,[-.52,4.16,.03],g);
+  mesh(new THREE.BoxGeometry(.08,.12,.09),skin,[.52,4.16,.03],g);
+  mesh(new THREE.BoxGeometry(.13,.08,.12),skin,[0,4.09,.47],g);
+
+  // Capelli/cappuccio distintivi e ombre facciali basse.
+  if(enemy){
+    mesh(new THREE.SphereGeometry(.53,10,7,0,Math.PI*2,0,Math.PI*.46),clothDark,[0,4.45,-.02],g);
+    mesh(new THREE.BoxGeometry(.78,.18,.16),clothDark,[0,4.20,.39],g);
+  }else{
+    mesh(new THREE.SphereGeometry(.51,10,7,0,Math.PI*2,0,Math.PI*.48),std(enemy?0x343936:0x4a3d32,.96),[0,4.48,0],g);
+    mesh(new THREE.BoxGeometry(.64,.12,.48),std(enemy?0x343936:0x4a3d32,.96),[0,4.35,-.22],g);
+  }
+  const eyeMat=std(enemy?0xb66a55:0x17201f,.35);
+  mesh(new THREE.BoxGeometry(.11,.055,.025),eyeMat,[-.17,4.22,.455],g);
+  mesh(new THREE.BoxGeometry(.11,.055,.025),eyeMat,[.17,4.22,.455],g);
+  mesh(new THREE.BoxGeometry(.14,.035,.025),clothDark,[-.17,4.30,.45],g);
+  mesh(new THREE.BoxGeometry(.14,.035,.025),clothDark,[.17,4.30,.45],g);
+
+  // Spallacci, bracciali, guanti e dettagli degli avambracci.
   g.userData.parts.leftArm=limb(.16,1.18,.18,-.86,3.18,0,cloth);
   g.userData.parts.rightArm=limb(.16,1.18,.18,.86,3.18,0,cloth);
-  g.userData.parts.leftLeg=limb(.21,1.38,.23,-.35,1.76,0,std(enemy?0x494f49:0x3f4a41));
-  g.userData.parts.rightLeg=limb(.21,1.38,.23,.35,1.76,0,std(enemy?0x494f49:0x3f4a41));
-  const sword=mesh(new THREE.BoxGeometry(.09,1.5,.055),std(0xd1d3c2,.28,.72),[.5,-.58,-.08],g.userData.parts.rightArm);
-  g.userData.weapon=sword;
+  mesh(new THREE.BoxGeometry(.48,.28,.50),metal,[-1.02,3.55,.02],g);
+  mesh(new THREE.BoxGeometry(.48,.28,.50),metal,[1.02,3.55,.02],g);
+  mesh(new THREE.SphereGeometry(.20,8,6),leather,[-.86,2.38,.02],g);
+  mesh(new THREE.SphereGeometry(.20,8,6),leather,[.86,2.38,.02],g);
+  mesh(new THREE.BoxGeometry(.30,.10,.38),metalDark,[-.86,2.72,.03],g);
+  mesh(new THREE.BoxGeometry(.30,.10,.38),metalDark,[.86,2.72,.03],g);
+
+  // Gambe, ginocchiere, stivali e borchie.
+  g.userData.parts.leftLeg=limb(.21,1.38,.23,-.35,1.76,0,std(enemy?0x494f49:0x343e39));
+  g.userData.parts.rightLeg=limb(.21,1.38,.23,.35,1.76,0,std(enemy?0x494f49:0x343e39));
+  for(const x of [-.35,.35]){
+    mesh(new THREE.BoxGeometry(.42,.30,.28),leather,[x,1.05,.02],g);
+    mesh(new THREE.BoxGeometry(.46,.18,.52),leather,[x,.32,.12],g);
+    mesh(new THREE.BoxGeometry(.44,.12,.18),metalDark,[x,1.05,.19],g);
+  }
+
+  // Lama con impugnatura, elsa incrociata e gemma scura.
+  const swordGroup=new THREE.Group();
+  mesh(new THREE.BoxGeometry(.09,1.5,.055),std(0xd1d3c2,.22,.78),[0,-.58,-.08],swordGroup);
+  mesh(new THREE.BoxGeometry(.34,.09,.10),gold,[0,.10,-.08],swordGroup);
+  mesh(new THREE.CylinderGeometry(.065,.065,.28,8),leather,[0,.27,-.08],swordGroup).rotation.z=Math.PI/2;
+  mesh(new THREE.OctahedronGeometry(.09),std(enemy?0x7b4d43:0x91aaa0,.2,.32),[0,.42,-.08],swordGroup);
+  swordGroup.position.set(.48,-.10,-.10);
+  g.userData.parts.rightArm.add(swordGroup);
+  g.userData.weapon=swordGroup;
   return g;
 }
 
@@ -168,9 +240,10 @@ addNpc(-18,-7,0xb58b9e,'Sella la cartografa');
 
 const enemies=[];
 for(let i=0;i<12;i++){
-  const e=humanoid(i%3?0x535b53:0x684c43,0x4d5050,true);
+  const e=humanoid(i%3?0x535b53:0x684c43,i%4===0?0x5a5150:0x3f4644,true);
   e.position.set((Math.random()-.5)*140,0,(Math.random()-.5)*140);
   e.userData.hp=3; e.userData.phase=Math.random()*6;
+  e.scale.setScalar(.94+((i%3)*.06));
   scene.add(e); enemies.push(e);
 }
 
