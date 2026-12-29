@@ -7,51 +7,285 @@
 <aside class="sidebar rightpanel"><section class="panel"><div class="panel-head"><span>VOCI DI RIVAQUIETA</span><span class="eyebrow">✧</span></div><div class="npc-row"><div class="npc-icon">♟</div><div><div class="npc-name">Maera Voss</div><div class="npc-desc">Locandiera · cerca te</div></div><i class="npc-state"></i></div><div class="npc-row"><div class="npc-icon">♜</div><div><div class="npc-name">Aldo, il mugnaio</div><div class="npc-desc">Mulino · provviste rubate</div></div><i class="npc-state"></i></div><div class="npc-row"><div class="npc-icon">♙</div><div><div class="npc-name">Guardia Elian</div><div class="npc-desc">Pattuglia il ponte</div></div><i class="npc-state" style="background:#daa35b;box-shadow:0 0 6px #daa35b"></i></div><div class="section-label">ULTIME NOTIZIE</div><div class="event"><time>ALBA · RIVAQUIETA</time>«La campana ha suonato. Ma la torre è vuota da un secolo.»</div><div class="event"><time>IERI SERA · PORTO VECCHIO</time>Due viaggiatori non sono tornati dal sentiero delle rovine.</div><div class="section-label">BORSA DA VIAGGIO</div><div class="inventory"><div class="slot" title="Spada del viandante">⚔<small>1</small></div><div class="slot" title="Pozione di cura">⚗<small id="potion-count">2</small></div><div class="slot" title="Runa spezzata">◈<small id="rune-count">0</small></div><div class="slot" title="Reliquie">▧<small>0</small></div></div><div class="world-msg">La pioggia porta con sé voci da un altro tempo. La campana sommersa ti sta chiamando.</div></section></aside></main><footer class="footer"><span>ALPHA GIOCABILE <strong>·</strong> SALVATAGGIO AUTOMATICO</span><div class="footer-right"><span>◆ UN MONDO CHE RESPIRA</span><span>V 0.1.4</span></div></footer></div>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-const canvas=document.getElementById('game');
-const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;
-const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x91a18d,.008);const camera=new THREE.PerspectiveCamera(48,.1,.1,500);
-const hemi=new THREE.HemisphereLight(0xbad8e0,0x4b4433,1.1);scene.add(hemi);const sun=new THREE.DirectionalLight(0xffdfaa,2.4);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-90,right:90,top:90,bottom:-90,near:.1,far:260});scene.add(sun);
-function mat(color,rough=.85,metal=0){return new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal})}
-const ground=new THREE.Mesh(new THREE.PlaneGeometry(300,300,30,30),mat(0x68765a,.98));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
-// procedural terrain patches
-for(let i=0;i<90;i++){const r=2+Math.random()*5,x=(Math.random()-.5)*270,z=(Math.random()-.5)*270;const patch=new THREE.Mesh(new THREE.CircleGeometry(r,10),mat(i%3?0x74835f:0x596a50,.95));patch.rotation.x=-Math.PI/2;patch.position.set(x,.035,z);patch.receiveShadow=true;scene.add(patch)}
-// road
-for(let i=-70;i<75;i+=6){const road=new THREE.Mesh(new THREE.BoxGeometry(6,.06,7),mat(0x82775d));road.position.set(i,.06,-10+Math.sin(i*.09)*15);road.receiveShadow=true;scene.add(road)}
-const lake=new THREE.Mesh(new THREE.CircleGeometry(38,48),new THREE.MeshStandardMaterial({color:0x3d6266,roughness:.18,metalness:.28}));lake.rotation.x=-Math.PI/2;lake.position.set(-82,.04,-88);scene.add(lake);
-function box(w,h,d,m,x,y,z){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;scene.add(o);return o}
-function tree(x,z,s=1){const g=new THREE.Group();const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.28*s,.48*s,2.8*s,7),mat(0x4d3928));trunk.position.y=1.4*s;trunk.castShadow=true;g.add(trunk);for(let i=0;i<3;i++){const c=new THREE.Mesh(new THREE.ConeGeometry((2.1-i*.38)*s,2.5*s,8),mat(i?0x49633d:0x355135));c.position.y=(2.5+i*1.15)*s;c.castShadow=true;g.add(c)}g.position.set(x,0,z);scene.add(g)}
-for(let i=0;i<130;i++){const x=(Math.random()-.5)*270,z=(Math.random()-.5)*270;if(Math.hypot(x,z)<25||(x<-48&&z<-58))continue;tree(x,z,.65+Math.random()*.55)}
-function house(x,z,w=9,d=7,h=5){box(w,h,d,mat(0x75684d),x,h/2,z);const roof=new THREE.Mesh(new THREE.ConeGeometry(Math.max(w,d)*.75,3,4),mat(0x55392f));roof.position.set(x,h+1,z);roof.rotation.y=Math.PI/4;roof.castShadow=true;scene.add(roof);for(let i=-1;i<=1;i+=2)box(.9,1.4,.05,mat(0xc7a55c,.5),x+i*w*.25,h*.58,z+d*.501)}
-house(-5,-8);house(12,-15,10,8,6);house(25,-3,9,7,5);house(-19,-18,7,8,5);house(34,-21,11,8,6);
-// humanoid rig
-function humanoid(color=0x8c9a78,armor=0x59645c,enemy=false){const g=new THREE.Group();const skin=mat(enemy?0x778276:0xd1af82,.9);const cloth=mat(color,.9);const metal=mat(armor,.48,.45);function limb(w,h,d,px,py,pz,m){const q=new THREE.Group(),mesh=new THREE.Mesh(new THREE.CapsuleGeometry(w,h,4,7),m);mesh.position.y=-h/2;mesh.castShadow=true;q.add(mesh);q.position.set(px,py,pz);g.add(q);return q}g.userData.parts={};g.userData.parts.torso=new THREE.Mesh(new THREE.BoxGeometry(1.25,1.75,.65),cloth);g.userData.parts.torso.position.y=2.65;g.userData.parts.torso.castShadow=true;g.add(g.userData.parts.torso);g.userData.parts.armor=new THREE.Mesh(new THREE.BoxGeometry(1.38,1.35,.72),metal);g.userData.parts.armor.position.set(0,2.9,.04);g.userData.parts.armor.castShadow=true;g.add(g.userData.parts.armor);const head=new THREE.Mesh(new THREE.SphereGeometry(.48,14,10),skin);head.position.y=4.15;head.castShadow=true;g.add(head);const helm=new THREE.Mesh(new THREE.SphereGeometry(.51,12,8,0,Math.PI*2,0,Math.PI*.47),metal);helm.position.y=4.42;helm.castShadow=true;g.add(helm);g.userData.parts.leftArm=limb(.16,1.15,.18,-.82,3.15,0,cloth);g.userData.parts.rightArm=limb(.16,1.15,.18,.82,3.15,0,cloth);g.userData.parts.leftLeg=limb(.21,1.35,.22,-.34,1.75,0,mat(enemy?0x4b514a:0x3f4c43));g.userData.parts.rightLeg=limb(.21,1.35,.22,.34,1.75,0,mat(enemy?0x4b514a:0x3f4c43));const sword=new THREE.Mesh(new THREE.BoxGeometry(.09,1.45,.05),mat(0xd6d8c5,.28,.75));sword.position.set(.48,-.45,-.08);sword.rotation.z=-.12;g.userData.parts.rightArm.add(sword);g.userData.weapon=sword;return g}
-const player=humanoid(0x7d8e72,0x637268);player.position.set(0,0,18);scene.add(player);
-const npcs=[];function addNpc(x,z,color,name){const n=humanoid(color,0x718078);n.position.set(x,0,z);n.userData.name=name;n.userData.phase=Math.random()*6;scene.add(n);npcs.push(n);return n}
-addNpc(-8,-13,0xb99a72,'Maera Voss');addNpc(10,-17,0x9ab184,'Aldo il mugnaio');addNpc(25,-5,0x879cad,'Guardia Elian');addNpc(-18,-7,0xb58b9e,'Sella la cartografa');
-const enemies=[];for(let i=0;i<10;i++){const e=humanoid(i%3?0x5a6458:0x6a4f46,0x4d5050,true);e.position.set((Math.random()-.5)*140,0,(Math.random()-.5)*140);e.userData.hp=3;e.userData.phase=Math.random()*6;scene.add(e);enemies.push(e)}
-const keys={},state={hp:100,maxHp:100,stamina:100,gold:42,potions:2,runes:0,clock:520,chapter:0,xp:0,level:1};let dialogue=false,attacking=0,last=performance.now(),cameraMode=2,saveTimer=0;
+
+const canvas = document.getElementById('game');
+const renderer = new THREE.WebGLRenderer({canvas, antialias:false, powerPreference:'high-performance'});
+renderer.setPixelRatio(1);
+canvas.style.imageRendering = 'pixelated';
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x7e918a, 0.009);
+const camera = new THREE.PerspectiveCamera(52, 1, 0.1, 520);
+
+const hemi = new THREE.HemisphereLight(0xaed1d2, 0x3b3429, 1.15);
+scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xffdda4, 2.2);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, {left:-110,right:110,top:110,bottom:-110,near:1,far:280});
+scene.add(sun);
+
+const std = (color, rough=.8, metal=0) => new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal});
+
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(320,320), std(0x596653,.98));
+ground.rotation.x = -Math.PI/2;
+ground.receiveShadow = true;
+ground.position.y = 0;
+scene.add(ground);
+
+function mesh(geometry, material, position=[0,0,0], parent=scene) {
+  const m = new THREE.Mesh(geometry, material);
+  m.position.set(...position); m.castShadow=true; m.receiveShadow=true;
+  parent.add(m); return m;
+}
+
+// Original low-detail procedural stone paving and rain-dark streets.
+for(let i=-72;i<=72;i+=6){
+  const m=mesh(new THREE.BoxGeometry(6,.06,7),std(0x6a6b5d,.7),[i,.05,-8+Math.sin(i*.08)*11]);
+  m.receiveShadow=true;
+}
+for(let i=-138;i<=138;i+=12){
+  mesh(new THREE.BoxGeometry(3,.09,90),std((i/12)%2?0x555a52:0x606158,.8),[i,.035,28]);
+}
+
+const lake = mesh(new THREE.CircleGeometry(44,48), new THREE.MeshStandardMaterial({color:0x314e51,roughness:.12,metalness:.3}),[-108,.055,-102]);
+lake.rotation.x=-Math.PI/2;
+
+function createTree(x,z,s=1) {
+  const g=new THREE.Group();
+  mesh(new THREE.CylinderGeometry(.28*s,.48*s,3*s,7),std(0x49372a),[0,1.5*s,0],g);
+  for(let i=0;i<3;i++) mesh(new THREE.ConeGeometry((2.2-i*.42)*s,2.4*s,8),std(i?0x40573c:0x314936),[0,(2.7+i*1.05)*s,0],g);
+  g.position.set(x,0,z); scene.add(g);
+}
+for(let i=0;i<145;i++){
+  const x=(Math.random()-.5)*300,z=(Math.random()-.5)*300;
+  if(Math.hypot(x,z)<38 || (x<-65&&z<-65)) continue;
+  createTree(x,z,.65+Math.random()*0.65);
+}
+
+const buildings=[];
+const buildingSolids=[];
+const doors=[];
+const bedObjects=[];
+
+function addBuilding(x,z,w=12,d=9,h=8,name='Abitazione') {
+  const g=new THREE.Group();
+  const wall=std(0x77715f,.92);
+  const timber=std(0x4b3a2d,.9);
+  const roof=std(0x4b514a,.72);
+
+  mesh(new THREE.BoxGeometry(w,h,d),wall,[0,h/2,0],g);
+  mesh(new THREE.BoxGeometry(w+.7,.7,d+.7),roof,[0,h+.15,0],g);
+
+  // timber frame and window details
+  for(const sx of [-w*.38,0,w*.38]) mesh(new THREE.BoxGeometry(.28,h,.25),timber,[sx,h/2,d/2+.03],g);
+  mesh(new THREE.BoxGeometry(w*.86,.28,.25),timber,[0,h*.72,d/2+.03],g);
+  for(const sx of [-w*.28,w*.28]) {
+    mesh(new THREE.BoxGeometry(1.7,1.8,.09),std(0x9ab0a4,.25,.12),[sx,h*.55,d/2+.15],g);
+    mesh(new THREE.BoxGeometry(.12,1.9,.12),timber,[sx,h*.55,d/2+.21],g);
+  }
+
+  // doorway is the solid building entrance marker
+  const door=mesh(new THREE.BoxGeometry(2.1,3.2,.16),std(0x5a3d2d,.8),[0,1.6,d/2+.12],g);
+  door.userData={interactive:true,type:'door',building:name};
+
+  g.position.set(x,0,z); g.rotation.y=0;
+  scene.add(g); buildings.push(g); doors.push(door);
+  buildingSolids.push({x,z,halfW:w/2,halfD:d/2,rotation:0,name,door,group:g,width:w,depth:d,height:h});
+  return g;
+}
+
+const inn=addBuilding(-8,-12,14,10,9,'Locanda del Cigno');
+addBuilding(15,-14,12,9,7,'Casa del Mugnaio');
+addBuilding(28,-3,13,10,8,'Casa della Guardia');
+addBuilding(-22,-20,11,9,7,'Cartografia Selene');
+addBuilding(38,-23,15,11,9,'Casa della Vedetta');
+
+function createBed(x,z,rotation=0,parent=scene) {
+  const g=new THREE.Group();
+  mesh(new THREE.BoxGeometry(3.4,.55,6),std(0x4b4438,.95),[0,.55,0],g);
+  mesh(new THREE.BoxGeometry(3.3,.35,5.8),std(0x9a8f75,.95),[0,.95,0],g);
+  mesh(new THREE.BoxGeometry(1.2,.4,1.1),std(0xb7af9b,.9),[0,1.32,-2.05],g);
+  for(const sx of [-1.7,1.7]) mesh(new THREE.BoxGeometry(.25,1.7,6.1),std(0x44352a,.9),[sx,.85,0],g);
+  g.position.set(x,0,z); g.rotation.y=rotation;
+  g.userData={interactive:true,type:'bed'};
+  parent.add(g); bedObjects.push(g); return g;
+}
+
+// Each building has its own furnished, explorable room and a usable save bed.
+const interiors=[];
+for(const building of buildingSolids){
+  const room=new THREE.Group();room.position.set(building.x,0,building.z);room.visible=false;scene.add(room);
+  const w=building.width-.45,d=building.depth-.45,h=Math.max(5,building.height-1);
+  const stone=std(0x625b4b,.96),wood=std(0x4c3b2d,.9);
+  mesh(new THREE.BoxGeometry(w,.14,d),std(0x50483b,.96),[0,.07,0],room);
+  mesh(new THREE.BoxGeometry(.3,h,d),stone,[-w/2,h/2,0],room);
+  mesh(new THREE.BoxGeometry(.3,h,d),stone,[w/2,h/2,0],room);
+  mesh(new THREE.BoxGeometry(w,h,.3),stone,[0,h/2,-d/2],room);
+  mesh(new THREE.BoxGeometry(w,h,.3),stone,[0,h/2,d/2],room);
+  createBed(w*.22,-d*.22,0,room);
+  mesh(new THREE.BoxGeometry(1.1,1.8,.7),wood,[-w*.25,.9,-d*.15],room);
+  const lamp=mesh(new THREE.SphereGeometry(.28,10,7),std(0xe6aa5f,.25),[0,h*.72,0],room);
+  lamp.add(new THREE.PointLight(0xffb36a,2.1,Math.max(w,d)*1.6));
+  interiors.push({room,building});
+}
+const innInterior=interiors[0].room;
+
+function humanoid(color=0x7f8c74,armor=0x62675f,enemy=false) {
+  const g=new THREE.Group();
+  const skin=std(enemy?0x74736b:0xcdb08a,.9);
+  const cloth=std(color,.92);
+  const metal=std(armor,.48,.45);
+  g.userData.parts={};
+  function limb(w,h,d,px,py,pz,mat) {
+    const q=new THREE.Group(); const c=mesh(new THREE.CapsuleGeometry(w,h,5,8),mat,[0,-h/2,0],q);
+    c.castShadow=true; q.position.set(px,py,pz); g.add(q); return q;
+  }
+  const torso=mesh(new THREE.BoxGeometry(1.35,1.8,.72),cloth,[0,2.7,0],g); g.userData.parts.torso=torso;
+  mesh(new THREE.BoxGeometry(1.48,1.35,.78),metal,[0,2.92,.04],g);
+  mesh(new THREE.SphereGeometry(.48,14,10),skin,[0,4.18,0],g);
+  mesh(new THREE.SphereGeometry(.52,12,8,0,Math.PI*2,0,Math.PI*.47),metal,[0,4.44,0],g);
+  g.userData.parts.leftArm=limb(.16,1.18,.18,-.86,3.18,0,cloth);
+  g.userData.parts.rightArm=limb(.16,1.18,.18,.86,3.18,0,cloth);
+  g.userData.parts.leftLeg=limb(.21,1.38,.23,-.35,1.76,0,std(enemy?0x494f49:0x3f4a41));
+  g.userData.parts.rightLeg=limb(.21,1.38,.23,.35,1.76,0,std(enemy?0x494f49:0x3f4a41));
+  const sword=mesh(new THREE.BoxGeometry(.09,1.5,.055),std(0xd1d3c2,.28,.72),[.5,-.58,-.08],g.userData.parts.rightArm);
+  g.userData.weapon=sword;
+  return g;
+}
+
+const player=humanoid(0x7d8e72,0x637268); player.position.set(0,0,18); scene.add(player);
+
+const npcs=[];
+function addNpc(x,z,color,name){const n=humanoid(color,0x718078);n.position.set(x,0,z);n.userData.name=name;n.userData.phase=Math.random()*6;scene.add(n);npcs.push(n);return n}
+addNpc(-8,-13,0xb99a72,'Maera Voss');
+addNpc(12,-17,0x9ab184,'Aldo il mugnaio');
+addNpc(25,-5,0x879cad,'Guardia Elian');
+addNpc(-18,-7,0xb58b9e,'Sella la cartografa');
+
+const enemies=[];
+for(let i=0;i<12;i++){
+  const e=humanoid(i%3?0x535b53:0x684c43,0x4d5050,true);
+  e.position.set((Math.random()-.5)*140,0,(Math.random()-.5)*140);
+  e.userData.hp=3; e.userData.phase=Math.random()*6;
+  scene.add(e); enemies.push(e);
+}
+
+const keys={}, state={hp:100,maxHp:100,stamina:100,gold:42,potions:2,runes:0,clock:520,chapter:0,xp:0,level:1};
+let dialogue=false,attacking=0,last=performance.now(),cameraMode=2,saveTimer=0,inside=false,activeInterior=null;
+
 function notify(text){const el=document.getElementById('toast');el.textContent=text;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),2600)}
 function closeDialogue(){document.getElementById('dialogue').classList.remove('open');dialogue=false}
-function interact(){if(dialogue){closeDialogue();return}let n=null,d=7;for(const q of npcs){const v=q.position.distanceTo(player.position);if(v<d){d=v;n=q}}if(n){dialogue=true;document.getElementById('dialogue').classList.add('open');document.getElementById('dialogue-name').textContent=n.userData.name.toUpperCase();document.getElementById('dialogue-text').textContent=n.userData.name==='Maera Voss'?'La campana è tornata a suonare dal lago. Trova Sella al ponte: conosce il sigillo sepolto.':'Il sentiero cambia dopo il tramonto. Porta una lanterna e tieni la lama pronta.';if(n.userData.name==='Maera Voss'&&state.chapter===0){state.chapter=1;document.getElementById('objective').innerHTML='<span class="pin">◆</span><b>Trova Sella</b> presso il ponte vecchio.';notify('Nuovo obiettivo: trova Sella')}}else notify('Non c’è nulla con cui interagire qui.')}
-function attack(){if(attacking>0||state.stamina<12)return;state.stamina-=12;attacking=.32;let target=null,d=5;for(const e of enemies){if(e.userData.hp<=0)continue;const v=e.position.distanceTo(player.position);if(v<d){d=v;target=e}}if(target){target.userData.hp--;target.position.add(target.position.clone().sub(player.position).normalize().multiplyScalar(.9));if(target.userData.hp<=0){target.visible=false;state.gold+=12;state.xp+=20;notify('Nemico sconfitto · +12 corone · +20 XP')}else notify('Colpo a segno')}updateHUD()}
+function saveGame(){localStorage.setItem('velaria-3d-save',JSON.stringify({state,player:{x:player.position.x,y:player.position.y,z:player.position.z,inside,interior:inside?buildingSolids.indexOf(activeInterior.building):-1}}));notify('Gioco salvato · riposo al tuo letto')}
+
+function interact(){
+  if(dialogue){closeDialogue();return}
+  if(inside&&activeInterior){
+    const bed=bedObjects.find(b=>b.parent===activeInterior.room&&b.getWorldPosition(new THREE.Vector3()).distanceTo(player.position)<4);
+    if(bed){state.hp=state.maxHp;state.clock=(state.clock+360)%1440;saveGame();updateHUD();return}
+    const b=activeInterior.building;
+    if(b.door.getWorldPosition(new THREE.Vector3()).distanceTo(player.position)<4.5){
+      activeInterior.room.visible=false;b.group.visible=true;inside=false;activeInterior=null;
+      player.position.set(b.x,0,b.z+b.depth/2+2.2);notify('Sei tornato all’esterno');return;
+    }
+  }else{
+    let nearestDoor=null,doorDistance=4.5;
+    for(const b of buildingSolids){const d=b.door.getWorldPosition(new THREE.Vector3()).distanceTo(player.position);if(d<doorDistance){doorDistance=d;nearestDoor=b}}
+    if(nearestDoor){
+      activeInterior=interiors.find(i=>i.building===nearestDoor);inside=true;nearestDoor.group.visible=false;activeInterior.room.visible=true;
+      player.position.set(nearestDoor.x,0,nearestDoor.z+nearestDoor.depth/2-2.1);
+      notify('Entrato: '+nearestDoor.name+' · trova il letto per riposare e salvare');return;
+    }
+    let nearestNpc=null,npcDistance=7;
+    for(const n of npcs){const d=n.position.distanceTo(player.position);if(d<npcDistance){npcDistance=d;nearestNpc=n}}
+    if(nearestNpc){
+      dialogue=true; document.getElementById('dialogue').classList.add('open');
+      document.getElementById('dialogue-name').textContent=nearestNpc.userData.name.toUpperCase();
+      document.getElementById('dialogue-text').textContent=nearestNpc.userData.name==='Maera Voss'?'La campana è tornata a suonare dal lago. Trova Sella al ponte: conosce il sigillo sepolto.':'Il sentiero cambia dopo il tramonto. Porta una lanterna e tieni la lama pronta.';
+      if(nearestNpc.userData.name==='Maera Voss'&&state.chapter===0){state.chapter=1;document.getElementById('objective').innerHTML='<span class="pin">◆</span><b>Trova Sella</b> presso il ponte vecchio.';notify('Nuovo obiettivo: trova Sella')}
+      return;
+    }
+  }
+  notify('Avvicinati a una porta, a un abitante o a un letto.')
+}
+
+function resolveBuildingCollision(){
+  if(inside&&activeInterior){
+    const b=activeInterior.building;
+    player.position.x=Math.max(b.x-b.halfW+1,Math.min(b.x+b.halfW-1,player.position.x));
+    player.position.z=Math.max(b.z-b.halfD+1,Math.min(b.z+b.halfD-1,player.position.z));
+    return;
+  }
+  for(const b of buildingSolids){
+    if(!b.group.visible)continue;
+    const lx=player.position.x-b.x,lz=player.position.z-b.z;
+    if(Math.abs(lx)<b.halfW+.55&&Math.abs(lz)<b.halfD+.55){
+      const px=b.halfW+.6-Math.abs(lx),pz=b.halfD+.6-Math.abs(lz);
+      if(px<pz)player.position.x=b.x+Math.sign(lx||1)*(b.halfW+.6);
+      else player.position.z=b.z+Math.sign(lz||1)*(b.halfD+.6);
+    }
+  }
+}
+
+function attack(){if(attacking>0||state.stamina<12)return;state.stamina-=12;attacking=.32;let target=null,d=5;
+for(const e of enemies){if(e.userData.hp<=0)continue;const v=e.position.distanceTo(player.position);if(v<d){d=v;target=e}}
+if(target){target.userData.hp--;target.position.add(target.position.clone().sub(player.position).normalize().multiplyScalar(.9));if(target.userData.hp<=0){target.visible=false;state.gold+=12;state.xp+=20;notify('Nemico sconfitto · +12 corone · +20 PE')}else notify('Colpo a segno')}updateHUD()}
 function potion(){if(state.potions>0&&state.hp<state.maxHp){state.potions--;state.hp=Math.min(state.maxHp,state.hp+45);updateHUD();notify('Pozione usata · +45 vigore')}}
 function cycleCamera(){cameraMode=(cameraMode+1)%3;notify(['Prima persona','Terza ravvicinata','Alle spalle'][cameraMode])}
-window.addEventListener('keydown',e=>{keys[e.code]=true;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault();if(e.code==='KeyE'||e.code==='Enter')interact();if(e.code==='Space')attack();if(e.code==='KeyH'||e.code==='Digit1')potion();if(e.code==='KeyV')cycleCamera();if(e.code==='Escape')closeDialogue()});window.addEventListener('keyup',e=>keys[e.code]=false);window.addEventListener('blur',()=>Object.keys(keys).forEach(k=>keys[k]=false));
-for(const b of document.querySelectorAll('[data-dir]')){const code={up:'KeyW',down:'KeyS',left:'KeyA',right:'KeyD'}[b.dataset.dir];b.addEventListener('pointerdown',e=>{e.preventDefault();keys[code]=true;b.setPointerCapture?.(e.pointerId)});b.addEventListener('pointerup',()=>keys[code]=false);b.addEventListener('pointercancel',()=>keys[code]=false)}
-document.getElementById('touch-interact')?.addEventListener('pointerdown',e=>{e.preventDefault();interact()});document.getElementById('touch-attack')?.addEventListener('pointerdown',e=>{e.preventDefault();attack()});document.getElementById('dialogue-choice')?.addEventListener('click',closeDialogue);document.getElementById('camera-toggle')?.addEventListener('click',cycleCamera);
 function updateHUD(){document.getElementById('gold-count').textContent=state.gold;document.getElementById('potion-count').textContent=state.potions;document.getElementById('rune-count').textContent=state.runes}
+
+window.addEventListener('keydown',e=>{keys[e.code]=true;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault(); if(e.code==='KeyE'||e.code==='Enter')interact();if(e.code==='Space')attack();if(e.code==='KeyH'||e.code==='Digit1')potion();if(e.code==='KeyV')cycleCamera();if(e.code==='Escape')closeDialogue()});
+window.addEventListener('keyup',e=>keys[e.code]=false);
+window.addEventListener('blur',()=>Object.keys(keys).forEach(k=>keys[k]=false));
+
+for(const b of document.querySelectorAll('[data-dir]')){const code={up:'KeyW',down:'KeyS',left:'KeyA',right:'KeyD'}[b.dataset.dir];b.addEventListener('pointerdown',e=>{e.preventDefault();keys[code]=true;b.setPointerCapture?.(e.pointerId)});b.addEventListener('pointerup',()=>keys[code]=false);b.addEventListener('pointercancel',()=>keys[code]=false)}
+document.getElementById('touch-interact')?.addEventListener('pointerdown',e=>{e.preventDefault();interact()});
+document.getElementById('touch-attack')?.addEventListener('pointerdown',e=>{e.preventDefault();attack()});
+document.getElementById('dialogue-choice')?.addEventListener('click',closeDialogue);
+document.getElementById('camera-toggle')?.addEventListener('click',cycleCamera);
+
+try{
+  const s=JSON.parse(localStorage.getItem('velaria-3d-save'));
+  if(s?.state)Object.assign(state,s.state);
+  if(s?.player){
+    player.position.set(Number(s.player.x)||0,Number(s.player.y)||0,Number(s.player.z)||18);
+    if(s.player.inside){
+      const idx=Number.isInteger(s.player.interior)?s.player.interior:0;
+      activeInterior=interiors[idx]||interiors[0];inside=true;
+      activeInterior.building.group.visible=false;activeInterior.room.visible=true;
+    }
+  }
+}catch(e){}
+updateHUD();notify('Benvenuto nella Frontiera di Velaria');
+
+const sky=new THREE.Mesh(new THREE.SphereGeometry(240,32,16),new THREE.MeshBasicMaterial({color:0x91a7a8,side:THREE.BackSide}));scene.add(sky);
+
+// Procedural rain visible at close range.
+const rainGeo=new THREE.BufferGeometry();const rainCount=700;const rainPositions=new Float32Array(rainCount*3);for(let i=0;i<rainCount;i++){rainPositions[i*3]=(Math.random()-.5)*90;rainPositions[i*3+1]=Math.random()*32;rainPositions[i*3+2]=(Math.random()-.5)*90}rainGeo.setAttribute('position',new THREE.BufferAttribute(rainPositions,3));const rain=new THREE.Points(rainGeo,new THREE.PointsMaterial({color:0xb9caca,size:.06,transparent:true,opacity:.55}));scene.add(rain);
+
 function resize(){const r=canvas.getBoundingClientRect();renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix()}window.addEventListener('resize',resize);
-try{const s=JSON.parse(localStorage.getItem('velaria-3d-save'));if(s?.state)Object.assign(state,s.state)}catch(e){}updateHUD();notify('Benvenuto nella Frontiera di Velaria');
-const sky=new THREE.Mesh(new THREE.SphereGeometry(220,32,16),new THREE.MeshBasicMaterial({color:0x91a7a8,side:THREE.BackSide}));scene.add(sky);const yaw=new THREE.Vector3();
-function animate(now){requestAnimationFrame(animate);const dt=Math.min(.033,(now-last)/1000||0);last=now;if(!dialogue){let dx=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0),dz=(keys.KeyS||keys.ArrowDown?1:0)-(keys.KeyW||keys.ArrowUp?1:0);if(dx||dz){const len=Math.hypot(dx,dz);dx/=len;dz/=len;const sprint=keys.ShiftLeft||keys.ShiftRight;player.position.x+=dx*(sprint?11:6)*dt;player.position.z+=dz*(sprint?11:6)*dt;player.rotation.y=Math.atan2(dx,dz);state.stamina=Math.max(0,state.stamina+(sprint?-24:18)*dt);const walk=now*.012;player.userData.parts.leftLeg.rotation.x=Math.sin(walk)*.55;player.userData.parts.rightLeg.rotation.x=-Math.sin(walk)*.55;player.userData.parts.leftArm.rotation.x=-Math.sin(walk)*.38;player.userData.parts.rightArm.rotation.x=Math.sin(walk)*.38}else{player.userData.parts.leftLeg.rotation.x*=.82;player.userData.parts.rightLeg.rotation.x*=.82;player.userData.parts.leftArm.rotation.x*=.82;player.userData.parts.rightArm.rotation.x*=.82;state.stamina=Math.min(100,state.stamina+14*dt)}player.position.x=Math.max(-145,Math.min(145,player.position.x));player.position.z=Math.max(-145,Math.min(145,player.position.z));state.clock=(state.clock+dt*18)%1440}
+
+function animate(now){requestAnimationFrame(animate);const dt=Math.min(.033,(now-last)/1000||0);last=now;
+if(!dialogue){let dx=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0),dz=(keys.KeyS||keys.ArrowDown?1:0)-(keys.KeyW||keys.ArrowUp?1:0);if(dx||dz){const len=Math.hypot(dx,dz);dx/=len;dz/=len;const sprint=keys.ShiftLeft||keys.ShiftRight;player.position.x+=dx*(sprint?10:5.8)*dt;player.position.z+=dz*(sprint?10:5.8)*dt;player.rotation.y=Math.atan2(dx,dz);state.stamina=Math.max(0,state.stamina+(sprint?-24:18)*dt);const walk=now*.012;player.userData.parts.leftLeg.rotation.x=Math.sin(walk)*.55;player.userData.parts.rightLeg.rotation.x=-Math.sin(walk)*.55;player.userData.parts.leftArm.rotation.x=-Math.sin(walk)*.38;player.userData.parts.rightArm.rotation.x=Math.sin(walk)*.38}else{player.userData.parts.leftLeg.rotation.x*=.82;player.userData.parts.rightLeg.rotation.x*=.82;player.userData.parts.leftArm.rotation.x*=.82;player.userData.parts.rightArm.rotation.x*=.82;state.stamina=Math.min(100,state.stamina+14*dt)}player.position.x=Math.max(-145,Math.min(145,player.position.x));player.position.z=Math.max(-145,Math.min(145,player.position.z));resolveBuildingCollision();state.clock=(state.clock+dt*18)%1440}
+
 attacking=Math.max(0,attacking-dt);if(attacking>0){player.userData.parts.rightArm.rotation.x=-1.8;player.userData.weapon.rotation.z=-.8}else{player.userData.parts.rightArm.rotation.z=0;player.userData.weapon.rotation.z=-.12}
-const sunAngle=(state.clock/1440)*Math.PI*2-Math.PI/2,sunHeight=Math.sin(sunAngle),day=Math.max(.08,Math.min(1,(sunHeight+.25)/1.25));sun.position.set(Math.cos(sunAngle)*100,sunHeight*100+20,50);sun.intensity=.12+day*2.2;hemi.intensity=.25+day*.85;scene.fog.color.set(day>.28?0x91a18d:0x11182a);sky.material.color.set(day>.28?0x91a7a8:0x101729);
-const h=Math.floor(state.clock/60),minute=Math.floor(state.clock%60);document.getElementById('daytime').textContent='GIORNO I · '+String(h).padStart(2,'0')+':'+String(minute).padStart(2,'0');document.getElementById('weather').textContent=h>19||h<5?'NEBBIA':'PIOGGIA LIEVE';
-let danger=false;for(const e of enemies){if(!e.visible)continue;e.userData.phase+=dt*.5;const d=e.position.distanceTo(player.position);if(d<18){const dir=player.position.clone().sub(e.position).normalize();e.position.add(dir.multiplyScalar(dt*3.2));e.rotation.y=Math.atan2(dir.x,dir.z);e.userData.parts.leftLeg.rotation.x=Math.sin(e.userData.phase*4)*.5;e.userData.parts.rightLeg.rotation.x=-Math.sin(e.userData.phase*4)*.5;danger=true}else e.position.x+=Math.sin(e.userData.phase)*dt*.25;if(d<2){state.hp=Math.max(0,state.hp-7*dt)}}document.getElementById('combat')?.classList.toggle('show',danger);
+
+const sunAngle=(state.clock/1440)*Math.PI*2-Math.PI/2,sunHeight=Math.sin(sunAngle),day=Math.max(.06,Math.min(1,(sunHeight+.28)/1.28));sun.position.set(Math.cos(sunAngle)*120,sunHeight*120+25,60);sun.intensity=inside?.25:.12+day*2.15;hemi.intensity=inside?.45:.18+day*.85;
+const rainIntensity=.38+Math.sin(state.clock*.003)*.12;scene.fog.density=inside?0.012:(day<.35?0.018:.009);scene.fog.color.set(day<.35?0x111923:0x778a85);sky.material.color.set(day<.35?0x101722:(day>.75?0x91a9aa:0x8c9c90));rain.visible=!inside;
+const h=Math.floor(state.clock/60),minute=Math.floor(state.clock%60);document.getElementById('daytime').textContent='GIORNO I · '+String(h).padStart(2,'0')+':'+String(minute).padStart(2,'0');document.getElementById('weather').textContent=h>19||h<5?'NEBBIA NOTTURNA':rainIntensity>.4?'PIOGGIA LEGGERA':'NUVOLE BASSE';
+
+const rp=rain.geometry.attributes.position.array;for(let i=0;i<rainCount;i++){rp[i*3+1]-=dt*24;rp[i*3]-=dt*2;if(rp[i*3+1]<0){rp[i*3+1]=30;rp[i*3]=(Math.random()-.5)*90;rp[i*3+2]=(Math.random()-.5)*90}}rain.geometry.attributes.position.needsUpdate=true;rain.position.copy(player.position);
+
+let danger=false;for(const e of enemies){if(!e.visible||inside)continue;e.userData.phase+=dt*.5;const d=e.position.distanceTo(player.position);if(d<18){const dir=player.position.clone().sub(e.position).normalize();e.position.add(dir.multiplyScalar(dt*3.2));e.rotation.y=Math.atan2(dir.x,dir.z);e.userData.parts.leftLeg.rotation.x=Math.sin(e.userData.phase*4)*.5;e.userData.parts.rightLeg.rotation.x=-Math.sin(e.userData.phase*4)*.5;danger=true}else e.position.x+=Math.sin(e.userData.phase)*dt*.25;if(d<2){state.hp=Math.max(0,state.hp-7*dt)}}document.getElementById('combat')?.classList.toggle('show',danger);
 for(const n of npcs){n.userData.phase+=dt;n.rotation.y=Math.sin(n.userData.phase*.4)*.3}
-let target=new THREE.Vector3(player.position.x,2.4,player.position.z),desired;if(cameraMode===0){desired=target.clone().add(new THREE.Vector3(0,1.5,0));camera.position.lerp(desired,1-Math.pow(.0001,dt));camera.lookAt(target.clone().add(new THREE.Vector3(Math.sin(player.rotation.y)*12,0,Math.cos(player.rotation.y)*12)))}else if(cameraMode===1){desired=new THREE.Vector3(player.position.x-6,6,player.position.z+9);camera.position.lerp(desired,1-Math.pow(.001,dt));camera.lookAt(target)}else{desired=new THREE.Vector3(player.position.x-10,7,player.position.z+13);camera.position.lerp(desired,1-Math.pow(.001,dt));camera.lookAt(target)}
+
+let target=new THREE.Vector3(player.position.x,inside?2.2:2.4,player.position.z),desired;if(cameraMode===0){desired=target.clone().add(new THREE.Vector3(0,1.5,0));camera.position.lerp(desired,1-Math.pow(.0001,dt));camera.lookAt(target.clone().add(new THREE.Vector3(Math.sin(player.rotation.y)*12,0,Math.cos(player.rotation.y)*12)))}else if(cameraMode===1){desired=new THREE.Vector3(player.position.x-6,6,player.position.z+9);camera.position.lerp(desired,1-Math.pow(.001,dt));camera.lookAt(target)}else{desired=new THREE.Vector3(player.position.x-10,7,player.position.z+13);camera.position.lerp(desired,1-Math.pow(.001,dt));camera.lookAt(target)}
+
 const mini=document.getElementById('minimap'),ctx=mini?.getContext('2d');if(ctx){ctx.fillStyle='#26342f';ctx.fillRect(0,0,188,122);ctx.fillStyle='#405d48';for(let i=0;i<18;i++)ctx.fillRect(8+i*10,64+Math.sin(i)*18,6,6);for(const n of npcs){ctx.fillStyle='#91c9a1';ctx.fillRect(94+n.position.x*.35,61+n.position.z*.35,4,4)}for(const e of enemies){if(e.visible){ctx.fillStyle='#d07858';ctx.fillRect(94+e.position.x*.35,61+e.position.z*.35,3,3)}}ctx.fillStyle='#f2dfad';ctx.beginPath();ctx.arc(94+player.position.x*.35,61+player.position.z*.35,3,0,Math.PI*2);ctx.fill()}
-document.getElementById('coords').textContent='N '+(41+player.position.z/100).toFixed(2)+'° · E '+(12+player.position.x/100).toFixed(2)+'°';document.getElementById('location').textContent=player.position.z<-55?'ROVINE DI VEL':player.position.z<5?'RIVAQUIETA':'FOSSA DELLE FELCI';saveTimer-=dt;if(saveTimer<=0){saveTimer=8;try{localStorage.setItem('velaria-3d-save',JSON.stringify({state}))}catch(e){}}resize();renderer.render(scene,camera)}
+document.getElementById('coords').textContent='N '+(41+player.position.z/100).toFixed(2)+'° · E '+(12+player.position.x/100).toFixed(2)+'°';const region=inside?activeInterior?.building.name.toUpperCase():player.position.z<-55?'ROVINE DI VEL':player.position.z<5?'RIVAQUIETA':'FOSSA DELLE FELCI';document.getElementById('location').textContent=region;document.getElementById('region-label').textContent=region;saveTimer-=dt;if(saveTimer<=0){saveTimer=8;try{localStorage.setItem('velaria-3d-save',JSON.stringify({state,player:{x:player.position.x,y:player.position.y,z:player.position.z,inside,interior:inside?buildingSolids.indexOf(activeInterior.building):-1}}))}catch(e){}}resize();renderer.render(scene,camera)}
 resize();requestAnimationFrame(animate);
+
 </script></body></html>
