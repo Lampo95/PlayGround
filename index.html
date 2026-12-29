@@ -319,7 +319,7 @@ for(let i=0;i<12;i++){
 }
 
 const keys={}, state={hp:100,maxHp:100,stamina:100,gold:42,potions:2,runes:0,clock:520,chapter:0,xp:0,level:1};
-let dialogue=false,attacking=0,last=performance.now(),cameraMode=2,saveTimer=0,inside=false,activeInterior=null;
+let dialogue=false,attacking=0,last=performance.now(),cameraMode=2,saveTimer=0,inside=false,activeInterior=null,gameEnded=false;
 
 function notify(text){const el=document.getElementById('toast');el.textContent=text;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),2600)}
 function closeDialogue(){document.getElementById('dialogue').classList.remove('open');dialogue=false}
@@ -348,8 +348,16 @@ function interact(){
     if(nearestNpc){
       dialogue=true; document.getElementById('dialogue').classList.add('open');
       document.getElementById('dialogue-name').textContent=nearestNpc.userData.name.toUpperCase();
-      document.getElementById('dialogue-text').textContent=nearestNpc.userData.name==='Maera Voss'?'La campana è tornata a suonare dal lago. Trova Sella al ponte: conosce il sigillo sepolto.':'Il sentiero cambia dopo il tramonto. Porta una lanterna e tieni la lama pronta.';
-      if(nearestNpc.userData.name==='Maera Voss'&&state.chapter===0){state.chapter=1;document.getElementById('objective').innerHTML='<span class="pin">◆</span><b>Trova Sella</b> presso il ponte vecchio.';notify('Nuovo obiettivo: trova Sella')}
+      const name=nearestNpc.userData.name;
+      let text='Il sentiero cambia dopo il tramonto. Porta una lanterna e tieni la lama pronta.';
+      if(name==='Maera Voss'){text=state.chapter===0?'La campana è tornata a suonare dal lago. Trova Sella al ponte: conosce il sigillo sepolto.':'La campana tace ancora. Sella conosce la via del sigillo.'}
+      if(name==='Sella la cartografa'){text=state.chapter===1?'La runa spezzata è incisa nelle rovine a sud. Porta tre rune al ponte e la campana potrà parlare.':'Guarda le rovine a sud. Il sigillo riposa sotto la pietra nera.'}
+      if(name==='Aldo il mugnaio'){text=state.chapter<2?'Le provviste sono nei boschi a nord. Se le ritrovo, il pane tornerà prima dell’alba.':'Hai già chiuso il patto con la notte. Porta il pane a chi veglia ancora.'}
+      if(name==='Guardia Elian'){text=state.runes>=3?'Il ponte è saldo. Vai alle rovine del lago: il sigillo attende il tuo gesto.':'Tre rune sono sparite lungo i sentieri. Nessuna guardia è tornata dai salici.'}
+      document.getElementById('dialogue-text').textContent=text;
+      if(name==='Maera Voss'&&state.chapter===0){state.chapter=1;document.getElementById('objective').innerHTML='<span class="pin">◆</span><b>Trova Sella</b> presso il ponte vecchio.';notify('Nuovo obiettivo: trova Sella')}
+      if(name==='Sella la cartografa'&&state.chapter===1){state.chapter=2;document.getElementById('objective').innerHTML='<span class="pin">◆</span><b>Recupera 3 rune</b> nelle rovine del sud.';notify('Nuovo obiettivo: cerca il sigillo')}
+      if(name==='Guardia Elian'&&state.runes>=3&&!gameEnded){completeGame()}
       return;
     }
   }
@@ -376,10 +384,18 @@ function resolveBuildingCollision(){
 
 function attack(){if(dialogue||attacking>0||state.stamina<12)return;state.stamina-=12;attacking=.32;let target=null,d=5;
 for(const e of enemies){if(!e.visible||e.userData.hp<=0)continue;const v=e.position.distanceTo(player.position);if(v<d){d=v;target=e}}
-if(target){target.userData.hp--;target.userData.aggro=true;target.position.add(target.position.clone().sub(player.position).normalize().multiplyScalar(.9));if(target.userData.hp<=0){target.visible=false;state.gold+=12;state.xp+=20;notify('Nemico sconfitto · +12 corone · +20 PE')}else notify(target.userData.faction==='hostile'?'Colpo a segno · nemico ostile':'Ti sei difeso · ora il nemico combatte')}updateHUD()}
+if(target){target.userData.hp--;target.userData.aggro=true;target.position.add(target.position.clone().sub(player.position).normalize().multiplyScalar(.9));if(target.userData.hp<=0){target.visible=false;state.gold+=12;state.xp+=20;notify('Nemico sconfitto · +12 corone · +20 PE');if(state.chapter===2&&state.runes<3&&player.position.z<-55){state.runes++;updateHUD();notify('Runa recuperata · '+state.runes+'/3 · torna al ponte')}}else notify(target.userData.faction==='hostile'?'Colpo a segno · nemico ostile':'Ti sei difeso · ora il nemico combatte')}updateHUD()}
 function potion(){if(state.potions>0&&state.hp<state.maxHp){state.potions--;state.hp=Math.min(state.maxHp,state.hp+45);updateHUD();notify('Pozione usata · +45 vigore')}}
 function cycleCamera(){cameraMode=(cameraMode+1)%3;notify(['Prima persona','Terza ravvicinata','Alle spalle'][cameraMode])}
 function updateHUD(){document.getElementById('gold-count').textContent=state.gold;document.getElementById('potion-count').textContent=state.potions;document.getElementById('rune-count').textContent=state.runes}
+function completeGame(){
+  if(gameEnded)return;
+  gameEnded=true;state.chapter=3;state.xp+=120;state.runes=3;updateHUD();saveGame();
+  document.getElementById('objective').innerHTML='<span class="pin">◆</span><b>Missione compiuta</b><div style="margin-top:7px;color:#a8b89f">La campana sommersa tace. Velaria può attendere l’alba.</div>';
+  document.getElementById('main-quest-title').textContent='Il crepuscolo infranto';
+  document.getElementById('main-quest-copy').textContent='Hai restituito il sigillo alla guardia del ponte. L’ombra si ritira dal lago.';
+  notify('EPILOGO · La campana sommersa è stata placata · +120 PE');
+}
 
 window.addEventListener('keydown',e=>{
   if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault();
@@ -403,7 +419,7 @@ document.getElementById('camera-toggle')?.addEventListener('click',cycleCamera);
 
 try{
   const s=JSON.parse(localStorage.getItem('velaria-3d-save'));
-  if(s?.state)Object.assign(state,s.state);
+  if(s?.state){Object.assign(state,s.state);gameEnded=state.chapter>=3;if(gameEnded){document.getElementById('objective').innerHTML='<span class="pin">◆</span><b>Missione compiuta</b><div style="margin-top:7px;color:#a8b89f">La campana sommersa tace. Velaria può attendere l’alba.</div>';document.getElementById('main-quest-title').textContent='Il crepuscolo infranto';document.getElementById('main-quest-copy').textContent='Hai restituito il sigillo alla guardia del ponte. L’ombra si ritira dal lago.'}}
   if(s?.player){
     player.position.set(Number(s.player.x)||0,Number(s.player.y)||0,Number(s.player.z)||18);
     if(s.player.inside){
