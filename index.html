@@ -39,26 +39,30 @@ const terrainGeo=new THREE.PlaneGeometry(220,220,80,80);terrainGeo.rotateX(-Math
 const bark=mat(0x493a2e),leaf=mat(0x3d573f),roof=mat(0x343936),plaster=mat(0xb6a88c),wood=mat(0x705640),stone=mat(0x686c62),iron=mat(0x66706b,.3,.7),goldMat=mat(0xb49a66,.35,.5);
 const colliders=[];
 function addCollider(cx,cz,hw,hd,building=false){colliders.push({x:cx,z:cz,hw,hd,building})}
-function solidBuilding(x,z,s=1){const g=new THREE.Group();g.position.set(x,groundY(x,z),z);scene.add(g);const W=8*s,H=3.2*s,D=6.6*s;
- // Pianta in muratura: pareti perimetrali solide, ingresso frontale libero.
- box(g,stone,-W/2,H/2,-D/2,.32*s,H,D);box(g,stone,W/2,H/2,-D/2,.32*s,H,D);
- box(g,stone,0,H/2,-D/2,W-1.5*s,H,.32*s);box(g,stone,0,H/2,D/2,W,H,.32*s);
- box(g,stone,0,H/2,D/2,-W,H,.32*s);
- box(g,plaster,0,H/2-1.55*s,-D/2,W,H*.18,D+.12*s);
- // Solaio e torretta del piano superiore.
- box(g,wood,0,H+.12*s,0,W-.25*s,.18*s,D-.25*s);
- box(g,plaster,-2.35*s,H*1.5,0,.32*s,H*.82,D-.25*s);box(g,plaster,2.35*s,H*1.5,0,.32*s,H*.82,D-.25*s);
- box(g,plaster,0,H*1.5,-D/2,W*.82,H*.82,.32*s);box(g,plaster,0,H*1.5,D/2,W*.82,H*.82,.32*s);
- for(const sx of [-1,1]){const r=box(g,roof,0,H*2-.2*s,sx*D*.32,W*1.08,.28*s,D*.62);r.rotation.x=sx*.55}
+function solidBuilding(x,z,s=1){const g=new THREE.Group();g.position.set(x,groundY(x,z),z);scene.add(g);const W=8*s,H=5.8*s,D=6.6*s;
+ // Corpo rettangolare proporzionato e pareti senza sovrapposizioni.
+ box(g,stone,0,.34*s,0,W,.68*s,D);
+ box(g,plaster,-W/2+.16*s,H*.42,0,.32*s,H*.84,D);
+ box(g,plaster,W/2-.16*s,H*.42,0,.32*s,H*.84,D);
+ box(g,plaster,0,H*.42,-D/2+.16*s,W-.32*s,H*.84,.32*s);
+ box(g,plaster,-(W/2-1.15*s),H*.42,D/2-.16*s,(W/2-1.15*s)*2,H*.84,.32*s);
+ box(g,plaster,(W/2-1.15*s),H*.42,D/2-.16*s,(W/2-1.15*s)*2,H*.84,.32*s);
+ // Solaio e tetto a due spioventi proporzionati.
+ box(g,wood,0,H*.52,0,W-.18*s,.22*s,D-.18*s);
+ box(g,stone,0,H*.68,0,W-.55*s,.18*s,D-.55*s);
+ box(g,plaster,-W*.32,H*.82,0,.32*s,H*.28,D-.7*s);
+ box(g,plaster,W*.32,H*.82,0,.32*s,H*.28,D-.7*s);
+ box(g,plaster,0,H*.82,-D*.32,W*.64,H*.28,.32*s);
+ box(g,plaster,0,H*.82,D*.32,W*.64,H*.28,.32*s);
+ for(const sx of [-1,1]){const r=box(g,roof,0,H*.98,sx*D*.26,W*1.06,.26*s,D*.58);r.rotation.x=sx*.48}
  // Apertura frontale e porta reale.
  box(g,wood,0,1.12*s,D/2+.02*s,1.45*s,2.25*s,.18*s);
  cyl(g,goldMat,.58*s,1.12*s,D/2+.15*s,.12*s,.12*s,8);
- // Pavimento, scala interna e mobili esplorabili.
- box(g,wood,0,.12*s,0,W-.3*s,.18*s,D-.3*s);
- for(let i=0;i<6;i++)box(g,wood,-.8*s+.26*s*i,.35*s+i*.27*s,-.45*s,1.1*s,.12*s,.7*s);
+ // Pavimento interno e mobili esplorabili.
+ box(g,wood,0,.16*s,0,W-.3*s,.18*s,D-.3*s);
  box(g,wood,-2.7*s,.72*s,.2*s,1.4*s,.75*s,.9*s);box(g,wood,2.6*s,.72*s,-1.6*s,1.8*s,.8*s,.55*s);
  // Finestrini retroilluminati.
- for(const sx of [-2.8*s,2.8*s])box(g,goldMat,sx,1.75*s,D/2+.19*s,.7*s,.85*s,.08*s);
+ for(const sx of [-2.8*s,2.8*s])box(g,goldMat,sx,2.05*s,D/2+.19*s,.7*s,.85*s,.08*s);
  addCollider(x,z,W/2+.35*s,D/2+.35*s,true);return g}
 function house(x,z,s=1){return solidBuilding(x,z,s)}
 house(-20,21,1.05);house(-29,30,.9);house(-12,33,.85);house(-37,40,1.05);house(5,15,1.05);
@@ -72,7 +76,7 @@ const enemies=[];function addEnemy(name,x,z){const e=rig(x,z,0x693632,0x9d775e,t
 // Obiettivi e oggetti
 const shrine=new THREE.Group();shrine.position.set(22,groundY(22,18),18);scene.add(shrine);for(let i=0;i<7;i++){const a=i/7*Math.PI*2;cyl(shrine,stone,Math.cos(a)*5,1.4,Math.sin(a)*5,.65,2.8,6)}const bell=cyl(shrine,goldMat,0,3.2,0,1.2,1.65,12);bell.rotation.z=Math.PI;
 const tower=new THREE.Group();tower.position.set(-58,groundY(-58,7),7);scene.add(tower);for(let i=0;i<5;i++)box(tower,stone,0,i*1.5+.7,0,4.8-i*.18,1.5,4.6-i*.14);box(tower,wood,0,2.0,2.45,1.3,2.2,.18);box(tower,wood,0,7.8,0,5.2,.35,5.2);for(let i=0;i<5;i++)cyl(tower,stone,0,8.3+i*.22,0,2.7-i*.22,.22,8);cyl(tower,wood,0,3.8,0,1.15,.25,8);addCollider(-58,7,2.55,2.55,true);
-const mill=new THREE.Group();mill.position.set(47,groundY(47,-22),-22);scene.add(mill);house(47,-22,1.05);for(let i=0;i<4;i++){const sail=box(mill,wood,0,6.1,0,.42,5.8,.18);sail.rotation.z=i*Math.PI/2}cyl(mill,goldMat,0,6.1,.2,.4,.5,8);
+const mill=new THREE.Group();mill.position.set(47,groundY(47,-22),-22);scene.add(mill);const millBody=solidBuilding(47,-22,1.05);for(let i=0;i<4;i++){const sail=box(mill,wood,0,6.1,0,.42,5.8,.18);sail.rotation.z=i*Math.PI/2}sail=cyl(mill,goldMat,0,6.1,.2,.4,.5,8);
 const chest=box(scene,wood,-35,groundY(-35,-12)+.5,-12,1.2,.9,.8);box(scene,goldMat,-35,groundY(-35,-12)+.97,-12,1.25,.12,.84);
 const ledger=box(scene,wood,-58,groundY(-58,7)+2.5,7,1.4,.12,.9);ledger.rotation.y=.4;
 const rainCount=650,ra=new Float32Array(rainCount*3);for(let i=0;i<rainCount;i++){ra[i*3]=(Math.random()-.5)*100;ra[i*3+1]=Math.random()*30;ra[i*3+2]=(Math.random()-.5)*100}const rainGeo=new THREE.BufferGeometry();rainGeo.setAttribute('position',new THREE.BufferAttribute(ra,3));const rain=new THREE.Points(rainGeo,new THREE.PointsMaterial({color:0xb6c5c5,size:.07,transparent:true,opacity:.45}));scene.add(rain);
@@ -89,13 +93,14 @@ function interact(){if(!near)return toast('Nessuno da esaminare qui');if(near.np
 $('#attack').onclick=attack;$('#interact').onclick=interact;
 function cameraCycle(){camMode=(camMode+1)%3;$('#cameraBtn').textContent=['CAMERA: ALTA','CAMERA: Corta','CAMERA: SPALLE'][camMode]}$('#cameraBtn').onclick=cameraCycle;$('#mCamera').onclick=cameraCycle;
 window.addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='KeyE')interact();if(e.code==='Space'){e.prevent;attack()}if(e.code==='KeyH')drinkPotion();if(e.code==='KeyI')$('#inv').click();if(e.code==='KeyJ')$('#journal').click();if(e.code==='KeyC')$('#craft').click();if(e.code==='Escape')closePanel()});window.addEventListener('keyup',e=>keys[e.code]=false);
-for(const b of document.querySelectorAll('[data-move]')){const k=b.dataset.move;const down=e=>{e.preventDefault();b.setPointerCapture?.(e.pointerId);mobile[k]=true;b.classList.add('active')};const up=e=>{e.preventDefault();mobile[k]=false;b.classList.remove('active')};b.addEventListener('pointerdown',down);b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('lostpointercapture',up)}
+for(const b of document.querySelectorAll('[data-move]')){const k=b.dataset.move;const down=e=>{e.preventDefault();b.setPointerCapture?.(e.pointerId);mobile[k]=true;b.classList.add('active')};const up=e=>{e.preventDefault();mobile[k]=false;b.classList.remove('active')};b.addEventListener('pointerdown',down);b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('lostpointercapture',up);b.addEventListener('contextmenu',e=>e.preventDefault())}
+window.addEventListener('pointerup',()=>{for(const k of ['f','b','l','r'])mobile[k]=false;for(const b of document.querySelectorAll('[data-move]'))b.classList.remove('active')});
 $('#mAttack').onclick=e=>{e.preventDefault();attack()};$('#mInteract').onclick=e=>{e.preventDefault();interact()};
 for(const [id,fn] of [['potion',drinkPotion]]){const el=$('#'+id);if(el){el.onclick=e=>{e.preventDefault();fn()}}}
 window.addEventListener('contextmenu',e=>e.preventDefault());
 canvasPointer: {const cv=$('#world');cv.addEventListener('pointerdown',e=>{cv.setPointerCapture?.(e.pointerId);mobile.look=true});cv.addEventListener('pointermove',e=>{if(mobile.look){camYaw-=e.movementX*.003;camPitch=clamp(camPitch-e.movementY*.002,-.45,.55)}});cv.addEventListener('pointerup',()=>mobile.look=false)}
 function blocked(nx,nz,radius=.55,building=false){if(nx<-105||nx>105||nz<-105||nz>105)return true;for(const c of colliders){if(building&&!c.building)continue;const door=c.building&&Math.abs(nx-c.x)<1.0&&nz>c.z+c.hd*.72;if(door)continue;if(Math.abs(nx-c.x)<c.hw+radius&&Math.abs(nz-c.z)<c.hd+radius)return true}return false}
-function update(dt){if(!paused){let f=(keys.KeyW||keys.ArrowUp||mobile.f?1:0)-(keys.KeyS||keys.ArrowDown||mobile.b?1:0);let r=(keys.KeyD||keys.ArrowRight||mobile.r?1:0)-(keys.KeyA||keys.ArrowLeft||mobile.l?1:0);const speed=(keys.ShiftLeft?7:4.5)*(r||f?1:0),moving=f||r;if(moving){const a=camYaw-Math.atan2(r,f),dx=Math.sin(a)*speed*dt,dz=Math.cos(a)*speed*dt,px=player.root.position.x,pz=player.root.position.z;if(!blocked(px+dx,pz,.55))player.root.position.x=px+dx;if(!blocked(player.root.position.x,pz+dz,.55))player.root.position.z=pz+dz;player.root.position.x=clamp(player.root.position.x,-105,105);player.root.position.z=clamp(player.root.position.z,-105,105);player.root.position.y=groundY(player.root.position.x,player.root.position.z);player.root.rotation.y=a;stamina=clamp(stamina-(keys.ShiftLeft?.8:0)*dt*15,0,100)}else stamina=clamp(stamina+dt*12,0,100);const t=performance.now()*.004+player.phase;const phase=moving?Math.sin(t*3):0;player.limbs.l1.rotation.x=phase*.55;player.limbs.l_1?.rotation.x;player.limbs['l-1']?.rotation.x;player.limbs['l-1']?.rotation.set(phase*-0.55,0,0);player.limbs.l1.rotation.x=phase*.55;player.limbs['l'+(-1)].rotation.x=-phase*.55;if(attackTimer>0){attackTimer-=dt;player.blade.rotation.x=-1.5+attackTimer*8}else player.blade.rotation.x=0;attackCooldown=Math.max(0,attackCooldown-dt)}
+function update(dt){if(!paused){let f=(keys.KeyW||keys.ArrowUp||mobile.f?1:0)-(keys.KeyS||keys.ArrowDown||mobile.b?1:0);let r=(keys.KeyD||keys.ArrowRight||mobile.r?1:0)-(keys.KeyA||keys.ArrowLeft||mobile.l?1:0);const len=Math.hypot(r,f),moving=len>0;if(moving){r/=len;f/=len}const speed=keys.ShiftLeft?7:4.5;if(moving){const a=camYaw+Math.atan2(r,f);const dx=Math.sin(a)*speed*dt,dz=Math.cos(a)*speed*dt,px=player.root.position.x,pz=player.root.position.z;if(!blocked(px+dx,pz,.55))player.root.position.x=px+dx;if(!blocked(player.root.position.x,pz+dz,.55))player.root.position.z=pz+dz;player.root.position.x=clamp(player.root.position.x,-105,105);player.root.position.z=clamp(player.root.position.z,-105,105);player.root.position.y=groundY(player.root.position.x,player.root.position.z);player.root.rotation.y=a;stamina=clamp(stamina-(keys.ShiftLeft?.8:0)*dt*15,0,100)}else stamina=clamp(stamina+dt*12,0,100);const t=performance.now()*.004+player.phase;const phase=moving?Math.sin(t*3):0;player.limbs.l1.rotation.x=phase*.55;player.limbs.l_1?.rotation.x;player.limbs['l-1']?.rotation.x;player.limbs['l-1']?.rotation.set(phase*-0.55,0,0);player.limbs.l1.rotation.x=phase*.55;player.limbs['l'+(-1)].rotation.x=-phase*.55;if(attackTimer>0){attackTimer-=dt;player.blade.rotation.x=-1.5+attackTimer*8}else player.blade.rotation.x=0;attackCooldown=Math.max(0,attackCooldown-dt)}
 for(const e of enemies){if(!e.root.visible||paused)continue;const d=dist(player.root.position,e.root.position);if(d<17)e.state='caccia';else if(d<4)e.state='vicino';else e.state='pattuglia';if(e.state==='caccia'){const dx=player.root.position.x-e.root.position.x,dz=player.root.position.z-e.root.position.z,l=Math.hypot(dx,dz)||1;e.root.position.x+=dx/l*dt*2.1;e.root.position.z+=dz/l*dt*2.1;e.root.position.y=groundY(e.root.position.x,e.root.position.z);e.root.rotation.y=Math.atan2(dx,dz);if(d<2.2&&e.cool<=0){e.cool=1.2;hp=clamp(hp-9,0,100);toast('Colpo subito · -9 vigore');if(hp<=0&&!gameOver){gameOver=true;paused=true;openPanel('Caduto nella bruma','SCONFITTA','<h3>Le ombre hanno avuto la meglio</h3><p>Riprenditi fiato e torna a Maera Voss.</p><button onclick="location.reload()">Ricomincia</button>')}}}else{const a=performance.now()*.00035+e.phase;e.root.position.x=e.home.x+Math.sin(a)*3;e.root.position.z=e.home.z+Math.cos(a)*3;e.root.position.y=groundY(e.root.position.x,e.root.position.z)}e.cool=Math.max(0,e.cool-dt);const ph=performance.now()*.004+e.phase;e.limbs['l1'].rotation.x=Math.sin(ph)*.35;e.limbs['l-1'].rotation.x=-Math.sin(ph)*.35}near=null;let best=4;
 for(const n of npcs){const d=dist(player.root.position,n.root.position);if(d<best){best=d;near={npc:n};n.torso.rotation.y=Math.atan2(player.root.position.x-n.root.position.x,player.root.position.z-n.root.position.z)}}
 const candidates=[{x:-35,z:-12,type:'chest',name:'Forziere antico'},{x:-58,z:7,type:'ledger',name:'Registro del guardiano'},{x:22,z:18,type:'bell',name:'Santuario sommerso'}];for(const c of candidates){const d=Math.hypot(player.root.position.x-c.x,player.root.position.z-c.z);if(d<3){near=c;break}}
