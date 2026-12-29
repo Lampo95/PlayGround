@@ -311,6 +311,9 @@ for(let i=0;i<12;i++){
   const ex=(Math.random()-.5)*140,ez=(Math.random()-.5)*140;
   e.position.set(ex,terrainHeight(ex,ez),ez);
   e.userData.hp=3; e.userData.phase=Math.random()*6;
+  e.userData.faction=i%3===0?'hostile':'neutral';
+  e.userData.aggro=e.userData.faction==='hostile';
+  e.userData.attackCooldown=0;
   e.scale.setScalar(.94+((i%3)*.06));
   scene.add(e); enemies.push(e);
 }
@@ -371,16 +374,26 @@ function resolveBuildingCollision(){
   }
 }
 
-function attack(){if(attacking>0||state.stamina<12)return;state.stamina-=12;attacking=.32;let target=null,d=5;
-for(const e of enemies){if(e.userData.hp<=0)continue;const v=e.position.distanceTo(player.position);if(v<d){d=v;target=e}}
-if(target){target.userData.hp--;target.position.add(target.position.clone().sub(player.position).normalize().multiplyScalar(.9));if(target.userData.hp<=0){target.visible=false;state.gold+=12;state.xp+=20;notify('Nemico sconfitto · +12 corone · +20 PE')}else notify('Colpo a segno')}updateHUD()}
+function attack(){if(dialogue||attacking>0||state.stamina<12)return;state.stamina-=12;attacking=.32;let target=null,d=5;
+for(const e of enemies){if(!e.visible||e.userData.hp<=0)continue;const v=e.position.distanceTo(player.position);if(v<d){d=v;target=e}}
+if(target){target.userData.hp--;target.userData.aggro=true;target.position.add(target.position.clone().sub(player.position).normalize().multiplyScalar(.9));if(target.userData.hp<=0){target.visible=false;state.gold+=12;state.xp+=20;notify('Nemico sconfitto · +12 corone · +20 PE')}else notify(target.userData.faction==='hostile'?'Colpo a segno · nemico ostile':'Ti sei difeso · ora il nemico combatte')}updateHUD()}
 function potion(){if(state.potions>0&&state.hp<state.maxHp){state.potions--;state.hp=Math.min(state.maxHp,state.hp+45);updateHUD();notify('Pozione usata · +45 vigore')}}
 function cycleCamera(){cameraMode=(cameraMode+1)%3;notify(['Prima persona','Terza ravvicinata','Alle spalle'][cameraMode])}
 function updateHUD(){document.getElementById('gold-count').textContent=state.gold;document.getElementById('potion-count').textContent=state.potions;document.getElementById('rune-count').textContent=state.runes}
 
-window.addEventListener('keydown',e=>{keys[e.code]=true;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault(); if(e.code==='KeyE'||e.code==='Enter')interact();if(e.code==='Space')attack();if(e.code==='KeyH'||e.code==='Digit1')potion();if(e.code==='KeyV')cycleCamera();if(e.code==='Escape')closeDialogue()});
+window.addEventListener('keydown',e=>{
+  if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault();
+  if(e.repeat&&['KeyE','Enter','KeyH','Digit1','KeyV','Escape','Space'].includes(e.code))return;
+  keys[e.code]=true;
+  if(e.code==='KeyE'||e.code==='Enter')interact();
+  if(e.code==='Space')attack();
+  if(e.code==='KeyH'||e.code==='Digit1')potion();
+  if(e.code==='KeyV'||e.code==='KeyC')cycleCamera();
+  if(e.code==='Escape')closeDialogue();
+});
 window.addEventListener('keyup',e=>keys[e.code]=false);
 window.addEventListener('blur',()=>Object.keys(keys).forEach(k=>keys[k]=false));
+window.addEventListener('contextmenu',e=>e.preventDefault());
 
 for(const b of document.querySelectorAll('[data-dir]')){const code={up:'KeyW',down:'KeyS',left:'KeyA',right:'KeyD'}[b.dataset.dir];b.addEventListener('pointerdown',e=>{e.preventDefault();keys[code]=true;b.setPointerCapture?.(e.pointerId)});b.addEventListener('pointerup',()=>keys[code]=false);b.addEventListener('pointercancel',()=>keys[code]=false)}
 document.getElementById('touch-interact')?.addEventListener('pointerdown',e=>{e.preventDefault();interact()});
@@ -420,7 +433,23 @@ const h=Math.floor(state.clock/60),minute=Math.floor(state.clock%60);document.ge
 
 const rp=rain.geometry.attributes.position.array;for(let i=0;i<rainCount;i++){rp[i*3+1]-=dt*24;rp[i*3]-=dt*2;if(rp[i*3+1]<0){rp[i*3+1]=30;rp[i*3]=(Math.random()-.5)*90;rp[i*3+2]=(Math.random()-.5)*90}}rain.geometry.attributes.position.needsUpdate=true;rain.position.copy(player.position);
 
-let danger=false;for(const e of enemies){if(!e.visible||inside)continue;e.userData.phase+=dt*.5;const d=e.position.distanceTo(player.position);if(d<18){const dir=player.position.clone().sub(e.position).normalize();e.position.add(dir.multiplyScalar(dt*3.2));e.rotation.y=Math.atan2(dir.x,dir.z);e.userData.parts.leftLeg.rotation.x=Math.sin(e.userData.phase*4)*.5;e.userData.parts.rightLeg.rotation.x=-Math.sin(e.userData.phase*4)*.5;danger=true}else e.position.x+=Math.sin(e.userData.phase)*dt*.25;if(d<2){state.hp=Math.max(0,state.hp-7*dt)}}document.getElementById('combat')?.classList.toggle('show',danger);
+let danger=false;
+for(const e of enemies){
+  if(!e.visible||inside)continue;
+  e.userData.phase+=dt*.5;
+  e.userData.attackCooldown=Math.max(0,(e.userData.attackCooldown||0)-dt);
+  const d=e.position.distanceTo(player.position);
+  const isAggro=e.userData.aggro===true;
+  if(isAggro&&d<22){
+    if(d>1.65){const dir=player.position.clone().sub(e.position).normalize();e.position.add(dir.multiplyScalar(dt*(e.userData.faction==='hostile'?3.8:3.1)));e.rotation.y=Math.atan2(dir.x,dir.z);e.userData.parts.leftLeg.rotation.x=Math.sin(e.userData.phase*4)*.5;e.userData.parts.rightLeg.rotation.x=-Math.sin(e.userData.phase*4)*.5}
+    danger=true;
+    if(d<1.8&&e.userData.attackCooldown<=0){state.hp=Math.max(0,state.hp-(e.userData.faction==='hostile'?9:7));e.userData.attackCooldown=1.05;updateHUD();if(state.hp<=0)notify('Sei caduto · riposa al letto per recuperare')}
+  }else{
+    e.position.x+=Math.sin(e.userData.phase)*dt*.12;
+  }
+}
+if(state.hp<=0){state.hp=state.maxHp;player.position.set(0,terrainHeight(0,18),18);notify('I custodi ti riportano a Rivaquieta')}
+document.getElementById('combat')?.classList.toggle('show',danger);
 for(const n of npcs){n.userData.phase+=dt;n.rotation.y=Math.sin(n.userData.phase*.4)*.3}
 
 let target=new THREE.Vector3(player.position.x,inside?2.2:2.4,player.position.z),desired;if(cameraMode===0){desired=target.clone().add(new THREE.Vector3(0,1.5,0));camera.position.lerp(desired,1-Math.pow(.0001,dt));camera.lookAt(target.clone().add(new THREE.Vector3(Math.sin(player.rotation.y)*12,0,Math.cos(player.rotation.y)*12)))}else if(cameraMode===1){desired=new THREE.Vector3(player.position.x-6,6,player.position.z+9);camera.position.lerp(desired,1-Math.pow(.001,dt));camera.lookAt(target)}else{desired=new THREE.Vector3(player.position.x-10,7,player.position.z+13);camera.position.lerp(desired,1-Math.pow(.001,dt));camera.lookAt(target)}
