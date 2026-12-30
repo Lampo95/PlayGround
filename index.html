@@ -179,7 +179,15 @@ function humanoid(color=0x7f8c74,armor=0x62675f,enemy=false,variant=0) {
   }
 
   // Tronco anatomico: sottotunica, fasciatura, coriacei, pettorale e spine.
+  // Torso atletico modellato a pettorali, costole e addome senza perdere il profilo pixel.
   addPart(new THREE.CapsuleGeometry(.52,.92,8,12),cloth,[0,2.76,0],[0,0,0]);
+  addPart(new THREE.SphereGeometry(.35,10,7),cloth,[-.26,3.15,.18]);
+  addPart(new THREE.SphereGeometry(.35,10,7),cloth,[.26,3.15,.18]);
+  addPart(new THREE.CapsuleGeometry(.095,.58,4,8),clothDark,[0,2.53,.43],[0,0,0]);
+  for(const x of [-.20,.20]){
+    addPart(new THREE.CapsuleGeometry(.09,.42,4,8),clothDark,[x,2.70,.35],[0,0,x*.10]);
+    addPart(new THREE.CapsuleGeometry(.08,.36,4,8),clothDark,[x,2.32,.34],[0,0,-x*.08]);
+  }
   addPart(new THREE.CapsuleGeometry(.61,.62,8,12),clothDark,[0,2.08,-.02]);
   addPart(new THREE.TorusGeometry(.49,.045,6,16),leather,[0,2.48,.06],[Math.PI/2,0,0]);
   addPart(new THREE.TorusGeometry(.43,.036,6,16),leather,[0,2.28,.10],[Math.PI/2,0,0]);
@@ -249,28 +257,47 @@ function humanoid(color=0x7f8c74,armor=0x62675f,enemy=false,variant=0) {
   }
   if(!enemy&&variant===2)addPart(new THREE.BoxGeometry(.025,.22,.018),std(0x8f5548,.9),[-.30,4.11,.51],[0,0,-.55]);
 
-  // Braccia stratificate, parascudi, bracciali, guanti e dita.
-  g.userData.parts.leftArm=limb(.16,1.10,.18,-.86,3.20,0,cloth,10);
-  g.userData.parts.rightArm=limb(.16,1.10,.18,.86,3.20,0,cloth,10);
-  for(const side of [-1,1]){
-    addPart(new THREE.SphereGeometry(.38,12,8,.0,Math.PI*2,0,Math.PI*.55),metal,[side*.98,3.50,.02],[0,0,0]);
-    addPart(new THREE.BoxGeometry(.40,.20,.46),metal,[side*.91,2.82,.03]);
-    addPart(new THREE.BoxGeometry(.32,.09,.48),metalDark,[side*.88,2.58,.06]);
-    addPart(new THREE.SphereGeometry(.18,10,8),leather,[side*.86,2.32,.02]);
-    for(let i=-2;i<=2;i++)addPart(new THREE.CapsuleGeometry(.026,.13,3,6),skin,[side*.86+i*.055,2.16,.10],[0,0,i*.12]);
-  }
+  // Braccia gerarchiche: spalla mobile, bicipite/tricipite, gomito poligonale,
+  // avambraccio, polso e mano. Le parti appendono al segmento precedente.
+  function articulatedArm(side){
+    const shoulder=new THREE.Group(); shoulder.position.set(side*.86,3.38,0);g.add(shoulder);
+    addPart(new THREE.SphereGeometry(.28,8,6),cloth,[0,.10,0],[0,0,0],shoulder);
+    addPart(new THREE.SphereGeometry(.38,12,8,0,Math.PI*2,0,Math.PI*.55),metal,[side*.12,.02,.02],[0,0,0],shoulder);
 
-  // Gambe, tessuto pieghettato, gambali, ginocchiere, stivali e suole.
-  g.userData.parts.leftLeg=limb(.21,1.32,.23,-.35,1.78,0,std(enemy?0x414942:0x303c37),10);
-  g.userData.parts.rightLeg=limb(.21,1.32,.23,.35,1.78,0,std(enemy?0x414942:0x303c37),10);
-  for(const x of [-.35,.35]){
-    for(let i=-2;i<=2;i++)addPart(new THREE.BoxGeometry(.035,.70,.04),clothDark,[x+i*.065,1.20,.24]);
-    addPart(new THREE.BoxGeometry(.43,.34,.30),leather,[x,1.02,.02]);
-    addPart(new THREE.BoxGeometry(.32,.16,.38),metal,[x,1.02,.20]);
-    addPart(new THREE.BoxGeometry(.46,.20,.52),leather,[x,.34,.12]);
-    addPart(new THREE.BoxGeometry(.48,.09,.58),metalDark,[x,.20,.14]);
-    addPart(new THREE.BoxGeometry(.50,.08,.62),edge,[x,.12,.16]);
+    const upper=new THREE.Group();upper.position.set(0,-.28,0);shoulder.add(upper);
+    addPart(new THREE.CapsuleGeometry(.19,.48,5,8),cloth,[0,-.34,0],[0,0,side*.08],upper);
+    addPart(new THREE.SphereGeometry(.16,8,6),skin,[0,-.62,0],[0,0,0],upper);
+
+    const fore=new THREE.Group();fore.position.set(0,-.66,0);upper.add(fore);
+    addPart(new THREE.CapsuleGeometry(.13,.38,5,8),skin,[0,-.28,.04],[0,0,side*.03],fore);
+    addPart(new THREE.BoxGeometry(.40,.20,.46),metal,[0,-.18,.03],[0,0,0],fore);
+    addPart(new THREE.BoxGeometry(.32,.09,.48),metalDark,[0,-.38,.06],[0,0,0],fore);
+    addPart(new THREE.SphereGeometry(.18,10,8),leather,[0,-.50,.02],[0,0,0],fore);
+    for(let i=-2;i<=2;i++)addPart(new THREE.CapsuleGeometry(.026,.13,3,6),skin,[i*.055,-.66,.10],[0,0,i*.12],fore);
+    return {shoulder,upper,fore};
   }
+  g.userData.parts.leftArm=articulatedArm(-1).shoulder;
+  g.userData.parts.rightArm=articulatedArm(1).shoulder;
+  g.userData.parts.leftFore= g.userData.parts.leftArm.children[2]?.children?.[0];
+  g.userData.parts.rightFore=g.userData.parts.rightArm.children[2]?.children?.[0];
+
+  // Gambe gerarchiche: coscia, ginocchio poligonale, polpaccio e stivale.
+  function articulatedLeg(side){
+    const hip=new THREE.Group();hip.position.set(side*.35,1.80,0);g.add(hip);
+    addPart(new THREE.CapsuleGeometry(.21,.72,8,10),std(enemy?0x414942:0x303c37),[0,-.42,0],[0,0,0],hip);
+    const knee=new THREE.Group();knee.position.set(0,-.88,0);hip.add(knee);
+    addPart(new THREE.SphereGeometry(.20,8,6),metal,[0,.02,.18],[0,0,0],knee);
+    addPart(new THREE.CapsuleGeometry(.19,.54,7,9),clothDark,[0,-.38,0],[0,0,0],knee);
+    addPart(new THREE.BoxGeometry(.43,.34,.30),leather,[0,-.38,.02],[0,0,0],knee);
+    addPart(new THREE.BoxGeometry(.32,.16,.38),metal,[0,-.38,.20],[0,0,0],knee);
+    const foot=new THREE.Group();foot.position.set(0,-.78,.08);knee.add(foot);
+    addPart(new THREE.BoxGeometry(.46,.20,.52),leather,[0,-.20,.06],[0,0,0],foot);
+    addPart(new THREE.BoxGeometry(.48,.09,.58),metalDark,[0,-.34,.08],[0,0,0],foot);
+    addPart(new THREE.BoxGeometry(.50,.08,.62),edge,[0,-.40,.10],[0,0,0],foot);
+    return {hip,knee,foot};
+  }
+  g.userData.parts.leftLeg=articulatedLeg(-1).hip;
+  g.userData.parts.rightLeg=articulatedLeg(1).hip;
 
   // Lama modellata: lama piatta, canale centrale, elsa, pomo e gemma.
   const sword=new THREE.Group();
@@ -280,7 +307,7 @@ function humanoid(color=0x7f8c74,armor=0x62675f,enemy=false,variant=0) {
   addPart(new THREE.BoxGeometry(.36,.09,.11),gold,[0,.22,-.08],[0,0,0],sword);
   addPart(new THREE.BoxGeometry(.09,.32,.09),leather,[0,.42,-.08],[0,0,0],sword);
   addPart(new THREE.OctahedronGeometry(.09),rune,[0,.64,-.08],[0,0,0],sword);
-  sword.position.set(.48,-.10,-.10);g.userData.parts.rightArm.add(sword);g.userData.weapon=sword;
+  sword.position.set(.02,-.55,-.02);g.userData.parts.rightArm.children[2].add(sword);g.userData.weapon=sword;
 
   // Scudo laterale distinto, retroimbottito e con emblema Velarian.
   if(!enemy){
@@ -444,9 +471,9 @@ const rainGeo=new THREE.BufferGeometry();const rainCount=700;const rainPositions
 function resize(){const r=canvas.getBoundingClientRect();renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix()}window.addEventListener('resize',resize);
 
 function animate(now){requestAnimationFrame(animate);const dt=Math.min(.033,(now-last)/1000||0);last=now;
-if(!dialogue){let dx=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0),dz=(keys.KeyS||keys.ArrowDown?1:0)-(keys.KeyW||keys.ArrowUp?1:0);if(dx||dz){const len=Math.hypot(dx,dz);dx/=len;dz/=len;const sprint=keys.ShiftLeft||keys.ShiftRight;player.position.x+=dx*(sprint?10:5.8)*dt;player.position.z+=dz*(sprint?10:5.8)*dt;if(!inside)player.position.y=terrainHeight(player.position.x,player.position.z);player.rotation.y=Math.atan2(dx,dz);state.stamina=Math.max(0,state.stamina+(sprint?-24:18)*dt);const walk=now*.012;player.userData.parts.leftLeg.rotation.x=Math.sin(walk)*.55;player.userData.parts.rightLeg.rotation.x=-Math.sin(walk)*.55;player.userData.parts.leftArm.rotation.x=-Math.sin(walk)*.38;player.userData.parts.rightArm.rotation.x=Math.sin(walk)*.38}else{player.userData.parts.leftLeg.rotation.x*=.82;player.userData.parts.rightLeg.rotation.x*=.82;player.userData.parts.leftArm.rotation.x*=.82;player.userData.parts.rightArm.rotation.x*=.82;state.stamina=Math.min(100,state.stamina+14*dt)}player.position.x=Math.max(-145,Math.min(145,player.position.x));player.position.z=Math.max(-145,Math.min(145,player.position.z));resolveBuildingCollision();state.clock=(state.clock+dt*18)%1440}
+if(!dialogue){let dx=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0),dz=(keys.KeyS||keys.ArrowDown?1:0)-(keys.KeyW||keys.ArrowUp?1:0);if(dx||dz){const len=Math.hypot(dx,dz);dx/=len;dz/=len;const sprint=keys.ShiftLeft||keys.ShiftRight;player.position.x+=dx*(sprint?10:5.8)*dt;player.position.z+=dz*(sprint?10:5.8)*dt;if(!inside)player.position.y=terrainHeight(player.position.x,player.position.z);player.rotation.y=Math.atan2(dx,dz);state.stamina=Math.max(0,state.stamina+(sprint?-24:18)*dt);const walk=now*.012;const stride=Math.sin(walk)*.58;player.userData.parts.leftLeg.rotation.x=stride;player.userData.parts.rightLeg.rotation.x=-stride;player.userData.parts.leftLeg.children[1]?.rotation.set(Math.max(0,-stride)*.75,0,0);player.userData.parts.rightLeg.children[1]?.rotation.set(Math.max(0,stride)*.75,0,0);player.userData.parts.leftArm.rotation.x=-stride*.60;player.userData.parts.rightArm.rotation.x=stride*.60;player.userData.parts.leftArm.children[1]?.rotation.set(-.12-Math.max(0,stride)*.35,0,0);player.userData.parts.rightArm.children[1]?.rotation.set(-.12-Math.max(0,-stride)*.35,0,0)}else{for(const side of ['leftLeg','rightLeg','leftArm','rightArm'])player.userData.parts[side].rotation.x*=.82;if(player.userData.parts.leftLeg.children[1])player.userData.parts.leftLeg.children[1].rotation.x*=.82;if(player.userData.parts.rightLeg.children[1])player.userData.parts.rightLeg.children[1].rotation.x*=.82;if(player.userData.parts.leftArm.children[1])player.userData.parts.leftArm.children[1].rotation.x*=.82;if(player.userData.parts.rightArm.children[1])player.userData.parts.rightArm.children[1].rotation.x*=.82;state.stamina=Math.min(100,state.stamina+14*dt)}player.position.x=Math.max(-145,Math.min(145,player.position.x));player.position.z=Math.max(-145,Math.min(145,player.position.z));resolveBuildingCollision();state.clock=(state.clock+dt*18)%1440}
 
-attacking=Math.max(0,attacking-dt);if(attacking>0){player.userData.parts.rightArm.rotation.x=-1.8;player.userData.weapon.rotation.z=-.8}else{player.userData.parts.rightArm.rotation.z=0;player.userData.weapon.rotation.z=-.12}
+attacking=Math.max(0,attacking-dt);if(attacking>0){player.userData.parts.rightArm.rotation.x=-1.8;player.userData.parts.rightArm.rotation.z=-.30;if(player.userData.parts.rightArm.children[1])player.userData.parts.rightArm.children[1].rotation.x=-1.05;player.userData.weapon.rotation.z=-.8}else{player.userData.parts.rightArm.rotation.z=0;if(player.userData.parts.rightArm.children[1])player.userData.parts.rightArm.children[1].rotation.x*=.82;player.userData.weapon.rotation.z=-.12}
 
 const sunAngle=(state.clock/1440)*Math.PI*2-Math.PI/2,sunHeight=Math.sin(sunAngle),day=Math.max(.06,Math.min(1,(sunHeight+.28)/1.28));sun.position.set(Math.cos(sunAngle)*120,sunHeight*120+25,60);sun.intensity=inside?.25:.12+day*2.15;hemi.intensity=inside?.45:.18+day*.85;
 const rainIntensity=.38+Math.sin(state.clock*.003)*.12;scene.fog.density=inside?0.012:(day<.35?0.018:.009);scene.fog.color.set(day<.35?0x111923:0x778a85);sky.material.color.set(day<.35?0x101722:(day>.75?0x91a9aa:0x8c9c90));rain.visible=!inside;
