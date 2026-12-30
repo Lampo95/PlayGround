@@ -318,7 +318,7 @@ for(let i=0;i<12;i++){
   scene.add(e); enemies.push(e);
 }
 
-const keys={}, state={hp:100,maxHp:100,stamina:100,gold:42,potions:2,runes:0,clock:520,chapter:0,xp:0,level:1};
+const keys={}, state={hp:100,maxHp:100,stamina:100,gold:42,potions:2,runes:0,clock:520,chapter:-1,xp:0,level:1,prisonEscaped:false,northProof:false,sideAldo:false,sideLamp:false,rep:{ladri:0,maghi:0,cacciatori:0,guardie:0,nord:0},stats:{forza:5,agilita:5,intelletto:5,vigore:5},guild:null,traits:['Carcerato sfuggente'],equipment:{weapon:'Lama del Viandante',armor:'Giaco rammendato'},kills:0};
 let dialogue=false,attacking=0,last=performance.now(),cameraMode=2,saveTimer=0,inside=false,activeInterior=null,gameEnded=false;
 
 function notify(text){const el=document.getElementById('toast');el.textContent=text;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),2600)}
@@ -350,13 +350,17 @@ function interact(){
       document.getElementById('dialogue-name').textContent=nearestNpc.userData.name.toUpperCase();
       const name=nearestNpc.userData.name;
       let text='Il sentiero cambia dopo il tramonto. Porta una lanterna e tieni la lama pronta.';
-      if(name==='Maera Voss'){text=state.chapter===0?'La campana è tornata a suonare dal lago. Trova Sella al ponte: conosce il sigillo sepolto.':'La campana tace ancora. Sella conosce la via del sigillo.'}
-      if(name==='Sella la cartografa'){text=state.chapter===1?'La runa spezzata è incisa nelle rovine a sud. Porta tre rune al ponte e la campana potrà parlare.':'Guarda le rovine a sud. Il sigillo riposa sotto la pietra nera.'}
-      if(name==='Aldo il mugnaio'){text=state.chapter<2?'Le provviste sono nei boschi a nord. Se le ritrovo, il pane tornerà prima dell’alba.':'Hai già chiuso il patto con la notte. Porta il pane a chi veglia ancora.'}
-      if(name==='Guardia Elian'){text=state.runes>=3?'Il ponte è saldo. Vai alle rovine del lago: il sigillo attende il tuo gesto.':'Tre rune sono sparite lungo i sentieri. Nessuna guardia è tornata dai salici.'}
+      if(name==='Maera Voss'){
+        if(state.chapter===0)text='La campana è tornata a suonare dal lago. Prima superiamo il cancello: trova Sella al ponte. Lei riconosce i sigilli della prigione.';
+        else if(state.chapter===1)text='Sella conosce la via del sigillo. Cerca le tre rune nelle rovine a sud; il dio del nord mette alla prova chi osa rispondere.';
+        else text='La campana tace ancora. Ma sotto il lago si sta aprendo una porta che né il re né i sacerdoti hanno previsto.';
+      }
+      if(name==='Sella la cartografa'){text=state.chapter===1?'La runa spezzata è incisa nelle rovine a sud. Porta tre rune al ponte: solo allora il sigillo potrà riconoscerti.':'Guarda le rovine a sud. Il sigillo riposa sotto la pietra nera. Il tuo sangue ne risveglia i custodi.'}
+      if(name==='Aldo il mugnaio'){text=state.sideAldo?'La farina è tornata al mulino. Portami un giorno di pace e avrò il pane pronto.':'Ladri del Vello Nero hanno preso il sacco al mulino. Trovali nelle fattorie a nord-est. La Gilda Ladri paga chi tiene la bocca chiusa.'}
+      if(name==='Guardia Elian'){text=state.runes>=3?'Il ponte è saldo. Porta il sigillo alle rovine del lago: il custode attende il tuo gesto.':'Tre rune sono sparite lungo i sentieri. Sette Gildemaghi cercano una quarta. Fai attenzione: la sete dei maghi brucia più della notte.'}
       document.getElementById('dialogue-text').textContent=text;
-      if(name==='Maera Voss'&&state.chapter===0){state.chapter=1;document.getElementById('objective').innerHTML='<span class="pin">◆</span><b>Trova Sella</b> presso il ponte vecchio.';notify('Nuovo obiettivo: trova Sella')}
-      if(name==='Sella la cartografa'&&state.chapter===1){state.chapter=2;document.getElementById('objective').innerHTML='<span class="pin">◆</span><b>Recupera 3 rune</b> nelle rovine del sud.';notify('Nuovo obiettivo: cerca il sigillo')}
+      if(name==='Maera Voss'&&state.chapter===-1){state.chapter=0;state.prisonEscaped=true;gainXp(25,'Prima fuga');document.getElementById('objective').innerHTML='<span class="pin">◆</span><b>Parla con Sella</b> al ponte vecchio.<div style="margin-top:7px;color:#909789;font-size:10px">Maera ti consegna una mappa annerita: cerca la cartografa prima che il Cielo di Ferro si chiuda.</div>';notify('Capitolo I · La campana sotto il ghiaccio')}
+      if(name==='Sella la cartografa'&&state.chapter===0){state.chapter=1;gainXp(35,'Mappa del sigillo');document.getElementById('objective').innerHTML='<span class="pin">◆</span><b>Recupera tre rune</b><div style="margin-top:7px;color:#909789;font-size:10px">Una nel bosco occidentale, una presso il lago, una sotto il ponte. Le rune riconoscono un sangue eletto.</div>';notify('Capitolo II · Sangue del dio del Nord')}
       if(name==='Guardia Elian'&&state.runes>=3&&!gameEnded){completeGame()}
       return;
     }
@@ -384,10 +388,11 @@ function resolveBuildingCollision(){
 
 function attack(){if(dialogue||attacking>0||state.stamina<12)return;state.stamina-=12;attacking=.32;let target=null,d=5;
 for(const e of enemies){if(!e.visible||e.userData.hp<=0)continue;const v=e.position.distanceTo(player.position);if(v<d){d=v;target=e}}
-if(target){target.userData.hp--;target.userData.aggro=true;target.position.add(target.position.clone().sub(player.position).normalize().multiplyScalar(.9));if(target.userData.hp<=0){target.visible=false;state.gold+=12;state.xp+=20;notify('Nemico sconfitto · +12 corone · +20 PE');if(state.chapter===2&&state.runes<3&&player.position.z<-55){state.runes++;updateHUD();notify('Runa recuperata · '+state.runes+'/3 · torna al ponte')}}else notify(target.userData.faction==='hostile'?'Colpo a segno · nemico ostile':'Ti sei difeso · ora il nemico combatte')}updateHUD()}
+if(target){target.userData.hp--;target.userData.aggro=true;target.position.add(target.position.clone().sub(player.position).normalize().multiplyScalar(.9));if(target.userData.hp<=0){target.visible=false;state.gold+=12;state.kills++;gainXp(20,'Nemico sconfitto');notify('Nemico sconfitto · +12 corone · +20 PE');if(state.chapter===1&&state.runes<3){state.runes++;gainXp(30,'Runa ottenuta');updateHUD();notify('Runa '+state.runes+'/3 recuperata · il sigillo risponde');if(state.runes===3){state.chapter=2;state.northProof=true;document.getElementById('objective').innerHTML='<span class="pin">◆</span><b>Torna da Elian</b><div style="margin-top:7px;color:#909789;font-size:10px">Tre rune formano il sigillo del Nord. Mostralo alla Guardia prima che i Maghi lo reclamino.</div>';notify('PROVA DEL NORD · Sei stato riconosciuto')}}}else notify(target.userData.faction==='hostile'?'Colpo a segno · nemico ostile':'Ti sei difeso · ora il nemico combatte')}updateHUD()}
 function potion(){if(state.potions>0&&state.hp<state.maxHp){state.potions--;state.hp=Math.min(state.maxHp,state.hp+45);updateHUD();notify('Pozione usata · +45 vigore')}}
 function cycleCamera(){cameraMode=(cameraMode+1)%3;notify(['Prima persona','Terza ravvicinata','Alle spalle'][cameraMode])}
-function updateHUD(){document.getElementById('gold-count').textContent=state.gold;document.getElementById('potion-count').textContent=state.potions;document.getElementById('rune-count').textContent=state.runes}
+function gainXp(amount,label='Esperienza'){state.xp+=amount;const needed=100+((state.level-1)*75);if(state.xp>=needed){state.xp-=needed;state.level++;state.stats.vigore++;state.maxHp+=12;state.hp=state.maxHp;notify('Livello '+state.level+' · '+label+' · Vigore aumentato')}updateHUD()}
+function updateHUD(){document.getElementById('gold-count').textContent=state.gold;document.getElementById('potion-count').textContent=state.potions;document.getElementById('rune-count').textContent=state.runes;const pc=document.queryElementSelector('.player-card');if(pc){const p=pc.querySelector('.pname');if(p)p.textContent='Viandante · Lv '+state.level}}
 function completeGame(){
   if(gameEnded)return;
   gameEnded=true;state.chapter=3;state.xp+=120;state.runes=3;updateHUD();saveGame();
@@ -419,7 +424,7 @@ document.getElementById('camera-toggle')?.addEventListener('click',cycleCamera);
 
 try{
   const s=JSON.parse(localStorage.getItem('velaria-3d-save'));
-  if(s?.state){Object.assign(state,s.state);gameEnded=state.chapter>=3;if(gameEnded){document.getElementById('objective').innerHTML='<span class="pin">◆</span><b>Missione compiuta</b><div style="margin-top:7px;color:#a8b89f">La campana sommersa tace. Velaria può attendere l’alba.</div>';document.getElementById('main-quest-title').textContent='Il crepuscolo infranto';document.getElementById('main-quest-copy').textContent='Hai restituito il sigillo alla guardia del ponte. L’ombra si ritira dal lago.'}}
+  if(s?.state){Object.assign(state,s.state);gameEnded=state.chapter>=3;if(gameEnded){document.getElementById('objective').innerHTML='<span class="pin">◆</span><b>Missione compiuta</b><div style="margin-top:7px;color:#a8b89f">La campana sommersa tace. Velaria può attendere l’alba.</div>';document.getElementById('main-quest-title').textContent='Il crepuscolo infranto';document.getElementById('main-quest-copy').textContent='Hai restituito il sigillo alla guardia del ponte. L’ombra si ritira dal lago.'}else if(state.chapter>=2){document.getElementById('objective').innerHTML='<span class="pin">◆</span><b>Torna da Elian</b><div style="margin-top:7px;color:#909789;font-size:10px">Tre rune formano il sigillo del Nord.</div>';document.getElementById('main-quest-title').textContent='La corona di ghiaccio';document.getElementById('main-quest-copy').textContent='La prova del dio del Nord è incompleta finché il sigillo non raggiunge il ponte.'}}
   if(s?.player){
     player.position.set(Number(s.player.x)||0,Number(s.player.y)||0,Number(s.player.z)||18);
     if(s.player.inside){
