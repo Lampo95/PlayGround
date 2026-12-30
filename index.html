@@ -325,6 +325,44 @@ function humanoid(color=0x7f8c74,armor=0x62675f,enemy=false,variant=0) {
 
 const player=humanoid(0x7d8e72,0x637268); player.position.set(0,terrainHeight(0,18),18); scene.add(player);
 
+// Silhouette fuori dall'archetipo umanoide: leanza quadrupede, spina dorsale
+// bassa e testa allungata distinguono subito animali e predatori da NPC/bande.
+function banditGang(color=0x684c43){
+  const g=humanoid(color,0x343a39,true,1);g.scale.setScalar(1.05);
+  g.userData.archetype='band';
+  g.userData.parts.leftArm.rotation.z=.10;g.userData.parts.rightArm.rotation.z=-.12;
+  const hood=mesh(new THREE.ConeGeometry(.62,1.05,8),std(0x252b29,.92),[0,4.58,-.02],g);hood.rotation.x=-.08;
+  return g;
+}
+function quadrupedAnimal(){
+  const g=new THREE.Group(),fur=std(0x594d42,.96),dark=std(0x292f2d,.88),eye=std(0xd1b66f,.5);
+  function p(geo,mat,pos,rot=[0,0,0],parent=g){const m=mesh(geo,mat,pos,parent);m.rotation.set(...rot);m.castShadow=m.receiveShadow=true;return m}
+  p(new THREE.BoxGeometry(.78,.58,1.58),fur,[0,1.05,0]);
+  p(new THREE.ConeGeometry(.31,.92,6),dark,[0,1.34,.58],[Math.PI/2,0,0]);
+  p(new THREE.BoxGeometry(.42,.38,.62),fur,[0,1.22,1.02]);
+  p(new THREE.ConeGeometry(.09,.22,5),dark,[-.18,1.42,1.27],[0,0,.55]);
+  p(new THREE.ConeGeometry(.09,.22,5),dark,[.18,1.42,1.27],[0,0,-.55]);
+  for(const x of [-.46,.46])p(new THREE.SphereGeometry(.055,8,6),eye,[x,1.30,1.30]);
+  g.userData.legs=[];
+  for(const x of [-.50,.50])for(const z of [-.58,.58]){const leg=new THREE.Group();leg.position.set(x,.82,z);g.add(leg);p(new THREE.CapsuleGeometry(.09,.58,5,6),dark,[0,-.30,0],[0,0,0],leg);p(new THREE.BoxGeometry(.20,.13,.28),fur,[0,-.68,.04],[0,0,0],leg);g.userData.legs.push(leg)}
+  g.userData.archetype='animal';g.scale.setScalar(.86);g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});return g;
+}
+function magicalCreature(){
+  const g=new THREE.Group(),body=std(0x4f7775,.52,.22),ember=std(0x8fd1c1,.22,.95);
+  function p(geo,mat,pos,rot=[0,0,0],parent=g){const m=mesh(geo,mat,pos,parent);m.rotation.set(...rot);m.castShadow=m.receiveShadow=true;return m}
+  p(new THREE.IcosahedronGeometry(.62,1),body,[0,1.66,0]);
+  p(new THREE.OctahedronGeometry(.25),ember,[0,2.15,.18]);
+  p(new THREE.OctahedronGeometry(.18),ember,[0,1.55,.58]);
+  g.userData.wings=[];
+  for(const side of [-1,1]){
+    const wing=new THREE.Group();wing.position.set(side*.48,1.75,0);g.add(wing);
+    for(let i=0;i<3;i++)p(new THREE.ConeGeometry(.22,.82,5),body,[side*(.42+i*.20),.12+i*.18,0],[0,0,side*(1.12-i*.18)],wing);
+    g.userData.wings.push(wing);
+  }
+  for(let i=0;i<5;i++)p(new THREE.ConeGeometry(.10,.48,5),ember,[Math.cos(i*1.26)*.34,1.05+i*.10,Math.sin(i*1.26)*.34]);
+  g.userData.archetype='magical';g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});return g;
+}
+
 const npcs=[];
 function addNpc(x,z,color,name){const n=humanoid(color,0x718078);n.position.set(x,terrainHeight(x,z),z);n.userData.name=name;n.userData.phase=Math.random()*6;scene.add(n);npcs.push(n);return n}
 addNpc(-8,-13,0xb99a72,'Maera Voss');
@@ -333,15 +371,26 @@ addNpc(25,-5,0x879cad,'Guardia Elian');
 addNpc(-18,-7,0xb58b9e,'Sella la cartografa');
 
 const enemies=[];
-for(let i=0;i<12;i++){
-  const e=humanoid(i%3?0x535b53:0x684c43,i%4===0?0x5a5150:0x3f4644,true);
+for(let i=0;i<15;i++){
+  let e;
+  let archetype;
+  if(i%5===0){
+    e=magicalCreature(); archetype='magical';
+  }else if(i%3===0){
+    e=quadrupedAnimal(); archetype='animal';
+  }else{
+    e=banditGang(i%2?0x684c43:0x535b53); archetype='band';
+  }
   const ex=(Math.random()-.5)*140,ez=(Math.random()-.5)*140;
   e.position.set(ex,terrainHeight(ex,ez),ez);
-  e.userData.hp=3; e.userData.phase=Math.random()*6;
-  e.userData.faction=i%3===0?'hostile':'neutral';
-  e.userData.aggro=e.userData.faction==='hostile';
+  e.userData.phase=Math.random()*6;
+  e.userData.faction=archetype==='band'?'hostile':archetype==='magical'?'magic':'neutral';
+  e.userData.aggro=e.userData.faction==='hostile'||e.userData.faction==='magic';
   e.userData.attackCooldown=0;
-  e.scale.setScalar(.94+((i%3)*.06));
+  e.userData.damage=archetype==='band'?9:archetype==='animal'?7:6;
+  e.userData.speed=archetype==='band'?3.8:archetype==='animal'?4.4:2.8;
+  e.userData.hp=archetype==='band'?4:archetype==='animal'?3:5;
+  e.scale.multiplyScalar(archetype==='band'?(.94+((i%3)*.06)):1);
   scene.add(e); enemies.push(e);
 }
 
@@ -419,7 +468,7 @@ if(target){target.userData.hp--;target.userData.aggro=true;target.position.add(t
 function potion(){if(state.potions>0&&state.hp<state.maxHp){state.potions--;state.hp=Math.min(state.maxHp,state.hp+45);updateHUD();notify('Pozione usata · +45 vigore')}}
 function cycleCamera(){cameraMode=(cameraMode+1)%3;notify(['Prima persona','Terza ravvicinata','Alle spalle'][cameraMode])}
 function gainXp(amount,label='Esperienza'){state.xp+=amount;const needed=100+((state.level-1)*75);if(state.xp>=needed){state.xp-=needed;state.level++;state.stats.vigore++;state.maxHp+=12;state.hp=state.maxHp;notify('Livello '+state.level+' · '+label+' · Vigore aumentato')}updateHUD()}
-function updateHUD(){document.getElementById('gold-count').textContent=state.gold;document.getElementById('potion-count').textContent=state.potions;document.getElementById('rune-count').textContent=state.runes;const pc=document.queryElementSelector('.player-card');if(pc){const p=pc.querySelector('.pname');if(p)p.textContent='Viandante · Lv '+state.level}}
+function updateHUD(){document.getElementById('gold-count').textContent=state.gold;document.getElementById('potion-count').textContent=state.potions;document.getElementById('rune-count').textContent=state.runes;const pc=document.querySelector('.player-card');if(pc){const p=pc.querySelector('.pname');if(p)p.textContent='Viandante · Lv '+state.level}}
 function completeGame(){
   if(gameEnded)return;
   gameEnded=true;state.chapter=3;state.xp+=120;state.runes=3;updateHUD();saveGame();
@@ -489,11 +538,28 @@ for(const e of enemies){
   const d=e.position.distanceTo(player.position);
   const isAggro=e.userData.aggro===true;
   if(isAggro&&d<22){
-    if(d>1.65){const dir=player.position.clone().sub(e.position).normalize();e.position.add(dir.multiplyScalar(dt*(e.userData.faction==='hostile'?3.8:3.1)));e.rotation.y=Math.atan2(dir.x,dir.z);e.userData.parts.leftLeg.rotation.x=Math.sin(e.userData.phase*4)*.5;e.userData.parts.rightLeg.rotation.x=-Math.sin(e.userData.phase*4)*.5}
+    if(d>1.65){
+      const dir=player.position.clone().sub(e.position).normalize();
+      e.position.add(dir.multiplyScalar(dt*(e.userData.speed||3.1)));e.rotation.y=Math.atan2(dir.x,dir.z);
+      if(e.userData.archetype==='band'&&e.userData.parts){
+        e.userData.parts.leftLeg.rotation.x=Math.sin(e.userData.phase*4)*.5;
+        e.userData.parts.rightLeg.rotation.x=-Math.sin(e.userData.phase*4)*.5;
+      }else if(e.userData.archetype==='animal'){
+        for(const leg of e.userData.legs||[])leg.rotation.x=Math.sin(e.userData.phase*4+(leg.position.z>0?0:Math.PI))*.18;
+      }else if(e.userData.archetype==='magical'){
+        for(let i=0;i<(e.userData.wings||[]).length;i++)e.userData.wings[i].rotation.z=Math.sin(e.userData.phase*5+i*Math.PI)*.32;
+      }
+    }
     danger=true;
-    if(d<1.8&&e.userData.attackCooldown<=0){state.hp=Math.max(0,state.hp-(e.userData.faction==='hostile'?9:7));e.userData.attackCooldown=1.05;updateHUD();if(state.hp<=0)notify('Sei caduto · riposa al letto per recuperare')}
+    if(d<1.8&&e.userData.attackCooldown<=0){state.hp=Math.max(0,state.hp-(e.userData.damage||7));e.userData.attackCooldown=1.05;updateHUD();if(state.hp<=0)notify('Sei caduto · riposa al letto per recuperare')}
   }else{
     e.position.x+=Math.sin(e.userData.phase)*dt*.12;
+    if(e.userData.archetype==='animal'){
+      for(const leg of e.userData.legs||[])leg.rotation.x=Math.sin(e.userData.phase*2+(leg.position.z>0?0:Math.PI))*.08;
+    }else if(e.userData.archetype==='magical'){
+      e.position.y+=Math.sin(e.userData.phase*2)*dt*.15;
+      for(const wing of e.userData.wings||[])wing.rotation.z=Math.sin(e.userData.phase*5)*.22;
+    }
   }
 }
 if(state.hp<=0){state.hp=state.maxHp;player.position.set(0,terrainHeight(0,18),18);notify('I custodi ti riportano a Rivaquieta')}
