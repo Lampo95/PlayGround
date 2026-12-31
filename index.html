@@ -87,7 +87,8 @@ const ledger=box(scene,wood,-58,groundY(-58,7)+2.5,7,1.4,.12,.9);ledger.rotation
 const rainCount=650,ra=new Float32Array(rainCount*3);for(let i=0;i<rainCount;i++){ra[i*3]=(Math.random()-.5)*100;ra[i*3+1]=Math.random()*30;ra[i*3+2]=(Math.random()-.5)*100}const rainGeo=new THREE.BufferGeometry();rainGeo.setAttribute('position',new THREE.BufferAttribute(ra,3));const rain=new THREE.Points(rainGeo,new THREE.PointsMaterial({color:0xb6c5c5,size:.07,transparent:true,opacity:.45}));scene.add(rain);
 const keys={},mobile={};let camMode=0,camYaw=0,camPitch=.15,attackTimer=0,attackCooldown=0,quest=0,hp=100,stamina=100,gold=24,potions=2,near=null,paused=false,gameOver=false,last=performance.now(),time=18.67;
 let thiefQuest=0,magicRank=0,xp=0,level=1,attributes={vigore:10,agilita:10,mistica:10},mana=60,maxMana=60;
-try{const save=JSON.parse(localStorage.getItem('velariaSave')||'null');if(save){quest=save.quest??0;thiefQuest=save.thiefQuest??0;magicRank=save.magicRank??0;xp=save.xp??0;level=save.level??1;gold=save.gold??24;potions=save.potions??2;hp=save.hp??100;stamina=save.stamina??100;attributes=save.attributes||attributes}}catch(e){}
+let sideQuest=0,sideCarved=false;
+try{const save=JSON.parse(localStorage.getItem('velariaSave')||'null');if(save){quest=save.quest??0;thiefQuest=save.thiefQuest??0;magicRank=save.magicRank??0;xp=save.xp??0;level=save.level??1;gold=save.gold??24;potions=save.potions??2;hp=save.hp??100;stamina=save.stamina??100;attributes=save.attributes||attributes;sideQuest=save.sideQuest??0;sideCarved=save.sideCarved??false}}catch(e){}
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),2500)}
 function openPanel(title,kicker,html){paused=true;$('#ptitle').textContent=title;$('#pkicker').textContent=kicker;$('#pcontent').innerHTML=html;$('#panel').classList.add('open')}function closePanel(){paused=false;$('#panel').classList.remove('open')}
 $('#close').onclick=closePanel;
@@ -95,12 +96,22 @@ $('#inv').onclick=()=>openPanel('Sacca da viaggio','EQUIPAGGIAMENTO','<p>Spada d
 $('#journal').onclick=()=>openPanel('Cronache del Crepuscolo','DIARIO','<h3>La campana sommersa</h3><p>'+$('#objective').textContent+'</p><h3>Gilda dei Ladri</h3><p class="'+(thiefQuest===2?'questDone':'')+'">'+(thiefQuest===0?'Trova Neral la Ladra.':thiefQuest===1?'Recupera il Sigillo Nero dal forziere.':'Il Sigillo Nero è stato restituito a Neral.')+'</p><h3>Cammino dell’Arcanista</h3><p>'+($('#objective').textContent+' · Rango mistico '+magicRank)+'</p>');
 $('#craft').onclick=()=>openPanel('Forgia e alchimia','ARTIGIANATO','<p>Risorse della sacca: '+fungi+' funghi · '+ironOre+' ferri</p><button id="makePotion">Crea elisir — 1 fungo + 1 ferro</button><p>Elisir disponibili: '+potions+'</p>');document.addEventListener('click',e=>{if(e.target?.id==='makePotion')craftPotion();if(e.target?.id==='closeTalk'||e.target?.id==='continueExplore')closePanel();if(e.target?.id==='saveGame')saveGame();if(e.target?.id==='castFlame')castMagic();if(e.target?.id==='joinMagic')joinMagic()});$('#potion').onclick=drinkPotion;
 let fungi=3,ironOre=2;
-// Marcatore visivo iniziale: targa di prigione e luce della vocazione del Nord.
+// Prigione iniziale giocabile: muro, cella, catene, braciere e targa della fuga.
 const prisonMarker=new THREE.Group();prisonMarker.position.set(-8,groundY(-8,4)+.15,4);scene.add(prisonMarker);
-const northGlyph=cyl(prisonMarker,goldMat,0,1.55,0,.12,1.8,6);northGlyph.rotation.z=.25;
+for(const sx of [-1,1]){
+ box(prisonMarker,stone,sx*3.8,1.5,-.7,1.0,3.0,5.2);
+ box(prisonMarker,stone,sx*3.8,3.15,-.7,.16,.18,5.2);
+}
+box(prisonMarker,stone,0,3.15,-3.35,7.6,.18,1.0);
+box(prisonMarker,stone,0,.32,-3.35,7.6,.64,1.0);
+const northGlyph=cyl(prisonMarker,goldMat,0,1.55,-3.1,.12,1.8,6);northGlyph.rotation.z=.25;
 const prisonBars=new THREE.Group();prisonBars.position.set(-8,groundY(-8,4)+.1,9);scene.add(prisonBars);
-for(let i=-3;i<=3;i++)box(prisonBars,iron, i*.55,1.25,0,.09,2.5,.09);
+for(let i=-3;i<=3;i++)box(prisonBars,iron,i*.55,1.25,0,.09,2.5,.09);
 box(prisonBars,iron,0,.08,0,4,.12,.12);box(prisonBars,iron,0,2.42,0,4,.12,.12);
+for(const sx of [-2.35,2.35]){const braz=cyl(prisonMarker,mat(0x343936),sx,1.0,-1.6,.32,.18,8);braz.material.emissive=new THREE.Color(0x743818);const fire=new THREE.Mesh(new THREE.ConeGeometry(.28,.85,7),new THREE.MeshStandardMaterial({color:0xe3a34f,emissive:0xb94b20,emissiveIntensity:1.6}));fire.position.set(sx,1.55,-1.6);prisonMarker.add(fire)}
+for(let i=0;i<3;i++){const chain=cyl(prisonMarker,iron,-2.4+i*.18,2.12,-2.2,.035,.8,6);chain.rotation.z=.12}
+box(prisonMarker,wood,0,.22,.95,2.1,.44,.9);cyl(prisonMarker,iron,0,.55,.95,.18,.55,8);
+addCollider(-8,4,3.9,3.35,true);
 
 // Silhouette funzionalmente distintive per le creature ostili.
 function styleEnemy(e,kind){
@@ -123,7 +134,7 @@ function styleEnemy(e,kind){
 function drinkPotion(){if(potions<=0)return toast('Nessun elisir rimasto');potions--;hp=Math.min(100,hp+45);toast('Elisir bevuto · +45 vigore')}
 function craftPotion(){if(fungi<1||ironOre<1)return toast('Risorse insufficienti');fungi--;ironOre--;potions++;toast('Elisir creato · 1 disponibile');$('#pcontent').innerHTML='<p>Risorse della sacca: '+fungi+' funghi · '+ironOre+' ferri</p><button id="makePotion">Crea elisir — 1 fungo + 1 ferro</button><p>Elisir disponibili: '+potions+'</p>';}
 function gainXP(amount){xp+=amount;if(xp>=level*100){xp-=level*100;level++;attributes.vigore+=1;attributes.mistica+=1;hp=Math.min(100+level*10,hp+20);toast('Livello '+level+' raggiunto · Vigore +1 · Mistica +1')}}
-function saveGame(){localStorage.setItem('velariaSave',JSON.stringify({quest,thiefQuest,magicRank,xp,level,gold,potions,hp,stamina,attributes}));toast('Progresso salvato')}
+function saveGame(){localStorage.setItem('velariaSave',JSON.stringify({quest,thiefQuest,magicRank,xp,level,gold,potions,hp,stamina,attributes,sideQuest,sideCarved}));toast('Progresso salvato')}
 function castMagic(){if(magicRank<1)return toast('Parla prima con Orran degli Arcani');if(mana<15)return toast('Mana insufficiente');mana-=15;const p=player.root.position;let hit=false;for(const e of enemies){if(!e.root.visible||dist(p,e.root.position)>5.5)continue;const damage=18+attributes.mistica*2;e.hp-=damage;hit=true;toast(e.hp<=0?'Nemico bruciato':'Lancia di fuoco · '+e.hp+' vigore');if(e.hp<=0){e.root.visible=false;gold+=8;gainXP(35);$('#gold').textContent='◈ '+gold}}if(!hit)toast('Fiamma evocata nel vuoto')}
 function joinMagic(){if(magicRank>0)return toast('Sei già iniziato agli Arcani');magicRank=1;gainXP(25);closePanel();toast('Rango mistico 1 · Fiamma appresa')}
 function attack(){if(attackCooldown>0||paused)return;attackCooldown=.65;attackTimer=.25;const p=player.root.position,wep=player.blade;let hit=false;for(const e of enemies){if(!e.root.visible||dist(p,e.root.position)>2.8)continue;const damage=20+attributes.agilita;e.hp-=damage;hit=true;toast(e.hp<=0?'Nemico sconfitto':'Colpo · '+e.hp+' vigore');if(e.hp<=0){e.root.visible=false;gold+=8;gainXP(40);$('#gold').textContent='◈ '+gold}}}
