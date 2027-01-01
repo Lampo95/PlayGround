@@ -1,10 +1,40 @@
 <!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#101619"><title>ECHI DI VELARIA — Cronache del Crepuscolo</title><style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-:root{--ink:#12191b;--panel:#1a2223;--line:#35403d;--cream:#e9dfc5;--muted:#9a9b86;--gold:#e5b967;--mint:#91c9a1;--rust:#d27d59}*{box-sizing:border-box}body{margin:0;background:#101516;color:var(--cream);font-family:'Space Grotesk',sans-serif;min-height:100vh;overflow:hidden}button{font:inherit;color:inherit}#app{height:100vh;min-height:640px;display:grid;grid-template-rows:58px 1fr 48px;background:radial-gradient(ellipse at 48% 47%,#202b28 0,#111719 70%)}.topbar{display:flex;align-items:center;justify-content:space-between;padding:0 25px;border-bottom:1px solid #293331;background:#131a1b;z-index:3}.brand{display:flex;align-items:center;gap:12px}.sigil{width:30px;height:30px;border:1px solid #b98f52;color:#e5b967;display:grid;place-items:center;transform:rotate(45deg);font-family:serif;font-size:20px}.sigil span{transform:rotate(-45deg)}.brand-title{font-size:13px;font-weight:700;letter-spacing:2.5px}.brand-sub{font:9px 'DM Mono';color:#8e968a;letter-spacing:1.6px;margin-top:3px}.top-right{display:flex;align-items:center;gap:22px;font:10px 'DM Mono';letter-spacing:.7px;color:#a6a996}.clock{display:flex;align-items:center;gap:8px}.clock i{width:7px;height:7px;border-radius:50%;background:#dfa85b;box-shadow:0 0 9px #dfa85b}.status{border:1px solid #39423b;padding:7px 10px;color:#c9c4a7}.layout{max-width:1450px;width:100%;margin:auto;padding:17px 22px;display:grid;grid-template-columns:220px minmax(420px,1fr) 242px;gap:15px;min-height:0}.sidebar{display:flex;flex-direction:column;gap:12px;min-height:0}.panel{background:linear-gradient(145deg,#1b2423ee,#151d1eee);border:1px solid #323c37;position:relative}.panel:before{content:'';position:absolute;left:-1px;top:-1px;width:24px;height:1px;background:#d0aa67}.panel-head{padding:12px 13px 10px;border-bottom:1px solid #303a35;display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:1.4px;font-weight:700;color:#d9d2bc}.eyebrow{font:9px 'DM Mono';letter-spacing:1.2px;color:#a28b61}.quest{padding:12px 13px;border-bottom:1px solid #29332f}.quest.active{background:#242d28}.quest-name{font-weight:600;font-size:12px;color:#ebdfc4;margin:5px 0}.quest-copy{font-size:10px;line-height:1.5;color:#a9aa97}.quest-meta{margin-top:8px;display:flex;justify-content:space-between;font:9px 'DM Mono';color:#879085}.gold{color:#dfb46b}.section-label{font:9px 'DM Mono';letter-spacing:1.4px;color:#8e9788;padding:11px 13px 5px}.objective{padding:10px 13px 13px;font-size:11px;line-height:1.55}.objective b{color:#f0d99c;font-weight:500}.pin{color:#dcac62;margin-right:6px}.mini-map-wrap{padding:10px}.mini-map{width:100%;aspect-ratio:1.55;background:#182523;border:1px solid #33433b;display:block;image-rendering:pixelated}.map-note{display:flex;justify-content:space-between;margin-top:7px;font:9px 'DM Mono';color:#93998a}.legend{display:flex;gap:12px;margin-top:8px;font:8px 'DM Mono';color:#9a9e8d}.dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:4px;background:#d5a25c}.dot.red{background:#d97553}.dot.green{background:#82bc8c}.player-card{display:flex;gap:11px;align-items:center;padding:11px 13px}.portrait{width:37px;height:42px;background:#263932;border:1px solid #56604b;display:grid;place-items:center;font-size:22px}.pname{font-size:12px;font-weight:600}.pclass{font:9px 'DM Mono';color:#999b87;margin-top:4px}.meters{padding:0 13px 12px}.meter-line{display:flex;justify-content:space-between;font:9px 'DM Mono';color:#b6b5a1;margin:7px 0 4px}.track{height:5px;background:#303635;overflow:hidden}.fill{height:100%;transition:width .2s}.hp{background:#cb7058}.stamina{background:#e2b55d}.xp{background:#78ab92}.center-stage{display:flex;flex-direction:column;min-width:0;min-height:0;gap:8px}.location-row{height:36px;display:flex;align-items:center;justify-content:space-between;padding:0 5px}.location-name{font-size:12px;letter-spacing:1px;font-weight:600}.location-name span{color:#c79b59;margin-right:8px}.coords{font:9px 'DM Mono';color:#889184}.gameframe{position:relative;flex:1;min-height:300px;border:1px solid #465148;background:#172522;box-shadow:0 10px 40px #0008,inset 0 0 0 4px #111919;overflow:hidden}.gameframe:after{content:'';position:absolute;inset:5px;border:1px solid #eee0b20b;pointer-events:none;z-index:2}.game-canvas{display:block;width:100%;height:100%;image-rendering:auto}.gameframe:before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,#8fb0b018 0%,transparent 45%,#12100c55 100%)}.game-overlay{position:absolute;inset:0;pointer-events:none}.map-badge{position:absolute;left:15px;top:14px;padding:7px 9px;background:#111917c9;border-left:2px solid #c69a55;font:9px 'DM Mono';letter-spacing:.8px;color:#d4ccb0}.map-badge small{display:block;color:#9da190;font-size:8px;margin-top:4px}.nearby,.toast,.dialogue,.combat-banner{position:absolute;background:#111916e8;border:1px solid #69705a;color:#eee2c6;font:10px 'DM Mono'}.nearby{left:50%;bottom:18px;transform:translateX(-50%);padding:8px 12px;white-space:nowrap;opacity:0;transition:opacity .15s}.nearby.show{opacity:1}.interact-key{border:1px solid #766e59;padding:1px 5px;margin-right:6px;color:#e8c47e}.combat-banner{right:13px;top:14px;background:#291c1ad9;border-color:#9a5743;padding:7px 10px;color:#eaa17c;display:none}.combat-banner.show{display:block}.toast{left:50%;top:24px;transform:translate(-50%,-8px);padding:10px 16px;border-color:#87744d;color:#e8d9b6;font:11px 'Space Grotesk';opacity:0;transition:.3s;white-space:nowrap}.toast.on{opacity:1;transform:translate(-50%,0)}.dialogue{display:none;left:50%;bottom:26px;transform:translateX(-50%);width:min(560px,90%);padding:15px 18px;background:#141b19f2;border-color:#8e754a;box-shadow:0 8px 25px #0009;pointer-events:auto}.dialogue.open{display:block}.dialogue-name{font:10px 'DM Mono';letter-spacing:1.3px;color:#e4b96c;margin-bottom:8px}.dialogue-text{font:12px 'Space Grotesk';line-height:1.6;color:#e4ddc8}.dialogue-choice{margin-top:11px;border:1px solid #6d694f;padding:6px 9px;font:10px 'DM Mono';color:#e4ca91;cursor:pointer;background:#202721}.bottom-hud{height:42px;border:1px solid #343d37;background:#171f1e;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font:9px 'DM Mono';color:#969b8c}.controls{display:flex;gap:13px}.key{border:1px solid #485046;color:#ded6bd;padding:3px 5px;font-size:8px;margin-right:4px}.npc-row{padding:10px 12px;border-bottom:1px solid #303833;display:flex;gap:9px;align-items:center}.npc-icon{width:30px;height:30px;background:#26322d;display:grid;place-items:center;border:1px solid #414a3b;font-size:16px}.npc-name{font-size:10px;font-weight:600}.npc-desc{font:9px 'DM Mono';color:#979989;margin-top:4px}.npc-state{margin-left:auto;width:6px;height:6px;background:#8dbf86;border-radius:50%;box-shadow:0 0 6px #8dbf86}.event{padding:11px 12px;font-size:10px;line-height:1.5;color:#b8b7a3;border-bottom:1px solid #303833}.event time{display:block;color:#8d977f;font:9px 'DM Mono';margin-bottom:4px}.inventory{display:flex;gap:6px;padding:12px}.slot{width:38px;height:38px;border:1px solid #465047;background:#202825;display:grid;place-items:center;font-size:17px;position:relative}.slot small{position:absolute;right:3px;bottom:2px;color:#d8c59d;font:8px 'DM Mono'}.world-msg{padding:0 12px 12px;font-size:10px;color:#a5a48e;line-height:1.5}.footer{border-top:1px solid #293331;background:#131a1b;display:flex;align-items:center;justify-content:space-between;padding:0 23px;font:9px 'DM Mono';letter-spacing:.6px;color:#858d80}.footer strong{color:#bda36d;font-weight:400}.footer-right{display:flex;gap:17px}.mobile-controls{display:none}@media(max-width:1050px){.layout{grid-template-columns:185px minmax(360px,1fr);padding:12px;gap:10px}.rightpanel{display:none}.topbar{padding:0 16px}}@media(max-width:700px){body{overflow:auto}#app{height:100dvh;min-height:580px;grid-template-rows:50px 1fr 38px}.brand-title{font-size:11px}.brand-sub{font-size:8px}.top-right{gap:9px;font-size:8px}.status{display:none}.layout{display:flex;flex-direction:column;padding:7px;gap:7px}.leftpanel{display:none}.center-stage{flex:1}.location-row{height:25px}.gameframe{min-height:250px;max-height:calc(100dvh - 190px)}.bottom-hud{height:35px}.controls{gap:5px}.controls .hint:nth-child(n+4){display:none}.footer{padding:0 10px;font-size:8px}.footer-right{gap:8px}.coords{display:none}.mobile-controls{position:absolute;display:block;inset:0;pointer-events:none}.dpad{position:absolute;bottom:16px;left:14px;width:112px;height:100px;pointer-events:auto}.dpad button,.mobile-action{position:absolute;background:#111a17bb;border:1px solid #aeb49377;color:#efdfb9;border-radius:5px;width:36px;height:34px;font-size:15px;touch-action:none}.dpad .up{left:38px;top:0}.dpad .down{left:38px;bottom:0}.dpad .left{left:0;top:33px}.dpad .right{right:0;top:33px}.mobile-action{right:16px;bottom:20px;width:53px;height:53px;border-radius:50%;background:#532d27bb;border-color:#d67c5d}.mobile-action.interact{right:77px;bottom:54px;width:39px;height:39px;background:#24382cbb;border-color:#91bd8e}}
-</style></head><body><div id="app"><header class="topbar"><div class="brand"><div class="sigil"><span>✦</span></div><div><div class="brand-title">ECHI DI VELARIA</div><div class="brand-sub">CRONACHE DEL CREPUSCOLO</div></div></div><div class="top-right"><div class="clock"><i></i><span id="daytime">GIORNO I · 08:40</span></div><div class="status">✧ <span id="weather">PIOGGIA LIEVE</span></div><div>◈ <span id="gold-count">42</span> CORONE</div></div></header><main class="layout">
-<aside class="sidebar leftpanel"><section class="panel"><div class="panel-head"><span>DIARIO</span><span class="eyebrow">J</span></div><div class="quest active"><div class="eyebrow">TRAMA PRINCIPALE · I</div><div class="quest-name" id="main-quest-title">La campana sommersa</div><div class="quest-copy" id="main-quest-copy">Trova Maera alla locanda di Rivaquieta. Qualcosa ha risposto dal lago.</div><div class="quest-meta"><span>✦ EPICA</span><span class="gold">+120 PE</span></div></div><div class="quest"><div class="eyebrow">INCARICO LOCALE</div><div class="quest-name">La farina scomparsa</div><div class="quest-copy">Il mugnaio Aldo cerca le sue provviste rubate.</div><div class="quest-meta"><span>○ FACOLTATIVA</span><span class="gold">+35 PE</span></div></div><div class="quest"><div class="eyebrow">RUMOR · SCONOSCIUTO</div><div class="quest-name">Luci tra i salici</div><div class="quest-copy">Una lanterna appare ogni notte nel bosco.</div><div class="quest-meta"><span>◇ ESPLORAZIONE</span><span>???</span></div></div></section><section class="panel"><div class="panel-head"><span>OBIETTIVO ATTUALE</span><span class="gold">⌖</span></div><div class="objective" id="objective"><span class="pin">◆</span><b>Parla con Maera</b> alla locanda di Rivaquieta.<div style="margin-top:7px;color:#909789;font-size:10px">Segui il sentiero a sud-est. La gente del posto può aiutarti.</div></div></section><section class="panel"><div class="panel-head"><span>MAPPA DELLE TERRE</span><span class="eyebrow">M</span></div><div class="mini-map-wrap"><canvas class="mini-map" id="minimap" width="188" height="122"></canvas><div class="map-note"><span id="region-label">FOSSA DELLE FELCI</span><span>◉ 1.2 km²</span></div><div class="legend"><span><i class="dot"></i>Tu</span><span><i class="dot red"></i>Minaccia</span><span><i class="dot green"></i>Alleato</span></div></div></section><section class="panel"><div class="player-card"><div class="portrait">♙</div><div><div class="pname">Viandante</div><div class="pclass">LAMA ERRANTE · LIV. <span id="level">1</span></div></div></div><div class="meters"><div class="meter-line"><span>VIGORE</span><span id="hp-label">100 / 100</span></div><div class="track"><div class="fill hp" id="hp-fill" style="width:100%"></div></div><div class="meter-line"><span>RESISTENZA</span><span id="st-label">100 / 100</span></div><div class="track"><div class="fill stamina" id="st-fill" style="width:100%"></div></div><div class="meter-line"><span>ESPERIENZA</span><span id="xp-label">0 / 100</span></div><div class="track"><div class="fill xp" id="xp-fill" style="width:0%"></div></div></div></section></aside>
-<section class="center-stage"><div class="location-row"><div class="location-name"><span>⌖</span><span id="location">FOSSA DELLE FELCI</span></div><div class="coords" id="coords">N 41° 08′ · E 12° 44′</div></div><div class="gameframe"><canvas class="game-canvas" id="game" width="640" height="400" aria-label="Mondo 3D di gioco"></canvas><div class="game-overlay"><div class="map-badge" id="area-badge">LA FRONTIERA DI VELARIA<small>Regno antico · Terre del nord</small></div><div class="combat-banner" id="combat">⚠ PERICOLO — PREPARATI A COMBATTERE</div><div class="nearby" id="nearby"><span class="interact-key">E</span><span id="nearby-text">Parla</span></div><div class="toast" id="toast"></div><div class="dialogue" id="dialogue"><div class="dialogue-name" id="dialogue-name">MAERA</div><div class="dialogue-text" id="dialogue-text"></div><button class="dialogue-choice" id="dialogue-choice">Continua →</button></div><div class="mobile-controls"><div class="dpad"><button class="up" data-dir="up">▲</button><button class="down" data-dir="down">▼</button><button class="left" data-dir="left">◀</button><button class="right" data-dir="right">▶</button></div><button class="mobile-action interact" id="touch-interact">E</button><button class="mobile-action" id="touch-attack">⚔</button></div></div></div><div class="bottom-hud"><div class="controls"><span class="hint"><i class="key">WASD</i>MUOVI</span><span class="hint"><i class="key">SPAZIO</i>ATTACCA</span><span class="hint"><i class="key">E</i>INTERAGISCI</span><span class="hint"><i class="key">SHIFT</i>SCATTO</span></div><span id="combat-hint">IL MONDO TI ASPETTA</span></div></section>
-<aside class="sidebar rightpanel"><section class="panel"><div class="panel-head"><span>VOCI DI RIVAQUIETA</span><span class="eyebrow">✧</span></div><div class="npc-row"><div class="npc-icon">♟</div><div><div class="npc-name">Maera Voss</div><div class="npc-desc">Locandiera · cerca te</div></div><i class="npc-state"></i></div><div class="npc-row"><div class="npc-icon">♜</div><div><div class="npc-name">Aldo, il mugnaio</div><div class="npc-desc">Mulino · provviste rubate</div></div><i class="npc-state"></i></div><div class="npc-row"><div class="npc-icon">♙</div><div><div class="npc-name">Guardia Elian</div><div class="npc-desc">Pattuglia il ponte</div></div><i class="npc-state" style="background:#daa35b;box-shadow:0 0 6px #daa35b"></i></div><div class="section-label">ULTIME NOTIZIE</div><div class="event"><time>ALBA · RIVAQUIETA</time>«La campana ha suonato. Ma la torre è vuota da un secolo.»</div><div class="event"><time>IERI SERA · PORTO VECCHIO</time>Due viaggiatori non sono tornati dal sentiero delle rovine.</div><div class="section-label">BORSA DA VIAGGIO</div><div class="inventory"><div class="slot" title="Spada del viandante">⚔<small>1</small></div><div class="slot" title="Pozione di cura">⚗<small id="potion-count">2</small></div><div class="slot" title="Runa spezzata">◈<small id="rune-count">0</small></div><div class="slot" title="Reliquie">▧<small>0</small></div></div><div class="world-msg">La pioggia porta con sé voci da un altro tempo. La campana sommersa ti sta chiamando.</div></section></aside></main><footer class="footer"><span>ALPHA GIOCABILE <strong>·</strong> SALVATAGGIO AUTOMATICO</span><div class="footer-right"><span>◆ UN MONDO CHE RESPIRA</span><span>V 0.1.4</span></div></footer></div>
+:root{--ink:#12191b;--panel:#1a2223;--line:#35403d;--cream:#e9dfc5;--muted:#9a9b86;--gold:#e5b967;--mint:#91c9a1;--rust:#d27d59}*{box-sizing:border-box}body{margin:0;background:#101516;color:var(--cream);font-family:'Space Grotesk',sans-serif;min-height:100vh;overflow:hidden}button{font:inherit;color:inherit}#app{height:100vh;min-height:640px;display:grid;grid-template-rows:58px 1fr 48px;background:radial-gradient(ellipse at 48% 47%,#202b28 0,#111719 70%)}.topbar{display:flex;align-items:center;justify-content:space-between;padding:0 25px;border-bottom:1px solid #293331;background:#131a1b;z-index:3}.brand{display:flex;align-items:center;gap:12px}.sigil{width:30px;height:30px;border:1px solid #b98f52;color:#e5b967;display:grid;place-items:center;transform:rotate(45deg);font-family:serif;font-size:20px}.sigil span{transform:rotate(-45deg)}.brand-title{font-size:13px;font-weight:700;letter-spacing:2.5px}.brand-sub{font:9px 'DM Mono';color:#8e968a;letter-spacing:1.6px;margin-top:3px}.top-right{display:flex;align-items:center;gap:22px;font:10px 'DM Mono';letter-spacing:.7px;color:#a6a996}.clock{display:flex;align-items:center;gap:8px}.clock i{width:7px;height:7px;border-radius:50%;background:#dfa85b;box-shadow:0 0 9px #dfa85b}.status{border:1px solid #39423b;padding:7px 10px;color:#c9c4a7}.layout{max-width:1450px;width:100%;margin:auto;padding:17px 22px;display:grid;grid-template-columns:220px minmax(420px,1fr) 242px;gap:15px;min-height:0}.sidebar{display:flex;flex-direction:column;gap:12px;min-height:0}.panel{background:linear-gradient(145deg,#1b2423ee,#151d1eee);border:1px solid #323c37;position:relative}.panel:before{content:'';position:absolute;left:-1px;top:-1px;width:24px;height:1px;background:#d0aa67}.panel-head{padding:12px 13px 10px;border-bottom:1px solid #303a35;display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:1.4px;font-weight:700;color:#d9d2bc}.eyebrow{font:9px 'DM Mono';letter-spacing:1.2px;color:#a28b61}.quest{padding:12px 13px;border-bottom:1px solid #29332f}.quest.active{background:#242d28}.quest-name{font-weight:600;font-size:12px;color:#ebdfc4;margin:5px 0}.quest-copy{font-size:10px;line-height:1.5;color:#a9aa97}.quest-meta{margin-top:8px;display:flex;justify-content:space-between;font:9px 'DM Mono';color:#879085}.gold{color:#dfb46b}.section-label{font:9px 'DM Mono';letter-spacing:1.4px;color:#8e9788;padding:11px 13px 5px}.objective{padding:10px 13px 13px;font-size:11px;line-height:1.55}.objective b{color:#f0d99c;font-weight:500}.pin{color:#dcac62;margin-right:6px}.mini-map-wrap{padding:10px}.mini-map{width:100%;aspect-ratio:1.55;background:#182523;border:1px solid #33433b;display:block;image-rendering:pixelated}.map-note{display:flex;justify-content:space-between;margin-top:7px;font:9px 'DM Mono';color:#93998a}.legend{display:flex;gap:12px;margin-top:8px;font:8px 'DM Mono';color:#9a9e8d}.dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:4px;background:#d5a25c}.dot.red{background:#d97553}.dot.green{background:#82bc8c}.player-card{display:flex;gap:11px;align-items:center;padding:11px 13px}.portrait{width:37px;height:42px;background:#263932;border:1px solid #56604b;display:grid;place-items:center;font-size:22px}.pname{font-size:12px;font-weight:600}.pclass{font:9px 'DM Mono';color:#999b87;margin-top:4px}.meters{padding:0 13px 12px}.meter-line{display:flex;justify-content:space-between;font:9px 'DM Mono';color:#b6b5a1;margin:7px 0 4px}.track{height:5px;background:#303635;overflow:hidden}.fill{height:100%;transition:width .2s}.hp{background:#cb7058}.stamina{background:#e2b55d}.xp{background:#78ab92}.center-stage{display:flex;flex-direction:column;min-width:0;min-height:0;gap:8px}.location-row{height:36px;display:flex;align-items:center;justify-content:space-between;padding:0 5px}.location-name{font-size:12px;letter-spacing:1px;font-weight:600}.location-name span{color:#c79b59;margin-right:8px}.coords{font:9px 'DM Mono';color:#889184}.gameframe{position:relative;flex:1;min-height:300px;border:1px solid #465148;background:#172522;box-shadow:0 10px 40px #0008,inset 0 0 0 4px #111919;overflow:hidden}.gameframe:after{content:'';position:absolute;inset:5px;border:1px solid #eee0b20b;pointer-events:none;z-index:2}.game-canvas{display:block;width:100%;height:100%;image-rendering:auto}.gameframe:before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,#8fb0b018 0%,transparent 45%,#12100c55 100%)}.game-overlay{position:absolute;inset:0;pointer-events:none}.map-badge{position:absolute;left:15px;top:14px;padding:7px 9px;background:#111917c9;border-left:2px solid #c69a55;font:9px 'DM Mono';letter-spacing:.8px;color:#d4ccb0}.map-badge small{display:block;color:#9da190;font-size:8px;margin-top:4px}.nearby,.toast,.dialogue,.combat-banner{position:absolute;background:#111916e8;border:1px solid #69705a;color:#eee2c6;font:10px 'DM Mono'}.nearby{left:50%;bottom:18px;transform:translateX(-50%);padding:8px 12px;white-space:nowrap;opacity:0;transition:opacity .15s}.nearby.show{opacity:1}.interact-key{border:1px solid #766e59;padding:1px 5px;margin-right:6px;color:#e8c47e}.combat-banner{right:13px;top:14px;background:#291c1ad9;border-color:#9a5743;padding:7px 10px;color:#eaa17c;display:none}.combat-banner.show{display:block}.toast{left:50%;top:24px;transform:translate(-50%,-8px);padding:10px 16px;border-color:#87744d;color:#e8d9b6;font:11px 'Space Grotesk';opacity:0;transition:.3s;white-space:nowrap}.toast.on{opacity:1;transform:translate(-50%,0)}.dialogue{display:none;left:50%;bottom:26px;transform:translateX(-50%);width:min(560px,90%);padding:15px 18px;background:#141b19f2;border-color:#8e754a;box-shadow:0 8px 25px #0009;pointer-events:auto}.dialogue.open{display:block;z-index:10}.dialogue-name{font:10px 'DM Mono';letter-spacing:1.3px;color:#e4b96c;margin-bottom:8px}.dialogue-text{font:12px 'Space Grotesk';line-height:1.6;color:#e4ddc8}.dialogue-choice{margin-top:11px;border:1px solid #6d694f;padding:6px 9px;font:10px 'DM Mono';color:#e4ca91;cursor:pointer;background:#202721}.bottom-hud{height:42px;border:1px solid #343d37;background:#171f1e;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font:9px 'DM Mono';color:#969b8c}.controls{display:flex;gap:13px}.key{border:1px solid #485046;color:#ded6bd;padding:3px 5px;font-size:8px;margin-right:4px}.npc-row{padding:10px 12px;border-bottom:1px solid #303833;display:flex;gap:9px;align-items:center}.npc-icon{width:30px;height:30px;background:#26322d;display:grid;place-items:center;border:1px solid #414a3b;font-size:16px}.npc-name{font-size:10px;font-weight:600}.npc-desc{font:9px 'DM Mono';color:#979989;margin-top:4px}.npc-state{margin-left:auto;width:6px;height:6px;background:#8dbf86;border-radius:50%;box-shadow:0 0 6px #8dbf86}.event{padding:11px 12px;font-size:10px;line-height:1.5;color:#b8b7a3;border-bottom:1px solid #303833}.event time{display:block;color:#8d977f;font:9px 'DM Mono';margin-bottom:4px}.inventory{display:flex;gap:6px;padding:12px}.slot{width:38px;height:38px;border:1px solid #465047;background:#202825;display:grid;place-items:center;font-size:17px;position:relative}.slot small{position:absolute;right:3px;bottom:2px;color:#d8c59d;font:8px 'DM Mono'}.world-msg{padding:0 12px 12px;font-size:10px;color:#a5a48e;line-height:1.5}.footer{border-top:1px solid #293331;background:#131a1b;display:flex;align-items:center;justify-content:space-between;padding:0 23px;font:9px 'DM Mono';letter-spacing:.6px;color:#858d80}.footer strong{color:#bda36d;font-weight:400}.footer-right{display:flex;gap:17px}.mobile-controls{display:none}@media(max-width:1050px){.layout{grid-template-columns:185px minmax(360px,1fr);padding:12px;gap:10px}.rightpanel{display:none}.topbar{padding:0 16px}}@media(max-width:700px){body{overflow:auto}#app{height:100dvh;min-height:580px;grid-template-rows:50px 1fr 38px}.brand-title{font-size:11px}.brand-sub{font-size:8px}.top-right{gap:9px;font-size:8px}.status{display:none}.layout{margin:0;height:100%;min-height:0;display:flex;flex-direction:column;padding:7px;gap:7px}.leftpanel{display:none}.center-stage{flex:1;min-height:0}.location-row{height:25px}.gameframe{min-height:250px;max-height:calc(100dvh - 190px)}.bottom-hud{height:35px}.controls{gap:5px}.controls .hint:nth-child(n+4){display:none}.footer{padding:0 10px;font-size:8px}.footer-right{gap:8px}.coords{display:none}.mobile-controls{position:absolute;display:block;inset:0;pointer-events:none}.dpad{position:absolute;bottom:16px;left:14px;width:112px;height:100px;pointer-events:auto}.dpad button,.mobile-action{position:absolute;background:#111a17bb;border:1px solid #aeb49377;color:#efdfb9;border-radius:5px;width:36px;height:34px;font-size:15px;touch-action:none}.dpad .up{left:38px;top:0}.dpad .down{left:38px;bottom:0}.dpad .left{left:0;top:33px}.dpad .right{right:0;top:33px}.mobile-action{right:16px;bottom:20px;width:53px;height:53px;border-radius:50%;background:#532d27bb;border-color:#d67c5d}.mobile-action.interact{right:77px;bottom:54px;width:39px;height:39px;background:#24382cbb;border-color:#91bd8e}}
+.mobile-action,.dpad button{pointer-events:auto;-webkit-user-select:none;user-select:none;touch-action:none;z-index:6}
+.dpad button:active,.dpad button.pressed,.mobile-action:active,.mobile-action.pressed{transform:scale(.9);background:#3b5142ee;border-color:#f1cf80;color:#fff4d6}
+.mobile-action{box-shadow:0 5px 18px #0009}
+.mobile-action.spell{right:18px;bottom:96px;width:43px;height:43px;font-size:17px;background:#1d3640bb;border-color:#82c0b2;color:#b9eee0}
+.game-canvas{touch-action:none}
+.rightpanel{overflow-y:auto;scrollbar-width:thin}
+.quest.done{opacity:.82}.quest.done .quest-name{color:#a7c9aa}
+.quest.done .quest-meta .gold{color:#91c39c}
+.guild-summary{padding:0 12px 12px;font-size:10px;line-height:1.55;color:#beb89f}
+.guild-summary b{color:#e5c27c;font-weight:500}
+.modal{position:fixed;inset:0;z-index:40;background:#060b0bf0;display:none;place-items:center;padding:18px}
+.modal.open{display:grid}
+.modal-card{width:min(790px,100%);max-height:88vh;overflow:auto;background:#17201f;border:1px solid #806d48;box-shadow:0 24px 80px #000e;padding:18px}
+.modal-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #39453e;padding-bottom:12px;font-size:14px;letter-spacing:2px;font-weight:700;color:#e8d9b6}
+.modal-head button{background:#232c28;border:1px solid #63705c;color:#e8d9b6;width:34px;height:34px;cursor:pointer;pointer-events:auto}
+.modal-sub{font-size:11px;color:#a9aa93;line-height:1.6;margin:12px 0 14px}
+.guild-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:11px}
+.guild-card{border:1px solid #3c4a41;background:#1d2825;padding:12px}
+.guild-card.active{border-color:#d2aa63;background:#283229}
+.guild-card h3{margin:0 0 5px;font-size:12px;display:flex;justify-content:space-between;gap:8px}
+.guild-card p{margin:0 0 9px;font-size:10px;line-height:1.5;color:#a8aa96;min-height:32px}
+.guild-card .meta{font:9px 'DM Mono';color:#c8b383;line-height:1.7}
+.guild-card .bar{height:4px;background:#303b36;margin:6px 0 9px;overflow:hidden}.guild-card .bar i{display:block;height:100%;background:#d2a65e}
+.guild-btn{display:block;width:100%;padding:7px 8px;border:1px solid #7e7254;background:#252f29;color:#ecd8a9;font:10px 'DM Mono';cursor:pointer;pointer-events:auto}
+.guild-btn:hover{background:#334036}
+.guild-btn.active{background:#4a3d26;border-color:#e0b56b;color:#fff1c9}
+.guild-rep{font:9px 'DM Mono';color:#8eaf96;margin-top:7px}
+#guild-toggle{cursor:pointer;background:#1b2522;color:#e5c27c;pointer-events:auto;border:1px solid #465148;padding:7px 10px;font:10px 'DM Mono';letter-spacing:.7px}
+@media(max-width:700px){#guild-toggle{padding:5px 6px;font-size:8px}.nearby{bottom:172px;max-width:calc(100% - 24px);white-space:normal;text-align:center;line-height:1.45}.mobile-controls{z-index:6}.dialogue{bottom:18px;width:calc(100% - 24px)}}
+</style></head><body><div id="app"><header class="topbar"><div class="brand"><div class="sigil"><span>✦</span></div><div><div class="brand-title">ECHI DI VELARIA</div><div class="brand-sub">CRONACHE DEL CREPUSCOLO</div></div></div><div class="top-right"><div class="clock"><i></i><span id="daytime">GIORNO I · 08:40</span></div><div class="status">✧ <span id="weather">PIOGGIA LIEVE</span></div><button id="guild-toggle" type="button">⚔ GILDE</button><div>◈ <span id="gold-count">42</span> CORONE</div></div></header><main class="layout">
+<aside class="sidebar leftpanel"><section class="panel"><div class="panel-head"><span>DIARIO</span><span class="eyebrow">J</span></div><div class="quest active" id="main-quest"><div class="eyebrow" id="main-quest-eyebrow">TRAMA PRINCIPALE · I</div><div class="quest-name" id="main-quest-title">La campana sommersa</div><div class="quest-copy" id="main-quest-copy">Trova Maera alla locanda di Rivaquieta. Qualcosa ha risposto dal lago.</div><div class="quest-meta"><span id="main-quest-status">✦ EPICA</span><span class="gold" id="main-quest-reward">+120 PE</span></div></div><div class="quest" id="aldo-quest"><div class="eyebrow">INCARICO LOCALE</div><div class="quest-name">La farina scomparsa</div><div class="quest-copy" id="aldo-quest-copy">Il mugnaio Aldo cerca le sue provviste rubate.</div><div class="quest-meta"><span id="aldo-quest-status">○ FACOLTATIVA</span><span class="gold" id="aldo-quest-reward">+35 PE</span></div></div><div class="quest" id="lamp-quest"><div class="eyebrow">RUMOR · SCONOSCIUTO</div><div class="quest-name">Luci tra i salici</div><div class="quest-copy" id="lamp-quest-copy">Una lanterna appare ogni notte nel bosco.</div><div class="quest-meta"><span id="lamp-quest-status">◇ ESPLORAZIONE</span><span class="gold" id="lamp-quest-reward">+30 PE</span></div></div></section><section class="panel"><div class="panel-head"><span>OBIETTIVO ATTUALE</span><span class="gold">⌖</span></div><div class="objective" id="objective"><span class="pin">◆</span><b>Parla con Maera</b> alla locanda di Rivaquieta.<div style="margin-top:7px;color:#909789;font-size:10px">Segui il sentiero a sud-est. La gente del posto può aiutarti.</div></div></section><section class="panel"><div class="panel-head"><span>MAPPA DELLE TERRE</span><span class="eyebrow">M</span></div><div class="mini-map-wrap"><canvas class="mini-map" id="minimap" width="188" height="122"></canvas><div class="map-note"><span id="region-label">FOSSA DELLE FELCI</span><span>◉ 1.2 km²</span></div><div class="legend"><span><i class="dot"></i>Tu</span><span><i class="dot red"></i>Minaccia</span><span><i class="dot green"></i>Alleato</span></div></div></section><section class="panel"><div class="player-card"><div class="portrait">♙</div><div><div class="pname">Viandante</div><div class="pclass">LAMA ERRANTE · LIV. <span id="level">1</span></div></div></div><div class="meters"><div class="meter-line"><span>VIGORE</span><span id="hp-label">100 / 100</span></div><div class="track"><div class="fill hp" id="hp-fill" style="width:100%"></div></div><div class="meter-line"><span>RESISTENZA</span><span id="st-label">100 / 100</span></div><div class="track"><div class="fill stamina" id="st-fill" style="width:100%"></div></div><div class="meter-line"><span>ESPERIENZA</span><span id="xp-label">0 / 100</span></div><div class="track"><div class="fill xp" id="xp-fill" style="width:0%"></div></div></div></section></aside>
+<section class="center-stage"><div class="location-row"><div class="location-name"><span>⌖</span><span id="location">FOSSA DELLE FELCI</span></div><div class="coords" id="coords">N 41° 08′ · E 12° 44′</div></div><div class="gameframe"><canvas class="game-canvas" id="game" width="640" height="400" aria-label="Mondo 3D di gioco"></canvas><div class="game-overlay"><div class="map-badge" id="area-badge">LA FRONTIERA DI VELARIA<small>Regno antico · Terre del nord</small></div><div class="combat-banner" id="combat">⚠ PERICOLO — PREPARATI A COMBATTERE</div><div class="nearby" id="nearby"><span class="interact-key">E</span><span id="nearby-text">Parla</span></div><div class="toast" id="toast"></div><div class="dialogue" id="dialogue"><div class="dialogue-name" id="dialogue-name">MAERA</div><div class="dialogue-text" id="dialogue-text"></div><button class="dialogue-choice" id="dialogue-choice">Continua →</button></div><div class="mobile-controls"><div class="dpad"><button class="up" data-dir="up">▲</button><button class="down" data-dir="down">▼</button><button class="left" data-dir="left">◀</button><button class="right" data-dir="right">▶</button></div><button class="mobile-action interact" id="touch-interact">E</button><button class="mobile-action" id="touch-attack">⚔</button><button class="mobile-action spell" id="touch-spell">✦</button></div></div></div><div class="bottom-hud"><div class="controls"><span class="hint"><i class="key">WASD</i>MUOVI</span><span class="hint"><i class="key">SPAZIO</i>ATTACCA</span><span class="hint"><i class="key">E</i>INTERAGISCI</span><span class="hint"><i class="key">Q</i>MAGIA</span><span class="hint"><i class="key">SHIFT</i>SCATTO</span></div><span id="combat-hint">IL MONDO TI ASPETTA</span></div></section>
+<aside class="sidebar rightpanel"><section class="panel"><div class="panel-head"><span>VOCI DI RIVAQUIETA</span><span class="eyebrow">✧</span></div><div class="npc-row"><div class="npc-icon">♟</div><div><div class="npc-name">Maera Voss</div><div class="npc-desc">Locandiera · cerca te</div></div><i class="npc-state"></i></div><div class="npc-row"><div class="npc-icon">♜</div><div><div class="npc-name">Aldo, il mugnaio</div><div class="npc-desc">Mulino · provviste rubate</div></div><i class="npc-state"></i></div><div class="npc-row"><div class="npc-icon">♙</div><div><div class="npc-name">Guardia Elian</div><div class="npc-desc">Pattuglia il ponte</div></div><i class="npc-state" style="background:#daa35b;box-shadow:0 0 6px #daa35b"></i></div><div class="section-label">ULTIME NOTIZIE</div><div class="event"><time>ALBA · RIVAQUIETA</time>«La campana ha suonato. Ma la torre è vuota da un secolo.»</div><div class="event"><time>IERI SERA · PORTO VECCHIO</time>Due viaggiatori non sono tornati dal sentiero delle rovine.</div><div class="section-label">BORSA DA VIAGGIO</div><div class="inventory"><div class="slot" title="Spada del viandante">⚔<small>1</small></div><div class="slot" title="Pozione di cura">⚗<small id="potion-count">2</small></div><div class="slot" title="Runa spezzata">◈<small id="rune-count">0</small></div><div class="slot" title="Reliquie">▧<small>0</small></div></div><div class="world-msg">La pioggia porta con sé voci da un altro tempo. La campana sommersa ti sta chiamando.</div><div class="guild-summary" id="guild-summary">Gilde: apri il registro <b>⚔ GILDE</b> per scegliere una campagna.</div></section></aside></main><footer class="footer"><span>1 ORA = 20 MIN <strong>·</strong> SALVATAGGIO AUTOMATICO</span><div class="footer-right"><span>◆ UN MONDO CHE RESPIRA</span><span>V 0.1.4</span></div></footer></div>
+<div class="modal" id="guild-modal" aria-hidden="true"><div class="modal-card"><div class="modal-head"><span>CAMPI DI GILDA</span><button id="guild-close" type="button" aria-label="Chiudi">✕</button></div><div class="modal-sub">Scegli una gilda e guadagna reputazione. La campagna attiva avanza con le tue imprese: banditi per Ladri e Guardie, creature magiche per i Maghi, animali e magie per i Cacciatori, rune per il Culto del Nord.</div><div class="guild-grid" id="guild-body"></div></div></div>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 
@@ -29,6 +59,7 @@ Object.assign(sun.shadow.camera, {left:-110,right:110,top:110,bottom:-110,near:1
 scene.add(sun);
 
 const std = (color, rough=.8, metal=0) => new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal});
+const flat = (color, rough=.86, metal=0) => new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal,flatShading:true});
 
 // Procedural relief mesh. The inhabited square is gently leveled while hills,
 // ravines and distant peaks remain visible and reachable around it.
@@ -158,172 +189,264 @@ for(const building of buildingSolids){
 }
 const innInterior=interiors[0].room;
 
-function humanoid(color=0x7f8c74,armor=0x62675f,enemy=false,variant=0) {
+// Old stone bridge at the eastern road. The third rune rests beneath its arch.
+const bridgeBase=terrainHeight(62,28);
+for(const x of [57.5,66.5]){
+  const pillar=mesh(new THREE.CylinderGeometry(.72,.9,4.2,6),std(0x65665d,.9),[x,bridgeBase+2.1,28]);pillar.castShadow=true;
+  mesh(new THREE.BoxGeometry(1.9,.55,3.8),std(0x555750,.88),[x,bridgeBase+.25,28]);
+}
+mesh(new THREE.BoxGeometry(11,1.05,4.2),std(0x5d5f56,.88),[62,bridgeBase+4.55,28]);
+mesh(new THREE.BoxGeometry(11.6,.22,4.7),std(0x777769,.8),[62,bridgeBase+5.12,28]);
+for(let i=0;i<7;i++)mesh(new THREE.BoxGeometry(.36,1.05,.36),std(0x6f6e60,.86),[57.4+i*1.53,bridgeBase+5.72,26.25]);
+for(let i=0;i<7;i++)mesh(new THREE.BoxGeometry(.36,1.05,.36),std(0x6f6e60,.86),[57.4+i*1.53,bridgeBase+5.72,29.75]);
+
+const runeLocations=[
+  {id:0,name:'Bosco occidentale',x:-62,z:26},
+  {id:1,name:'Riva del lago',x:-66,z:-66},
+  {id:2,name:'Sotto il ponte vecchio',x:62,z:28}
+];
+const runePickups=[];
+for(const loc of runeLocations){
+  const runeGroup=new THREE.Group();
+  const baseY=terrainHeight(loc.x,loc.z);
+  runeGroup.position.set(loc.x,baseY+1.45,loc.z);
+  const crystalMat=new THREE.MeshStandardMaterial({color:0x9ce7d3,emissive:0x3f9b86,emissiveIntensity:1.25,roughness:.2,metalness:.35,flatShading:true});
+  const crystal=mesh(new THREE.OctahedronGeometry(.42,0),crystalMat,[0,0,0],runeGroup);crystal.scale.set(.8,1.35,.8);
+  const ring=mesh(new THREE.TorusGeometry(.62,.045,5,10),flat(0xd9c17f,.35,.55),[0,-.35,0],runeGroup);ring.rotation.x=Math.PI/2;
+  const beam=mesh(new THREE.CylinderGeometry(.08,.34,8,6,1,true),new THREE.MeshBasicMaterial({color:0x8fe4cf,transparent:true,opacity:.16,side:THREE.DoubleSide,depthWrite:false}),[0,3.4,0],runeGroup);
+  const runeLight=new THREE.PointLight(0x8fe4cf,2.2,15);runeLight.position.set(0,1,0);runeGroup.add(runeLight);
+  runeGroup.userData={type:'rune',runeId:loc.id,name:loc.name,baseY:runeGroup.position.y,light:runeLight,crystal,ring,beam};
+  scene.add(runeGroup);runePickups.push(runeGroup);
+}
+
+// The lantern of "Luci tra i salici", planted in the willow hollow south-west.
+const lanternBase=terrainHeight(-58,-62);
+const lanternGroup=new THREE.Group();lanternGroup.position.set(-58,lanternBase,-62);
+mesh(new THREE.CylinderGeometry(.10,.16,3.3,6),std(0x3e3327,.9),[0,1.65,0],lanternGroup);
+mesh(new THREE.BoxGeometry(.95,.12,.12),std(0x3e3327,.9),[.38,3.2,0],lanternGroup);
+const lanternLamp=mesh(new THREE.OctahedronGeometry(.30,0),new THREE.MeshStandardMaterial({color:0xffd48b,emissive:0xd68a35,emissiveIntensity:1.5,roughness:.35}),[.76,2.88,0],lanternGroup);lanternLamp.scale.set(.8,1.2,.8);
+const lanternLight=new THREE.PointLight(0xffbd6b,3.2,20);lanternLight.position.set(.76,2.7,0);lanternGroup.add(lanternLight);
+lanternGroup.userData={type:'lantern',lamp:lanternLamp,light:lanternLight};
+scene.add(lanternGroup);
+
+function humanoid(color=0x7f8c74,armor=0x62675f,enemy=false,variant=0,opts={}) {
   const g=new THREE.Group();
-  const skin=std(enemy?0x6f7068:[0xc99f7a,0xb98d68,0x8d624d,0xd3b38d][variant%4],.88);
-  const cloth=std(color,.91); const clothDark=std(enemy?0x2d3432:0x414a44,.94);
-  const metal=std(armor,.32,.68); const metalDark=std(enemy?0x252b2c:0x454d48,.38,.64);
-  const leather=std(enemy?0x342920:0x674b35,.82,.08); const gold=std(0xd4b56f,.38,.52);
-  const edge=std(enemy?0x171c1d:0x29332f,.58,.38); const rune=std(0x91b7a8,.22,.18);
-  g.userData.parts={};
+  const hero=!!opts.hero;
+  const skinHex=enemy?[0x6c6a62,0x5d5a54][variant%2]:(hero?0xc7aa8e:[0xc99f7a,0xb98d68,0x8d624d,0xd3b38d][variant%4]);
+  const lightHex=hero?0xdcc5aa:[0xe0b992,0xcf9f7b,0xa5765f,0xe3c5a2][variant%4];
+  const shadowHex=hero?0x9b7e67:[0xa67e60,0x93694d,0x684738,0xac8d6f][variant%4];
+  const skin=flat(skinHex,.88), skinLight=flat(lightHex,.86), skinShadow=flat(shadowHex,.92);
+  const cloth=flat(color,.91), clothDark=flat(enemy?0x2c3331:0x414a44,.94);
+  const metal=flat(armor,.34,.66), metalDark=flat(enemy?0x22292a:0x424a46,.4,.62);
+  const leather=flat(enemy?0x33271f:0x684b35,.84,.06), gold=flat(0xd4b56f,.4,.5);
+  const edge=flat(enemy?0x161b1c:0x29332f,.6,.35), runeMat=flat(0x91b7a8,.25,.2);
+  const hair=flat(enemy?0x222725:(hero?0x2b2420:0x3d3128),.96);
+  const eyeMat=flat(enemy?0xc06a4d:0x263839,.35);
+  const paint=flat(0x8f3026,.92);
+  g.userData.parts={}; g.userData.muscles={};
 
-  function addPart(geometry,mat,pos=[0,0,0],rot=[0,0,0],parent=g){
-    const p=mesh(geometry,mat,pos,parent);p.rotation.set(...rot);p.castShadow=true;p.receiveShadow=true;return p;
+  function part(geo,mat,pos=[0,0,0],rot=[0,0,0],parent=g,scale=[1,1,1],name=''){
+    const p=new THREE.Mesh(geo,mat); p.position.set(...pos); p.rotation.set(...rot); p.scale.set(...scale);
+    p.castShadow=true; p.receiveShadow=true; parent.add(p);
+    if(name){if(!g.userData.muscles[name])g.userData.muscles[name]=[];g.userData.muscles[name].push(p)}
+    return p;
   }
-  function limb(w,h,d,px,py,pz,mat,segments=10){
-    const q=new THREE.Group();const c=mesh(new THREE.CapsuleGeometry(w,h,segments,12),mat,[0,-h/2,0],q);
-    c.castShadow=true;c.receiveShadow=true;q.position.set(px,py,pz);g.add(q);return q;
-  }
-  function rivet(x,y,z,parent=g,scale=.045){
-    addPart(new THREE.SphereGeometry(scale,8,6),gold,[x,y,z],[0,0,0],parent);
-  }
+  function jointGroup(pos,parent=g){const j=new THREE.Group();j.position.set(...pos);parent.add(j);return j}
+  function rivet(x,y,z,parent=g,scale=.045){return part(new THREE.SphereGeometry(scale,6,4),gold,[x,y,z],[0,0,0],parent,[1,1,1]);}
 
-  // Tronco anatomico: sottotunica, fasciatura, coriacei, pettorale e spine.
-  // Torso atletico modellato a pettorali, costole e addome senza perdere il profilo pixel.
-  addPart(new THREE.CapsuleGeometry(.52,.92,8,12),cloth,[0,2.76,0],[0,0,0]);
-  addPart(new THREE.SphereGeometry(.35,10,7),cloth,[-.26,3.15,.18]);
-  addPart(new THREE.SphereGeometry(.35,10,7),cloth,[.26,3.15,.18]);
-  addPart(new THREE.CapsuleGeometry(.095,.58,4,8),clothDark,[0,2.53,.43],[0,0,0]);
-  for(const x of [-.20,.20]){
-    addPart(new THREE.CapsuleGeometry(.09,.42,4,8),clothDark,[x,2.70,.35],[0,0,x*.10]);
-    addPart(new THREE.CapsuleGeometry(.08,.36,4,8),clothDark,[x,2.32,.34],[0,0,-x*.08]);
+  // ---- Pelvis, waist wrap and skirt ----
+  part(new THREE.CapsuleGeometry(.39,.34,4,8),clothDark,[0,2.04,0],[0,0,0],g,[1.08,.72,.88]);
+  part(new THREE.TorusGeometry(.39,.055,6,14),leather,[0,2.25,0],[Math.PI/2,0,0],g,[1.12,1,.86]);
+  part(new THREE.BoxGeometry(.17,.17,.09),gold,[0,2.25,.42]);
+  part(new THREE.BoxGeometry(.10,.12,.11),runeMat,[0,2.25,.47]);
+  for(const side of [-1,1]){
+    part(new THREE.BoxGeometry(.16,.54,.075),side<0?leather:clothDark,[side*.15,1.94,.35],[.06,0,side*.04],g,[1,1,1],'tasset');
+    part(new THREE.BoxGeometry(.15,.48,.07),clothDark,[side*.30,1.96,.20],[.04,0,side*.18]);
   }
-  addPart(new THREE.CapsuleGeometry(.61,.62,8,12),clothDark,[0,2.08,-.02]);
-  addPart(new THREE.TorusGeometry(.49,.045,6,16),leather,[0,2.48,.06],[Math.PI/2,0,0]);
-  addPart(new THREE.TorusGeometry(.43,.036,6,16),leather,[0,2.28,.10],[Math.PI/2,0,0]);
-  addPart(new THREE.BoxGeometry(.16,.48,.09),leather,[0,1.98,.38]);
-  addPart(new THREE.BoxGeometry(.76,.16,.78),leather,[0,1.68,.02]);
-  addPart(new THREE.BoxGeometry(.12,.18,.84),metalDark,[0,1.68,.02]);
-  addPart(new THREE.BoxGeometry(.17,.17,.09),gold,[0,1.68,.43]);
+  part(new THREE.BoxGeometry(.38,.52,.07),clothDark,[0,1.95,-.34],[-.05,0,0]);
 
-  // Armatura toracica sovrapposta: placche, gola, scanalature, rivetti e simbolo.
-  addPart(new THREE.BoxGeometry(1.45,1.05,.68),metal,[0,3.08,.02]);
-  addPart(new THREE.BoxGeometry(.82,.72,.72),metalDark,[0,3.20,.08]);
-  addPart(new THREE.BoxGeometry(.30,.88,.12),metal,[0,3.10,.43]);
-  addPart(new THREE.BoxGeometry(.08,1.02,.13),edge,[-.19,3.08,.47]);
-  addPart(new THREE.BoxGeometry(.08,1.02,.13),edge,[.19,3.08,.47]);
-  for(const x of [-.50,-.34,.34,.50]){
-    addPart(new THREE.BoxGeometry(.055,.72,.055),edge,[x,3.08,.43]);
+  // ---- Ribcage and sculpted pectoral polygons ----
+  part(new THREE.CylinderGeometry(.43,.33,.92,8,2),skinShadow,[0,2.94,0],[0,0,0],g,[1.18,1,.76],'ribcage');
+  for(const side of [-1,1]){
+    part(new THREE.IcosahedronGeometry(.34,1),skin,[side*.255,3.19,.23],[0,side*.08,side*.02],g,[1.06,.76,.72],'pectoral');
+    part(new THREE.BoxGeometry(.38,.052,.055),skinShadow,[side*.235,3.035,.455],[0,0,side*.07],g,[1,1,1],'pectoral');
+    part(new THREE.BoxGeometry(.30,.045,.065),skinLight,[side*.25,3.49,.335],[0,0,side*-.13],g,[1,1,1],'clavicle');
+    part(new THREE.ConeGeometry(.19,.52,4),skinShadow,[side*.24,3.47,-.06],[0,0,side*-.72],g,[1,1,.85],'trapezius');
+    part(new THREE.IcosahedronGeometry(.27,0),skinShadow,[side*.40,3.02,-.17],[0,0,side*.12],g,[.8,1.5,.74],'latissimus');
+    part(new THREE.IcosahedronGeometry(.16,0),skinShadow,[side*.35,2.58,.20],[0,0,side*.18],g,[.55,1.24,.66],'oblique');
+    for(let k=0;k<3;k++)part(new THREE.IcosahedronGeometry(.073,0),skinLight,[side*.38,2.97-k*.125,.255],[0,0,side*.35],g,[.85,.56,.7],'serratus');
   }
-  for(const y of [2.72,3.02,3.32])for(const x of [-.48,.48])rivet(x,y,.46,g);
-  addPart(new THREE.CylinderGeometry(.13,.13,.06,12),gold,[0,3.48,.50],[Math.PI/2,0,0]);
-  addPart(new THREE.OctahedronGeometry(.075),rune,[0,3.48,.55]);
-
-  // Piume/cappuccio, mantello segmentato, pieghe e bordo frangiato.
+  part(new THREE.BoxGeometry(.034,.48,.045),skinShadow,[0,3.12,.462]);
+  part(new THREE.BoxGeometry(.045,.80,.05),skinShadow,[0,3.02,-.385]);
+  // Six-pack blocks: three rows of paired faceted polygons.
+  const abY=[2.88,2.67,2.47];
+  for(let row=0;row<3;row++)for(const side of [-1,1]){
+    part(new THREE.IcosahedronGeometry(.135,0),row===0?skinLight:skin,[side*.125,abY[row],.365-row*.012],[0,0,side*.04],g,[.98,.70,.62],'abs');
+  }
+  part(new THREE.BoxGeometry(.026,.53,.05),skinShadow,[0,2.68,.435]);
+  // Heroic crimson war-paint polygons: chest and shoulder, original design.
+  if(hero){
+    part(new THREE.BoxGeometry(.105,.63,.035),paint,[-.255,3.23,.459],[0,0,.16],g,[1,1,1],'warpaint');
+    part(new THREE.BoxGeometry(.075,.37,.035),paint,[-.205,2.72,.397],[0,0,.10],g,[1,1,1],'warpaint');
+    part(new THREE.BoxGeometry(.07,.28,.035),paint,[-.135,2.48,.375],[0,0,.04],g,[1,1,1],'warpaint');
+  }
+  // Harness: the pecs and abs stay visible; a single leather baldric and clasps.
   if(!enemy){
-    addPart(new THREE.CylinderGeometry(.86,.58,1.48,12,5,true),clothDark,[0,2.82,-.52]);
-    for(let i=-5;i<=5;i++){
-      const a=i*.13;
-      addPart(new THREE.BoxGeometry(.09,.22,.055),clothDark,[Math.sin(a)*.68,2.10,-.58-Math.cos(a)*.08],[.15,0,a]);
-    }
-    addPart(new THREE.BoxGeometry(.20,.13,.10),gold,[.62,3.31,.52]);
-    addPart(new THREE.BoxGeometry(.07,.42,.11),metalDark,[.62,3.10,.52]);
+    part(new THREE.BoxGeometry(.105,1.35,.065),leather,[0,3.03,.452],[0,0,-.52]);
+    part(new THREE.BoxGeometry(.10,.32,.07),leather,[-.24,3.38,.415],[0,0,.55]);
+    for(let i=0;i<4;i++)part(new THREE.BoxGeometry(.135,.055,.08),gold,[-.36+i*.23,3.40-i*.24,.472+i*.009],[0,0,-.52]);
+    part(new THREE.OctahedronGeometry(.075,0),gold,[.29,2.52,.47]);
   }else{
-    addPart(new THREE.ConeGeometry(.78,1.58,10),clothDark,[0,2.48,-.50]);
-    for(let i=0;i<8;i++)addPart(new THREE.ConeGeometry(.055,.26,6),metalDark,[Math.sin(i*.78)*.55,3.42,-.34+Math.cos(i*.78)*.22],[0,0,i*.38]);
+    // Hostile human silhouette: dark faceted chest plates, studs and red sash.
+    for(const side of [-1,1]){
+      part(new THREE.IcosahedronGeometry(.31,0),metalDark,[side*.25,3.20,.36],[0,0,0],g,[1.03,.78,.44],'banditPlate');
+      for(const y of [3.34,3.19,3.04])part(new THREE.SphereGeometry(.038,6,4),gold,[side*(.13+(y<3.1?.06:0)),y,.50]);
+    }
+    part(new THREE.BoxGeometry(.34,.09,.08),flat(0x7d2b25,.9),[0,2.40,.39]);
+    part(new THREE.BoxGeometry(.09,.42,.07),flat(0x7d2b25,.9),[-.31,2.62,.32],[0,0,-.22]);
   }
 
-  // Testa costruita a strati: cranio, guance, mascella, orecchie, naso e mento.
-  addPart(new THREE.SphereGeometry(.48,16,12),skin,[0,4.18,0]);
-  addPart(new THREE.SphereGeometry(.31,12,8),skin,[0,4.00,.30],[0,0,0]);
-  addPart(new THREE.BoxGeometry(.50,.34,.30),skin,[0,3.98,.32]);
-  addPart(new THREE.BoxGeometry(.08,.15,.10),skin,[-.50,4.16,.03]);
-  addPart(new THREE.BoxGeometry(.08,.15,.10),skin,[.50,4.16,.03]);
-  addPart(new THREE.ConeGeometry(.07,.20,6),skin,[0,4.10,.51],[Math.PI/2,0,0]);
-  addPart(new THREE.BoxGeometry(.24,.055,.055),std(0x7f5a49,.92),[0,3.91,.49]);
-
-  // Capelli separati per ciocche, barba facciale e peluria facciale.
-  const hair=std(enemy?0x242826:0x3d3128,.96);
+  // ---- Head: faceted cranium, brow, zygomatic arches, mandible, nose and eyes ----
+  part(new THREE.CylinderGeometry(.19,.25,.34,6),skinShadow,[0,3.75,0],[0,0,0],g,[1,1,.9],'neck');
+  const head=jointGroup([0,4.18,0]);
+  part(new THREE.IcosahedronGeometry(.39,1),skin,[0,0,-.02],[0,0,0],head,[1,1.06,.96],'cranium');
+  part(new THREE.IcosahedronGeometry(.23,0),skinLight,[0,.14,.24],[0,0,0],head,[1.3,.46,.72],'forehead');
+  // Brow ridge and glabella.
+  for(const side of [-1,1])part(new THREE.BoxGeometry(.20,.062,.11),skinShadow,[side*.155,.105,.365],[0,0,side*.14],head,[1,1,1],'brow');
+  part(new THREE.IcosahedronGeometry(.075,0),skinShadow,[0,.10,.405],[0,0,0],head,[1.35,.55,.65],'glabella');
+  // Eye sockets, eyes and irises.
+  for(const side of [-1,1]){
+    part(new THREE.BoxGeometry(.18,.105,.055),skinShadow,[side*.16,.025,.365],[0,0,side*.08],head,[1,1,1],'eyeSocket');
+    part(new THREE.IcosahedronGeometry(.055,0),flat(0xe6e1c7,.5),[side*.16,.025,.407],[0,0,0],head,[1,.82,.62]);
+    part(new THREE.IcosahedronGeometry(.027,0),eyeMat,[side*.16,.025,.444],[0,0,0],head,[1,1,.7]);
+    // High cheekbone (zigomatico) and cheek hollow (massetere).
+    part(new THREE.OctahedronGeometry(.14,0),skinLight,[side*.275,-.075,.275],[0,side*.30,side*.10],head,[1.15,.55,.66],'zygomatic');
+    part(new THREE.BoxGeometry(.10,.20,.09),skinShadow,[side*.24,-.19,.285],[0,side*-.18,side*.16],head,[1,1,1],'masseter');
+    part(new THREE.BoxGeometry(.085,.19,.085),skinShadow,[side*.34,-.11,.20],[0,side*-.32,side*.06],head,[1,1,1],'temple');
+    // Mandible and jaw angle.
+    part(new THREE.BoxGeometry(.145,.125,.27),skinShadow,[side*.185,-.29,.155],[0,side*-.25,side*.08],head,[1,1,1],'mandible');
+    part(new THREE.IcosahedronGeometry(.10,0),skinShadow,[side*.30,-.23,.10],[0,0,0],head,[.85,1,.8],'jawAngle');
+    // Ear.
+    part(new THREE.ConeGeometry(.08,.18,4),skinShadow,[side*.425,-.025,.02],[0,0,side*-.28],head,[.55,1,1],'ear');
+    part(new THREE.IcosahedronGeometry(.055,0),skinShadow,[side*.445,-.075,.03],[0,0,0],head,[.6,1,.8]);
+  }
+  // Chin, nose bridge, tip and nostrils.
+  part(new THREE.IcosahedronGeometry(.135,0),skin,[0,-.325,.315],[0,0,0],head,[1.05,.68,.84],'chin');
+  part(new THREE.BoxGeometry(.072,.27,.10),skin,[0,-.035,.415],[-.08,0,0],head,[1,1,1],'nose');
+  part(new THREE.ConeGeometry(.09,.21,4),skin,[0,-.115,.48],[Math.PI/2,0,0],head,[1,1,.78],'nose');
+  for(const side of [-1,1])part(new THREE.BoxGeometry(.045,.035,.035),skinShadow,[side*.05,-.16,.525],[0,0,0],head);
+  // Mouth.
+  part(new THREE.BoxGeometry(.22,.04,.055),flat(0x6f4a40,.9),[0,-.225,.385],[0,0,0],head,[1,1,1],'mouth');
+  part(new THREE.BoxGeometry(.18,.032,.05),skinLight,[0,-.255,.375],[0,0,0],head);
+  // Hero face paint slash on left cheek/brow.
+  if(hero)part(new THREE.BoxGeometry(.075,.45,.028),paint,[-.285,.01,.352],[0,.16,.19],head,[1,1,1],'facePaint');
+  // Hair and beard.
   if(enemy){
-    addPart(new THREE.SphereGeometry(.53,14,10,0,Math.PI*2,0,Math.PI*.49),clothDark,[0,4.44,-.02]);
-    addPart(new THREE.BoxGeometry(.82,.18,.16),clothDark,[0,4.18,.39]);
+    part(new THREE.SphereGeometry(.43,8,5,0,Math.PI*2,0,Math.PI*.50),clothDark,[0,.10,-.04],[0,0,0],head,[1.04,1,1.02]);
+    part(new THREE.BoxGeometry(.80,.18,.16),clothDark,[0,-.02,.33],[-.04,0,0],head);
+    part(new THREE.BoxGeometry(.10,.30,.07),flat(0x7d2b25,.9),[0,-.06,.42],[-.12,0,0],head);
   }else{
-    addPart(new THREE.SphereGeometry(.52,14,10,0,Math.PI*2,0,Math.PI*.48),hair,[0,4.50,.02]);
-    for(let i=-4;i<=4;i++){
-      addPart(new THREE.CapsuleGeometry(.035,.22,3,6),hair,[i*.095,4.48,-.18-Math.abs(i)*.012],[.05*i,0,i*.025]);
-    }
-    if(variant%3===0){
-      addPart(new THREE.BoxGeometry(.42,.12,.10),hair,[0,3.88,.49]);
-      for(let i=-2;i<=2;i++)addPart(new THREE.ConeGeometry(.035,.18,5),hair,[i*.07,3.82,.49],[0,0,i*.18]);
+    part(new THREE.SphereGeometry(.405,8,5,0,Math.PI*2,0,Math.PI*.50),hair,[0,.10,-.03],[0,0,0],head,[1.04,1.0,1.03],'hair');
+    for(let i=-3;i<=3;i++)part(new THREE.CapsuleGeometry(.034,.19,3,5),hair,[i*.09,.07,-.22-Math.abs(i)*.014],[.06*i,0,i*.03],head);
+    if(hero||variant%3===0){
+      part(new THREE.BoxGeometry(.36,.105,.10),hair,[0,-.325,.335],[0,0,0],head);
+      for(let i=-2;i<=2;i++)part(new THREE.ConeGeometry(.032,.15,4),hair,[i*.068,-.385,.34],[0,0,i*.14],head);
+      part(new THREE.BoxGeometry(.08,.17,.09),hair,[-.235,-.23,.30],[0,0,.18],head);
+      part(new THREE.BoxGeometry(.08,.17,.09),hair,[.235,-.23,.30],[0,0,-.18],head);
     }
   }
+  if(!enemy&&variant===2)part(new THREE.BoxGeometry(.025,.21,.018),flat(0x8f5548,.9),[-.26,.03,.395],[0,0,-.55],head);
 
-  // Occhi con palpebre, iride, sopracciglia e cicatrici leggere.
-  const eyeMat=std(enemy?0xb45f46:0x263839,.32);
-  for(const x of [-.17,.17]){
-    addPart(new THREE.SphereGeometry(.055,8,6),std(0xe6e1c7,.5),[x,4.21,.465]);
-    addPart(new THREE.SphereGeometry(.025,8,6),eyeMat,[x,4.21,.514]);
-    addPart(new THREE.BoxGeometry(.16,.035,.025),hair,[x,4.31,.462]);
-  }
-  if(!enemy&&variant===2)addPart(new THREE.BoxGeometry(.025,.22,.018),std(0x8f5548,.9),[-.30,4.11,.51],[0,0,-.55]);
-
-  // Braccia gerarchiche: spalla mobile, bicipite/tricipite, gomito poligonale,
-  // avambraccio, polso e mano. Le parti appendono al segmento precedente.
+  // ---- Articulated arms: deltoid, biceps/triceps, elbow, forearm, wrist and hand ----
   function articulatedArm(side){
-    const shoulder=new THREE.Group(); shoulder.position.set(side*.86,3.38,0);g.add(shoulder);
-    addPart(new THREE.SphereGeometry(.28,8,6),cloth,[0,.10,0],[0,0,0],shoulder);
-    addPart(new THREE.SphereGeometry(.38,12,8,0,Math.PI*2,0,Math.PI*.55),metal,[side*.12,.02,.02],[0,0,0],shoulder);
-
-    const upper=new THREE.Group();upper.position.set(0,-.28,0);shoulder.add(upper);
-    addPart(new THREE.CapsuleGeometry(.19,.48,5,8),cloth,[0,-.34,0],[0,0,side*.08],upper);
-    addPart(new THREE.SphereGeometry(.16,8,6),skin,[0,-.62,0],[0,0,0],upper);
-
-    const fore=new THREE.Group();fore.position.set(0,-.66,0);upper.add(fore);
-    addPart(new THREE.CapsuleGeometry(.13,.38,5,8),skin,[0,-.28,.04],[0,0,side*.03],fore);
-    addPart(new THREE.BoxGeometry(.40,.20,.46),metal,[0,-.18,.03],[0,0,0],fore);
-    addPart(new THREE.BoxGeometry(.32,.09,.48),metalDark,[0,-.38,.06],[0,0,0],fore);
-    addPart(new THREE.SphereGeometry(.18,10,8),leather,[0,-.50,.02],[0,0,0],fore);
-    for(let i=-2;i<=2;i++)addPart(new THREE.CapsuleGeometry(.026,.13,3,6),skin,[i*.055,-.66,.10],[0,0,i*.12],fore);
+    const shoulder=jointGroup([side*.82,3.40,0]);
+    part(new THREE.SphereGeometry(.265,10,7),skin,[side*.03,.03,0],[0,0,0],shoulder,[1,.96,.94],'deltoid');
+    part(new THREE.IcosahedronGeometry(.125,0),skinLight,[side*.11,.17,-.03],[0,0,0],shoulder,[.9,.72,.9],'deltoid');
+    part(new THREE.IcosahedronGeometry(.115,0),skinShadow,[side*.02,-.08,.09],[0,0,0],shoulder,[.9,.7,.7],'deltoid');
+    if(!enemy&&side===-1){
+      // Single irregular pauldron on the shield shoulder, leaving the sword arm bare.
+      part(new THREE.IcosahedronGeometry(.28,1),metal,[side*.07,.15,0],[0,0,side*.15],shoulder,[1.05,.55,1.04]);
+      part(new THREE.TorusGeometry(.22,.035,5,10),gold,[side*.07,.16,0],[Math.PI/2,0,0],shoulder,[1,1,1]);
+      for(let i=0;i<3;i++)part(new THREE.ConeGeometry(.055,.18,4),metal,[side*(.02+i*.10),.29,-.05+i*.05],[0,0,side*(.25+i*.2)],shoulder);
+    }
+    if(enemy){
+      part(new THREE.IcosahedronGeometry(.27,0),metalDark,[side*.06,.14,0],[0,0,0],shoulder,[1.02,.56,1.02]);
+      for(let i=0;i<3;i++)part(new THREE.ConeGeometry(.075,.30,4),metalDark,[side*(.02+i*.10),.30,-.08+i*.08],[0,0,side*(.25+i*.15)],shoulder);
+    }
+    const upper=jointGroup([0,-.20,0],shoulder);
+    part(new THREE.IcosahedronGeometry(.17,1),skin,[0,-.26,.09],[0,0,side*.08],upper,[.9,1.55,.95],'biceps');
+    part(new THREE.IcosahedronGeometry(.155,1),skinShadow,[0,-.25,-.10],[0,0,-side*.08],upper,[.85,1.5,.8],'triceps');
+    part(new THREE.IcosahedronGeometry(.105,0),skinShadow,[0,-.52,.01],[0,0,0],upper,[1,.9,.95],'elbowJoint');
+    if(hero&&side===-1)part(new THREE.BoxGeometry(.19,.10,.19),paint,[0,-.26,.045],[0,0,0],upper,[1,1,1],'armPaint');
+    const fore=jointGroup([0,-.56,0],upper);
+    part(new THREE.IcosahedronGeometry(.135,1),skin,[0,-.22,.04],[0,0,side*.05],fore,[.9,1.5,.86],'forearm');
+    part(new THREE.CylinderGeometry(.165,.14,.32,6),metal,[0,-.39,.02],[0,0,0],fore,[1,1,.94]);
+    part(new THREE.CylinderGeometry(.175,.165,.06,6),leather,[0,-.24,.02],[0,0,0],fore);
+    part(new THREE.CylinderGeometry(.145,.135,.06,6),leather,[0,-.53,.02],[0,0,0],fore);
+    part(new THREE.IcosahedronGeometry(.15,0),leather,[0,-.65,.04],[0,0,0],fore,[.82,.95,.88],'wrist');
+    for(let i=-2;i<=2;i++)part(new THREE.CapsuleGeometry(.026,.12,3,5),skin,[i*.052,-.775,.09],[0,0,i*.10],fore);
     return {shoulder,upper,fore};
   }
-  g.userData.parts.leftArm=articulatedArm(-1).shoulder;
-  g.userData.parts.rightArm=articulatedArm(1).shoulder;
-  g.userData.parts.leftFore= g.userData.parts.leftArm.children[2]?.children?.[0];
-  g.userData.parts.rightFore=g.userData.parts.rightArm.children[2]?.children?.[0];
+  const leftArm=articulatedArm(-1), rightArm=articulatedArm(1);
+  g.userData.parts.leftArm=leftArm.shoulder; g.userData.parts.rightArm=rightArm.shoulder;
+  g.userData.parts.leftFore=leftArm.fore; g.userData.parts.rightFore=rightArm.fore;
 
-  // Gambe gerarchiche: coscia, ginocchio poligonale, polpaccio e stivale.
+  // ---- Articulated legs: glute, quadriceps, patella, calf and foot ----
   function articulatedLeg(side){
-    const hip=new THREE.Group();hip.position.set(side*.35,1.80,0);g.add(hip);
-    addPart(new THREE.CapsuleGeometry(.21,.72,8,10),std(enemy?0x414942:0x303c37),[0,-.42,0],[0,0,0],hip);
-    const knee=new THREE.Group();knee.position.set(0,-.88,0);hip.add(knee);
-    addPart(new THREE.SphereGeometry(.20,8,6),metal,[0,.02,.18],[0,0,0],knee);
-    addPart(new THREE.CapsuleGeometry(.19,.54,7,9),clothDark,[0,-.38,0],[0,0,0],knee);
-    addPart(new THREE.BoxGeometry(.43,.34,.30),leather,[0,-.38,.02],[0,0,0],knee);
-    addPart(new THREE.BoxGeometry(.32,.16,.38),metal,[0,-.38,.20],[0,0,0],knee);
-    const foot=new THREE.Group();foot.position.set(0,-.78,.08);knee.add(foot);
-    addPart(new THREE.BoxGeometry(.46,.20,.52),leather,[0,-.20,.06],[0,0,0],foot);
-    addPart(new THREE.BoxGeometry(.48,.09,.58),metalDark,[0,-.34,.08],[0,0,0],foot);
-    addPart(new THREE.BoxGeometry(.50,.08,.62),edge,[0,-.40,.10],[0,0,0],foot);
+    const hip=jointGroup([side*.28,2.04,0]);
+    part(new THREE.IcosahedronGeometry(.215,1),skin,[side*.01,-.22,.00],[0,0,0],hip,[1,.95,1],'glute');
+    part(new THREE.IcosahedronGeometry(.21,1),skin,[0,-.40,.09],[0,0,side*.05],hip,[.95,1.72,1.0],'quadriceps');
+    part(new THREE.IcosahedronGeometry(.105,1),skinLight,[0,-.40,.235],[0,0,0],hip,[.76,1.85,.55],'rectusFemoris');
+    part(new THREE.IcosahedronGeometry(.13,1),skinShadow,[side*.105,-.40,.04],[0,0,side*.10],hip,[.72,1.55,.9],'vastusLateralis');
+    part(new THREE.IcosahedronGeometry(.11,1),skinLight,[-side*.085,-.56,.10],[0,0,-side*.10],hip,[.7,1.25,.82],'vastusMedialis');
+    const knee=jointGroup([0,-.82,0],hip);
+    part(new THREE.IcosahedronGeometry(.135,0),skinLight,[0,.02,.17],[0,0,0],knee,[.95,1.15,.68],'patella');
+    part(new THREE.IcosahedronGeometry(.105,0),skinShadow,[side*.11,-.01,0],[0,0,0],knee,[.7,.9,.8],'kneeJoint');
+    part(new THREE.BoxGeometry(.24,.08,.23),leather,[0,.03,.12],[.1,0,0],knee);
+    part(new THREE.IcosahedronGeometry(.13,1),skinShadow,[side*.07,-.32,-.10],[0,0,0],knee,[.8,1.45,.85],'calves');
+    part(new THREE.IcosahedronGeometry(.12,1),skinShadow,[-side*.07,-.30,-.10],[0,0,0],knee,[.75,1.35,.8],'calves');
+    part(new THREE.IcosahedronGeometry(.095,1),skinLight,[0,-.34,.10],[0,0,0],knee,[.78,1.95,.7],'tibialis');
+    part(new THREE.BoxGeometry(.22,.34,.10),metal,[0,-.47,.18],[0,0,0],knee);
+    part(new THREE.BoxGeometry(.26,.07,.12),leather,[0,-.29,.16],[0,0,0],knee);
+    const foot=jointGroup([0,-.78,.08],knee);
+    part(new THREE.BoxGeometry(.46,.20,.52),leather,[0,-.20,.06],[0,0,0],foot);
+    part(new THREE.BoxGeometry(.48,.09,.58),metalDark,[0,-.34,.08],[0,0,0],foot);
+    part(new THREE.BoxGeometry(.50,.08,.62),edge,[0,-.40,.10],[0,0,0],foot);
     return {hip,knee,foot};
   }
-  g.userData.parts.leftLeg=articulatedLeg(-1).hip;
-  g.userData.parts.rightLeg=articulatedLeg(1).hip;
+  const leftLeg=articulatedLeg(-1), rightLeg=articulatedLeg(1);
+  g.userData.parts.leftLeg=leftLeg.hip; g.userData.parts.rightLeg=rightLeg.hip;
+  g.userData.joints={
+    leftShoulder:leftArm.shoulder,rightShoulder:rightArm.shoulder,leftUpper:leftArm.upper,rightUpper:rightArm.upper,
+    leftFore:leftArm.fore,rightFore:rightArm.fore,leftHip:leftLeg.hip,rightHip:rightLeg.hip,
+    leftKnee:leftLeg.knee,rightKnee:rightLeg.knee,leftFoot:leftLeg.foot,rightFoot:rightLeg.foot,head
+  };
 
-  // Lama modellata: lama piatta, canale centrale, elsa, pomo e gemma.
-  const sword=new THREE.Group();
-  addPart(new THREE.BoxGeometry(.09,1.52,.055),std(0xcbd2cc,.18,.82),[0,-.62,-.08],[0,0,0],sword);
-  addPart(new THREE.BoxGeometry(.025,1.42,.065),metalDark,[0,-.62,.00],[0,0,0],sword);
-  addPart(new THREE.ConeGeometry(.075,.20,4),std(0xcbd2cc,.18,.82),[0,.18,-.08],[0,0,Math.PI],sword);
-  addPart(new THREE.BoxGeometry(.36,.09,.11),gold,[0,.22,-.08],[0,0,0],sword);
-  addPart(new THREE.BoxGeometry(.09,.32,.09),leather,[0,.42,-.08],[0,0,0],sword);
-  addPart(new THREE.OctahedronGeometry(.09),rune,[0,.64,-.08],[0,0,0],sword);
-  sword.position.set(.02,-.55,-.02);g.userData.parts.rightArm.children[2].add(sword);g.userData.weapon=sword;
-
-  // Scudo laterale distinto, retroimbottito e con emblema Velarian.
-  if(!enemy){
+  // Sword in the right hand.
+  if(!opts.civilian||enemy){
+    const sword=new THREE.Group();
+    part(new THREE.BoxGeometry(.085,1.46,.055),flat(0xcbd2cc,.18,.82),[0,-.62,-.02],[0,0,0],sword);
+    part(new THREE.BoxGeometry(.025,1.36,.065),metalDark,[0,-.62,.015],[0,0,0],sword);
+    part(new THREE.ConeGeometry(.075,.22,4),flat(0xcbd2cc,.18,.82),[0,-1.44,-.02],[0,0,Math.PI],sword);
+    part(new THREE.BoxGeometry(.36,.09,.11),gold,[0,.12,-.02],[0,0,0],sword);
+    part(new THREE.BoxGeometry(.09,.30,.09),leather,[0,.31,-.02],[0,0,0],sword);
+    part(new THREE.OctahedronGeometry(.09),runeMat,[0,.52,-.02],[0,0,0],sword);
+    sword.position.set(0,-.65,.10);rightArm.fore.add(sword);g.userData.weapon=sword;
+  }
+  // Shield on the left forearm.
+  if(!enemy&&!opts.civilian){
     const shield=new THREE.Group();
-    addPart(new THREE.CylinderGeometry(.50,.50,.08,12),leather,[0,0,0],[Math.PI/2,0,0],shield);
-    addPart(new THREE.CylinderGeometry(.39,.39,.10,12),metal,[0,0,.04],[Math.PI/2,0,0],shield);
-    addPart(new THREE.OctahedronGeometry(.10),gold,[0,0,.12],[0,0,Math.PI/4],shield);
-    for(let i=0;i<12;i++){const a=i*Math.PI/6;rivet(Math.cos(a)*.38,Math.sin(a)*.38,.12,shield,.035)}
-    shield.position.set(-.72,2.48,.28);shield.rotation.y=-.35;g.add(shield);g.userData.shield=shield;
+    part(new THREE.CylinderGeometry(.49,.49,.08,12),leather,[0,0,0],[Math.PI/2,0,0],shield);
+    part(new THREE.CylinderGeometry(.38,.38,.10,12),flat(enemy?0x3a403d:0x778078,.32,.62),[0,0,.04],[Math.PI/2,0,0],shield);
+    part(new THREE.OctahedronGeometry(.10),gold,[0,0,.12],[0,0,Math.PI/4],shield);
+    for(let i=0;i<10;i++){const a=i*Math.PI/5;part(new THREE.SphereGeometry(.034,6,4),gold,[Math.cos(a)*.38,Math.sin(a)*.38,.12],[0,0,0],shield)}
+    shield.position.set(0,-.44,.13);shield.rotation.set(0,0,0);leftArm.fore.add(shield);g.userData.shield=shield;
   }
 
   g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.frustumCulled=true}});
   return g;
 }
-
-const player=humanoid(0x7d8e72,0x637268); player.position.set(0,terrainHeight(0,18),18); scene.add(player);
+const player=humanoid(0x7d8e72,0x637268,false,0,{hero:true}); player.position.set(-4,terrainHeight(-4,6),6); scene.add(player);
 
 // Silhouette fuori dall'archetipo umanoide: leanza quadrupede, spina dorsale
 // bassa e testa allungata distinguono subito animali e predatori da NPC/bande.
@@ -364,11 +487,11 @@ function magicalCreature(){
 }
 
 const npcs=[];
-function addNpc(x,z,color,name){const n=humanoid(color,0x718078);n.position.set(x,terrainHeight(x,z),z);n.userData.name=name;n.userData.phase=Math.random()*6;scene.add(n);npcs.push(n);return n}
-addNpc(-8,-13,0xb99a72,'Maera Voss');
-addNpc(12,-17,0x9ab184,'Aldo il mugnaio');
-addNpc(25,-5,0x879cad,'Guardia Elian');
-addNpc(-18,-7,0xb58b9e,'Sella la cartografa');
+function addNpc(x,z,color,name,variant=0,opts={}){const n=humanoid(color,0x718078,false,variant,opts);n.position.set(x,terrainHeight(x,z),z);n.userData.name=name;n.userData.phase=Math.random()*6;n.userData.archetype='npc';n.userData.faction='ally';scene.add(n);npcs.push(n);return n}
+addNpc(-8,-4.8,0xb99a72,'Maera Voss',1,{civilian:true});
+addNpc(11.5,-7.6,0x9ab184,'Aldo il mugnaio',2,{civilian:true});
+addNpc(24.5,4.8,0x879cad,'Guardia Elian',3);
+addNpc(-22,-13.3,0xb58b9e,'Sella la cartografa',1,{civilian:true});
 
 const enemies=[];
 for(let i=0;i<15;i++){
@@ -383,6 +506,7 @@ for(let i=0;i<15;i++){
   }
   const ex=(Math.random()-.5)*140,ez=(Math.random()-.5)*140;
   e.position.set(ex,terrainHeight(ex,ez),ez);
+  e.userData.baseY=terrainHeight(ex,ez);
   e.userData.phase=Math.random()*6;
   e.userData.faction=archetype==='band'?'hostile':archetype==='magical'?'magic':'neutral';
   e.userData.aggro=e.userData.faction==='hostile'||e.userData.faction==='magic';
@@ -390,16 +514,107 @@ for(let i=0;i<15;i++){
   e.userData.damage=archetype==='band'?9:archetype==='animal'?7:6;
   e.userData.speed=archetype==='band'?3.8:archetype==='animal'?4.4:2.8;
   e.userData.hp=archetype==='band'?4:archetype==='animal'?3:5;
+  e.userData.maxHp=e.userData.hp;
+  e.userData.archetypeName=archetype==='band'?'Bandito del Vello Nero':archetype==='animal'?'Lupo delle Felci':'Spettro di Runa';
+  e.userData.weakness=archetype==='magical'?'runa':'taglio';
+  e.userData.resistance=archetype==='magical'?'taglio':null;
+  e.userData.weakToMagic=archetype==='magical';
   e.scale.multiplyScalar(archetype==='band'?(.94+((i%3)*.06)):1);
   scene.add(e); enemies.push(e);
 }
 
-const keys={}, state={hp:100,maxHp:100,stamina:100,gold:42,potions:2,runes:0,clock:520,chapter:-1,xp:0,level:1,prisonEscaped:false,northProof:false,sideAldo:false,sideLamp:false,aldroKills:0,lampVisited:false,rep:{ladri:0,maghi:0,cacciatori:0,guardie:0,nord:0},stats:{forza:5,agilita:5,intelletto:5,vigore:5},guild:null,traits:['Carcerato sfuggente'],equipment:{weapon:'Lama del Viandante',armor:'Giaco rammendato'},kills:0};
-let dialogue=false,attacking=0,last=performance.now(),cameraMode=2,saveTimer=0,inside=false,activeInterior=null,gameEnded=false;
+const GUILDS={
+  ladri:{name:'Gilda dei Ladri',short:'LADRI',icon:'♠',desc:'Silenzio, taglie e bande del Vello Nero.',stat:'band',statLabel:'Banditi sconfitti',targets:[2,4,6],rewards:[{gold:35,xp:25,potions:0},{gold:50,xp:40,potions:1},{gold:80,xp:70,potions:1}]},
+  maghi:{name:'Sette Gildemaghi',short:'MAGHI',icon:'✦',desc:'Studia il velo e caccia le creature arcane.',stat:'magical',statLabel:'Creature magiche',targets:[1,2,3],rewards:[{gold:25,xp:35,potions:1},{gold:45,xp:55,potions:1},{gold:70,xp:90,potions:2}]},
+  cacciatori:{name:'Cacciatori del Nord',short:'CACCIATORI',icon:'➶',desc:'Proteggi i sentieri da bestie e spettri.',stat:'beast',statLabel:'Bestie e spettri',targets:[2,3,4],rewards:[{gold:30,xp:30,potions:0},{gold:45,xp:45,potions:1},{gold:70,xp:75,potions:1}]},
+  guardie:{name:'Guardia di Rivaquieta',short:'GUARDIE',icon:'⚔',desc:'Riporta l’ordine sul ponte e nelle fattorie.',stat:'hostile',statLabel:'Ostili sconfitti',targets:[2,4,6],rewards:[{gold:30,xp:30,potions:1},{gold:50,xp:50,potions:1},{gold:80,xp:80,potions:1}]},
+  nord:{name:'Culto del Nord',short:'NORD',icon:'❄',desc:'Raccogli le rune del sigillo e ascolta il dio.',stat:'rune',statLabel:'Rune recuperate',targets:[1,2,3],rewards:[{gold:20,xp:35,potions:0},{gold:40,xp:55,potions:1},{gold:65,xp:95,potions:1}]}
+};
+const defaultGuildCampaigns=()=>Object.fromEntries(Object.keys(GUILDS).map(k=>[k,{tier:0,progress:0,done:false}]));
+const defaultState=()=>({
+  hp:100,maxHp:100,stamina:100,gold:42,potions:2,runes:0,clock:520,day:1,chapter:-1,xp:0,level:1,
+  prisonEscaped:false,northProof:false,sideAldo:false,sideLamp:false,aldroKills:0,lampVisited:false,collectedRunes:[],
+  rep:{ladri:0,maghi:0,cacciatori:0,guardie:0,nord:0},stats:{forza:5,agilita:5,intelletto:5,vigore:5},
+  guild:null,guildCampaigns:defaultGuildCampaigns(),traits:['Carcerato sfuggente'],
+  equipment:{weapon:'Lama del Viandante',armor:'Giaco rammendato'},kills:0
+});
+const GAME_MINUTES_PER_REAL_SECOND=0.05;
+const keys={}, state=defaultState();
+let dialogue=false,attacking=0,actionLockUntil=0,last=performance.now(),cameraMode=2,saveTimer=0,inside=false,activeInterior=null,gameEnded=false;
 
-function notify(text){const el=document.getElementById('toast');el.textContent=text;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),2600)}
+function notify(text){const el=document.getElementById('toast');el.textContent=text;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),2800)}
 function closeDialogue(){document.getElementById('dialogue').classList.remove('open');dialogue=false}
-function saveGame(){localStorage.setItem('velaria-3d-save',JSON.stringify({state,player:{x:player.position.x,y:player.position.y,z:player.position.z,inside,interior:inside?buildingSolids.indexOf(activeInterior.building):-1},defeated:enemies.filter(e=>!e.visible).map(e=>enemies.indexOf(e))}));notify('Gioco salvato · riposo al tuo letto')}
+function guildModalOpen(){return document.getElementById('guild-modal')?.classList.contains('open')}
+function toggleGuildModal(force){
+  const modal=document.getElementById('guild-modal');if(!modal)return;
+  const open=typeof force==='boolean'?force:!modal.classList.contains('open');
+  modal.classList.toggle('open',open);modal.setAttribute('aria-hidden',String(!open));
+  if(open){renderGuildModal();for(const k of Object.keys(keys))keys[k]=false}
+}
+function saveGame(silent=false){
+  try{
+    localStorage.setItem('velaria-3d-save',JSON.stringify({
+      version:2,savedAt:Date.now(),state,
+      player:{x:player.position.x,y:player.position.y,z:player.position.z,rotation:player.rotation.y,inside,interior:inside&&activeInterior?buildingSolids.indexOf(activeInterior.building):-1},
+      defeated:enemies.filter(e=>!e.visible).map(e=>enemies.indexOf(e))
+    }));
+  }catch(e){}
+  if(!silent)notify('Gioco salvato · riposo al tuo letto');
+}
+function advanceGuild(stats){
+  const id=state.guild;if(!id||!GUILDS[id])return '';
+  const def=GUILDS[id],g=state.guildCampaigns[id];if(!g||g.done)return '';
+  const list=Array.isArray(stats)?stats:[stats];
+  if(!list.includes(def.stat))return '';
+  g.progress++;
+  const target=def.targets[g.tier];
+  let message='';
+  if(g.progress>=target){
+    const reward=def.rewards[g.tier]||{gold:0,xp:0,potions:0};
+    state.gold+=reward.gold||0;state.potions+=reward.potions||0;state.rep[id]=(state.rep[id]||0)+2;
+    g.tier++;g.progress=0;
+    const campaignDone=g.tier>=def.targets.length;
+    if(campaignDone)g.done=true;
+    if(reward.xp)gainXp(reward.xp,def.name);
+    message=(campaignDone?'CAMPAGNA COMPLETATA · ':'TIER GILDA · ')+def.name+' · '+(campaignDone?'tutte le tappe':`tappa ${g.tier}/${def.targets.length}`)+` · +${reward.gold} corone`+(reward.potions?` · +${reward.potions} pozioni`:'');
+  }
+  updateHUD();saveGame(true);return message;
+}
+function joinGuild(id){
+  if(!GUILDS[id])return;
+  if(state.guild===id){notify('Campagna già attiva · '+GUILDS[id].name);return}
+  state.guild=id;
+  const g=state.guildCampaigns[id];
+  notify('Gilda scelta · '+GUILDS[id].name+(g.done?' · campagna completata':' · tappa '+(g.tier+1)+'/'+GUILDS[id].targets.length));
+  updateHUD();saveGame(true);
+}
+function collectRune(pickup){
+  const id=pickup.userData.runeId;
+  if(!pickup.visible||state.collectedRunes.includes(id))return;
+  if(state.chapter<1){notify('La runa è ancora muta · parla prima con Sella alla locanda');return}
+  state.collectedRunes.push(id);state.runes=Math.min(3,state.collectedRunes.length);
+  pickup.visible=false;
+  gainXp(30,'Runa recuperata');
+  const guildMsg=advanceGuild(['rune']);
+  let msg='Runa '+state.runes+'/3 · '+pickup.userData.name+' · +30 PE';
+  if(state.runes>=3&&state.chapter<2){state.chapter=2;state.northProof=true;msg='PROVA DEL NORD · Il sigillo riconosce il tuo sangue · torna da Elian';}
+  notify(msg+(guildMsg?' · '+guildMsg:''));
+  updateHUD();saveGame(true);
+}
+function completeAldoQuest(){
+  if(state.sideAldo||state.aldroKills<3)return;
+  state.sideAldo=true;state.gold+=50;state.potions+=2;state.rep.ladri=(state.rep.ladri||0)+2;
+  gainXp(35,'Incarico del mulino');
+  notify('MISSIONE COMPLETA · La farina scomparsa · +50 corone · +2 pozioni · +35 PE');
+  updateHUD();saveGame(true);
+}
+function completeLampQuest(){
+  if(state.sideLamp)return;
+  state.sideLamp=true;state.lampVisited=true;state.gold+=35;state.rep.cacciatori=(state.rep.cacciatori||0)+2;
+  gainXp(30,'Luci tra i salici');
+  notify('MISSIONE COMPLETA · Luci tra i salici · +35 corone · +30 PE');
+  updateHUD();saveGame(true);
+}
 
 function interact(){
   if(dialogue){closeDialogue();return}
@@ -412,36 +627,66 @@ function interact(){
       player.position.set(b.x,terrainHeight(b.x,b.z+b.depth/2+2.2),b.z+b.depth/2+2.2);notify('Sei tornato all’esterno');return;
     }
   }else{
-    let nearestDoor=null,doorDistance=4.5;
-    for(const b of buildingSolids){const d=b.door.getWorldPosition(new THREE.Vector3()).distanceTo(player.position);if(d<doorDistance){doorDistance=d;nearestDoor=b}}
-    if(nearestDoor){
-      activeInterior=interiors.find(i=>i.building===nearestDoor);inside=true;nearestDoor.group.visible=false;activeInterior.room.visible=true;
-      player.position.set(nearestDoor.x,0,nearestDoor.z+nearestDoor.depth/2-2.1);
-      notify('Entrato: '+nearestDoor.name+' · trova il letto per riposare e salvare');return;
+    let best=null,bestType='',bestDist=Infinity;
+    for(const r of runePickups){
+      if(!r.visible)continue;
+      const d=r.position.distanceTo(player.position);
+      if(d<4.8&&d<bestDist){best=r;bestType='rune';bestDist=d}
     }
-    let nearestNpc=null,npcDistance=7;
-    for(const n of npcs){const d=n.position.distanceTo(player.position);if(d<npcDistance){npcDistance=d;nearestNpc=n}}
-    if(nearestNpc){
-      dialogue=true; document.getElementById('dialogue').classList.add('open');
+    for(const n of npcs){
+      const d=n.position.distanceTo(player.position);
+      if(d<7&&d<bestDist){best=n;bestType='npc';bestDist=d}
+    }
+    for(const b of buildingSolids){
+      if(!b.group.visible)continue;
+      const d=b.door.getWorldPosition(new THREE.Vector3()).distanceTo(player.position);
+      if(d<4.5&&d<bestDist){best=b;bestType='door';bestDist=d}
+    }
+    if(bestType==='rune'){collectRune(best);return}
+    if(bestType==='door'){
+      const b=best;
+      activeInterior=interiors.find(i=>i.building===b);inside=true;b.group.visible=false;activeInterior.room.visible=true;
+      player.position.set(b.x,0,b.z+b.depth/2-2.1);
+      notify('Entrato: '+b.name+' · trova il letto per riposare e salvare');return;
+    }
+    if(bestType==='npc'){
+      const nearestNpc=best;
+      dialogue=true;document.getElementById('dialogue').classList.add('open');
       document.getElementById('dialogue-name').textContent=nearestNpc.userData.name.toUpperCase();
       const name=nearestNpc.userData.name;
       let text='Il sentiero cambia dopo il tramonto. Porta una lanterna e tieni la lama pronta.';
       if(name==='Maera Voss'){
-        if(state.chapter===0)text='La campana è tornata a suonare dal lago. Prima superiamo il cancello: trova Sella al ponte. Lei riconosce i sigilli della prigione.';
-        else if(state.chapter===1)text='Sella conosce la via del sigillo. Cerca le tre rune nelle rovine a sud; il dio del nord mette alla prova chi osa rispondere.';
-        else text='La campana tace ancora. Ma sotto il lago si sta aprendo una porta che né il re né i sacerdoti hanno previsto.';
+        if(state.chapter===-1){
+          state.chapter=0;state.prisonEscaped=true;gainXp(25,'Prima fuga');
+          notify('Capitolo I · La campana sotto il ghiaccio');updateHUD();saveGame(true);
+        }
+        if(state.chapter===0)text='La campana è tornata a suonare dal lago. Prima superiamo il cancello: trova Sella davanti alla bottega di cartografia, a ovest. Lei riconosce i sigilli della prigione.';
+        else if(state.chapter===1)text='Sella conosce la via del sigillo. Cerca le tre rune attorno a Rivaquieta: bosco occidentale, riva del lago e sotto il ponte vecchio. Il dio del nord mette alla prova chi osa rispondere.';
+        else if(state.chapter>=3)text='La campana tace. Il sigillo ha trovato la sua voce, e tu non sei più soltanto un evaso.';
+        else text='Il sigillo è quasi completo. Porta le tre rune alla Guardia Elian prima che i Maghi reclamino il ponte.';
       }
-      if(name==='Sella la cartografa'){text=state.chapter===1?'La runa spezzata è incisa nelle rovine a sud. Porta tre rune al ponte: solo allora il sigillo potrà riconoscerti.':'Guarda le rovine a sud. Il sigillo riposa sotto la pietra nera. Il tuo sangue ne risveglia i custodi.'}
-      if(name==='Aldo il mugnaio'){text=state.sideAldo?'La farina è tornata al mulino. Portami un giorno di pace e avrò il pane pronto.':state.aldroKills>0?'Hai trovato tracce dei ladri. Sconfiggi tutti e poi torna da me: il mulino ha bisogno di pace.':'Ladri del Vello Nero hanno preso il sacco al mulino. Sconfiggi tre bande nelle fattorie a nord-est, poi torna da me.';if(!state.sideAldo&&state.aldroKills>=3){state.sideAldo=true;state.gold+=50;state.potions+=2;state.rep.ladri+=2;gainXp(35,'Incarico del mulino');notify('MISSIONE COMPLETA · La farina scomparsa · +50 corone · +35 PE')};if(!state.sideAldo&&state.aldroKills===0)document.getElementById('objective').innerHTML='<span class="pin">◆</span><b>Sconfiggi 3 banditi</b> nelle fattorie.<div style="margin-top:7px;color:#909789;font-size:10px">Ricompensa: 50 corone, 2 pozioni e reputazione ladresca.</div>'}
-      if(name==='Guardia Elian'){text=state.runes>=3?'Il ponte è saldo. Porta il sigillo alle rovine del lago: il custode attende il tuo gesto.':'Tre rune sono sparite lungo i sentieri. Sette Gildemaghi cercano una quarta. Fai attenzione: la sete dei maghi brucia più della notte.'}
+      if(name==='Sella la cartografa'){
+        if(state.chapter===0){
+          state.chapter=1;gainXp(35,'Mappa del sigillo');
+          notify('Capitolo II · Sangue del dio del Nord');updateHUD();saveGame(true);
+        }
+        if(state.chapter===1)text='Ho segnato tre punti sulla mappa: la runa del bosco a ovest, quella sulla riva del lago e quella sotto il ponte vecchio a est. Avvicinati e premi E per raccoglierle.';
+        else text='Guarda le rune sulle alture. Il sigillo riposa sotto la pietra nera. Il tuo sangue ne risveglia i custodi.';
+      }
+      if(name==='Aldo il mugnaio'){
+        if(!state.sideAldo&&state.aldroKills>=3){completeAldoQuest();text='Hai ripulito le fattorie! Ecco le 50 corone e due pozioni per il disturbo. Il mulino può macinare di nuovo in pace.'}
+        else if(state.sideAldo)text='La farina è tornata al mulino. Portami un giorno di pace e avrò il pane pronto.';
+        else text='Ladri del Vello Nero hanno preso il sacco al mulino. Sconfiggi 3 banditi nelle fattorie a nord-est ('+state.aldroKills+'/3), poi torna da me.';
+      }
+      if(name==='Guardia Elian'){
+        if(state.runes>=3&&!gameEnded){completeGame();text='Il sigillo del Nord è completo. La campana sommersa tace: il crepuscolo è infranto.';document.getElementById('dialogue-text').textContent=text;return}
+        text=state.chapter>=2?'Il sigillo è completo: portalo alle rovine del lago, il custode attende il tuo gesto.':'Tre rune sono sparite lungo i sentieri. Cerca nel bosco occidentale, sulla riva del lago e sotto il ponte vecchio. Fai attenzione: i Gildemaghi cercano una quarta.';
+      }
       document.getElementById('dialogue-text').textContent=text;
-      if(name==='Maera Voss'&&state.chapter===-1){state.chapter=0;state.prisonEscaped=true;gainXp(25,'Prima fuga');document.getElementById('objective').innerHTML='<span class="pin">◆</span><b>Parla con Sella</b> al ponte vecchio.<div style="margin-top:7px;color:#909789;font-size:10px">Maera ti consegna una mappa annerita: cerca la cartografa prima che il Cielo di Ferro si chiuda.</div>';notify('Capitolo I · La campana sotto il ghiaccio')}
-      if(name==='Sella la cartografa'&&state.chapter===0){state.chapter=1;gainXp(35,'Mappa del sigillo');document.getElementById('objective').innerHTML='<span class="pin">◆</span><b>Recupera tre rune</b><div style="margin-top:7px;color:#909789;font-size:10px">Una nel bosco occidentale, una presso il lago, una sotto il ponte. Le rune riconoscono un sangue eletto.</div>';notify('Capitolo II · Sangue del dio del Nord')}
-      if(name==='Guardia Elian'&&state.runes>=3&&!gameEnded){completeGame()}
       return;
     }
   }
-  notify('Avvicinati a una porta, a un abitante o a un letto.')
+  notify('Avvicinati a una porta, a un abitante, a una runa o a un letto.');
 }
 
 function resolveBuildingCollision(){
@@ -462,49 +707,219 @@ function resolveBuildingCollision(){
   }
 }
 
-function attack(){if(dialogue||attacking>0||state.stamina<12)return;state.stamina-=12;attacking=.32;let target=null,d=5;
-for(const e of enemies){if(!e.visible||e.userData.hp<=0)continue;const v=e.position.distanceTo(player.position);if(v<d){d=v;target=e}}
-if(target){target.userData.hp--;target.userData.aggro=true;target.position.add(target.position.clone().sub(player.position).normalize().multiplyScalar(.9));if(target.userData.hp<=0){target.visible=false;state.gold+=12;state.kills++;gainXp(20,'Nemico sconfitto');if(target.userData.archetype==='band'&&!state.sideAldo){state.aldroKills=Math.min(3,state.aldroKills+1);if(state.aldroKills===3)notify('Tracce concluse · torna da Aldo al mulino · +12 corone');else notify('Bandito sconfitto · progresso Aldo '+state.aldroKills+'/3 · +12 corone')}else notify('Nemico sconfitto · +12 corone · +20 PE');if(state.chapter===1&&state.runes<3){state.runes++;gainXp(30,'Runa ottenuta');updateHUD();notify('Runa '+state.runes+'/3 recuperata · il sigillo risponde');if(state.runes===3){state.chapter=2;state.northProof=true;document.getElementById('objective').innerHTML='<span class="pin">◆</span><b>Torna da Elian</b><div style="margin-top:7px;color:#909789;font-size:10px">Tre rune formano il sigillo del Nord. Mostralo alla Guardia prima che i Maghi lo reclamino.</div>';notify('PROVA DEL NORD · Sei stato riconosciuto')}}}else notify(target.userData.faction==='hostile'?'Colpo a segno · nemico ostile':'Ti sei difeso · ora il nemico combatte')}updateHUD()}
-function potion(){if(state.potions>0&&state.hp<state.maxHp){state.potions--;state.hp=Math.min(state.maxHp,state.hp+45);updateHUD();notify('Pozione usata · +45 vigore')}}
+function defeatEnemy(target){
+  target.visible=false;target.userData.hp=0;state.gold+=12;state.kills++;
+  gainXp(20,'Nemico sconfitto');
+  const arch=target.userData.archetype;
+  let extra='';
+  if(arch==='band'&&!state.sideAldo){
+    state.aldroKills=Math.min(3,state.aldroKills+1);
+    extra=state.aldroKills>=3?' · Aldo 3/3: torna al mugnaio':' · Aldo '+state.aldroKills+'/3';
+  }
+  let guildMsg='';
+  if(arch==='band')guildMsg=advanceGuild(['band','hostile']);
+  else if(arch==='animal')guildMsg=advanceGuild(['beast']);
+  else if(arch==='magical')guildMsg=advanceGuild(['magical','beast']);
+  notify('Nemico sconfitto · +12 corone · +20 PE'+extra+(guildMsg?' · '+guildMsg:''));
+  updateHUD();saveGame(true);
+}
+function hurtEnemy(target,amount,kind='taglio'){
+  if(!target||!target.visible||target.userData.hp<=0)return;
+  let dmg=amount,note='';
+  if(target.userData.weakness===kind){dmg*=1.5;note=' · debolezza!'}
+  else if(target.userData.resistance===kind){dmg*=.5;note=' · resistenza'}
+  target.userData.hp=Math.max(0,target.userData.hp-dmg);
+  target.userData.aggro=true;
+  const push=target.position.clone().sub(player.position);if(push.lengthSq()>0)target.position.add(push.normalize().multiplyScalar(.45));
+  if(target.userData.hp<=0){defeatEnemy(target);return}
+  notify(target.userData.archetypeName+' · -'+(dmg===.5?'.5':Math.round(dmg))+' '+(kind==='runa'?'danno runico':'danno')+note+' · '+Math.ceil(target.userData.hp)+'/'+target.userData.maxHp);
+  updateHUD();
+}
+function attack(){
+  const now=performance.now();
+  if(dialogue||guildModalOpen()||now<actionLockUntil||state.stamina<12)return;
+  actionLockUntil=now+340;state.stamina-=12;attacking=.32;
+  let target=null,d=5;
+  for(const e of enemies){if(!e.visible||e.userData.hp<=0)continue;const v=e.position.distanceTo(player.position);if(v<d){d=v;target=e}}
+  if(target)hurtEnemy(target,1,'taglio');
+  else notify('Colpo a vuoto · avvicinati a una creatura');
+  updateHUD();
+}
+const spellFx=[];
+function castSpell(){
+  const now=performance.now();
+  if(dialogue||guildModalOpen()||now<actionLockUntil||state.stamina<22)return;
+  actionLockUntil=now+420;state.stamina-=22;attacking=.38;
+  let target=null,d=10;
+  for(const e of enemies){if(!e.visible||e.userData.hp<=0)continue;const v=e.position.distanceTo(player.position);if(v<d){d=v;target=e}}
+  if(!target){notify('Nessuna creatura nel raggio della runa');updateHUD();return}
+  const fx=new THREE.Mesh(new THREE.TorusGeometry(.55,.06,5,14),new THREE.MeshBasicMaterial({color:0x8fe4cf,transparent:true,opacity:.95,depthWrite:false}));
+  fx.position.set(target.position.x,target.position.y+1.7,target.position.z);fx.rotation.x=Math.PI/2;scene.add(fx);spellFx.push({mesh:fx,life:.65});
+  const light=new THREE.PointLight(0x8fe4cf,3.5,12);light.position.copy(fx.position);scene.add(light);spellFx.push({mesh:light,life:.45});
+  hurtEnemy(target,2,'runa');
+  updateHUD();
+}
+function potion(){if(state.potions>0&&state.hp<state.maxHp){state.potions--;state.hp=Math.min(state.maxHp,state.hp+45);updateHUD();notify('Pozione usata · +45 vigore')}else notify(state.potions<=0?'Non hai più pozioni':'Il vigore è già al massimo')}
 function cycleCamera(){cameraMode=(cameraMode+1)%3;notify(['Prima persona','Terza ravvicinata','Alle spalle'][cameraMode])}
 function xpNeeded(level=state.level){return 100+(level-1)*75}
-function gainXp(amount,label='Esperienza'){state.xp+=amount;let levels=0;while(state.xp>=xpNeeded()){state.xp-=xpNeeded();state.level++;levels++;state.stats.vigore++;state.stats.forza+=levelBonus();state.maxHp+=12;state.hp=state.maxHp}if(levels)notify('Livello '+state.level+' · '+label+' · '+levels+' livello/i guadagnato/i');else notify(label+' · +'+amount+' PE');updateHUD()}
+function gainXp(amount,label='Esperienza'){
+  state.xp+=amount;let levels=0;
+  while(state.xp>=xpNeeded()){state.xp-=xpNeeded();state.level++;levels++;state.stats.vigore++;state.stats.forza+=levelBonus();state.maxHp+=12;state.hp=state.maxHp}
+  if(levels)notify('Livello '+state.level+' · '+label+' · '+levels+' livello/i guadagnato/i');else notify(label+' · +'+amount+' PE');
+  updateHUD();
+}
 function levelBonus(){return state.level%3===0?1:0}
-function updateHUD(){document.getElementById('gold-count').textContent=state.gold;document.getElementById('potion-count').textContent=state.potions;document.getElementById('rune-count').textContent=state.runes;const pc=document.querySelector('.player-card');if(pc){const p=pc.querySelector('.pname');if(p)p.textContent='Viandante · Lv '+state.level}}
+function renderGuildModal(){
+  const body=document.getElementById('guild-body');if(!body)return;
+  body.innerHTML=Object.entries(GUILDS).map(([id,def])=>{
+    const g=state.guildCampaigns[id]||{tier:0,progress:0,done:false};
+    const active=state.guild===id;
+    const tier=Math.min(g.tier,def.targets.length-1);
+    const target=def.targets[tier],pct=g.done?100:Math.min(100,Math.round(g.progress/target*100));
+    const stage=g.done?'Campagna completata':`Tappa ${g.tier+1}/${def.targets.length}: ${def.statLabel} ${g.progress}/${target}`;
+    const reward=g.done?null:def.rewards[tier];
+    return `<div class="guild-card ${active?'active':''}"><h3><span>${def.icon} ${def.name}</span><span>${g.done?'✓':g.tier+'/'+def.targets.length}</span></h3><p>${def.desc}</p><div class="meta">${stage}${reward?` · ricompensa ${reward.gold} corone, ${reward.xp} PE`:''}</div><div class="bar"><i style="width:${pct}%"></i></div><button class="guild-btn ${active?'active':''}" data-guild="${id}" type="button">${active?'Campagna attiva':'Scegli questa gilda'}</button><div class="guild-rep">Reputazione: ${state.rep[id]||0}</div></div>`;
+  }).join('');
+}
+function renderMainQuest(){
+  const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v};
+  const obj=document.getElementById('objective');
+  let eyebrow='TRAMA PRINCIPALE · I',title='La campana sommersa',copy='Trova Maera alla locanda di Rivaquieta. Qualcosa ha risposto dal lago.',objective='<span class="pin">◆</span><b>Parla con Maera</b> alla locanda di Rivaquieta.<div style="margin-top:7px;color:#909789;font-size:10px">Segui il sentiero a sud-est. La gente del posto può aiutarti.</div>',status='✦ EPICA',reward='+120 PE';
+  if(gameEnded||state.chapter>=3){
+    eyebrow='EPILOGO · COMPIUTO';title='Il crepuscolo infranto';copy='Hai restituito il sigillo alla guardia del ponte. L’ombra si ritira dal lago.';status='✓ COMPLETATA';objective='<span class="pin">◆</span><b>Missione compiuta</b><div style="margin-top:7px;color:#a8b89f">La campana sommersa tace. Velaria può attendere l’alba.</div>';
+  }else if(state.chapter===0){
+    eyebrow='TRAMA PRINCIPALE · I';title='La campana sotto il ghiaccio';copy='Maera ti ha consegnato una mappa annerita: cerca Sella, la cartografa, prima che il Cielo di Ferro si chiuda.';objective='<span class="pin">◆</span><b>Parla con Sella</b>, la cartografa.<div style="margin-top:7px;color:#909789;font-size:10px">Sella si trova davanti alla bottega di cartografia, a ovest della locanda.</div>';
+  }else if(state.chapter===1){
+    eyebrow='TRAMA PRINCIPALE · II';title='Sangue del dio del Nord';copy='Tre rune del sigillo sono sparse attorno a Rivaquieta. Solo un sangue eletto può raccoglierle.';status='✦ PROVA DEL NORD';
+    const statuses=runeLocations.map(l=>`${state.collectedRunes.includes(l.id)?'✓':'○'} ${l.name}`).join(' · ');
+    objective=`<span class="pin">◆</span><b>Recupera le tre rune (${state.runes}/3)</b><div style="margin-top:7px;color:#909789;font-size:10px">${statuses}<br>Avvicinati a una runa luminosa e premi E / tocca E.</div>`;
+  }else if(state.chapter>=2){
+    eyebrow='TRAMA PRINCIPALE · III';title='La corona di ghiaccio';copy='Tre rune formano il sigillo del Nord. La prova del dio è incompleta finché il sigillo non raggiunge il ponte.';objective='<span class="pin">◆</span><b>Torna da Elian al ponte</b><div style="margin-top:7px;color:#909789;font-size:10px">Mostra il sigillo alla Guardia prima che i Maghi lo reclamino.</div>';status='✦ SIGILLO COMPLETO';
+  }
+  set('main-quest-eyebrow',eyebrow);set('main-quest-title',title);set('main-quest-copy',copy);set('main-quest-status',status);set('main-quest-reward',reward);
+  if(obj)obj.innerHTML=objective;
+  const mq=document.getElementById('main-quest');if(mq)mq.classList.toggle('done',gameEnded||state.chapter>=3);
+}
+function renderSideQuests(){
+  const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v};
+  const aldo=document.getElementById('aldo-quest'),lamp=document.getElementById('lamp-quest');
+  if(state.sideAldo){set('aldo-quest-copy','La farina è tornata al mulino. Aldo può macinare in pace.');set('aldo-quest-status','✓ COMPLETATA');set('aldo-quest-reward','FATTA')}
+  else if(state.aldroKills>0){set('aldo-quest-copy','Banditi sconfitti: '+state.aldroKills+'/3. Torna da Aldo al mulino per la ricompensa.');set('aldo-quest-status','◐ IN CORSO');set('aldo-quest-reward','+35 PE')}
+  else{set('aldo-quest-copy','Il mugnaio Aldo cerca le sue provviste rubate. Sconfiggi 3 banditi del Vello Nero nelle fattorie.');set('aldo-quest-status','○ FACOLTATIVA');set('aldo-quest-reward','+35 PE')}
+  if(aldo)aldo.classList.toggle('done',state.sideAldo);
+  if(state.sideLamp){set('lamp-quest-copy','Hai trovato la lanterna tra i salici: la sua luce protegge i sentieri del sud-ovest.');set('lamp-quest-status','✓ COMPLETATA');set('lamp-quest-reward','FATTA')}
+  else{set('lamp-quest-copy','Una lanterna brilla nel bosco a sud-ovest, tra le rovine di Vel. Cercala e avvicinati.');set('lamp-quest-status','◇ ESPLORAZIONE');set('lamp-quest-reward','+30 PE')}
+  if(lamp)lamp.classList.toggle('done',state.sideLamp);
+}
+function renderGuildSummary(){
+  const el=document.getElementById('guild-summary');if(!el)return;
+  if(!state.guild){el.innerHTML='Gilde: apri il registro <b>⚔ GILDE</b> per scegliere una campagna.';return}
+  const def=GUILDS[state.guild],g=state.guildCampaigns[state.guild];
+  const stage=g.done?'Campagna completata':`Tappa ${g.tier+1}/${def.targets.length} · ${def.statLabel}: ${g.progress}/${def.targets[g.tier]}`;
+  el.innerHTML=`<b>${def.icon} ${def.name}</b><br>${stage} · Reputazione ${state.rep[state.guild]||0}`;
+}
+function updateHUD(){
+  const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v};
+  set('gold-count',state.gold);set('potion-count',state.potions);set('rune-count',state.runes);set('level',state.level);
+  set('hp-label',Math.max(0,Math.round(state.hp))+' / '+state.maxHp);set('st-label',Math.max(0,Math.round(state.stamina))+' / 100');set('xp-label',Math.round(state.xp)+' / '+xpNeeded());
+  const hpFill=document.getElementById('hp-fill');if(hpFill)hpFill.style.width=Math.max(0,Math.min(100,state.hp/state.maxHp*100))+'%';
+  const stFill=document.getElementById('st-fill');if(stFill)stFill.style.width=Math.max(0,Math.min(100,state.stamina))+'%';
+  const xpFill=document.getElementById('xp-fill');if(xpFill)xpFill.style.width=Math.max(0,Math.min(100,state.xp/xpNeeded()*100))+'%';
+  const pname=document.querySelector('.pname');if(pname)pname.textContent='Viandante';
+  renderMainQuest();renderSideQuests();renderGuildSummary();renderGuildModal();
+}
 function completeGame(){
   if(gameEnded)return;
-  gameEnded=true;state.chapter=3;state.xp+=120;state.runes=3;updateHUD();saveGame();
-  document.getElementById('objective').innerHTML='<span class="pin">◆</span><b>Missione compiuta</b><div style="margin-top:7px;color:#a8b89f">La campana sommersa tace. Velaria può attendere l’alba.</div>';
-  document.getElementById('main-quest-title').textContent='Il crepuscolo infranto';
-  document.getElementById('main-quest-copy').textContent='Hai restituito il sigillo alla guardia del ponte. L’ombra si ritira dal lago.';
+  gameEnded=true;state.chapter=3;state.northProof=true;
+  gainXp(120,'Epilogo');updateHUD();saveGame(true);
   notify('EPILOGO · La campana sommersa è stata placata · +120 PE');
 }
 
 window.addEventListener('keydown',e=>{
   if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault();
-  if(e.repeat&&['KeyE','Enter','KeyH','Digit1','KeyV','Escape','Space'].includes(e.code))return;
+  if(guildModalOpen()){if(e.code==='Escape'||e.code==='KeyG')toggleGuildModal(false);return}
+  if(e.repeat&&['KeyE','Enter','KeyH','Digit1','KeyV','KeyQ','KeyG','Escape','Space'].includes(e.code))return;
   keys[e.code]=true;
   if(e.code==='KeyE'||e.code==='Enter')interact();
   if(e.code==='Space')attack();
+  if(e.code==='KeyQ')castSpell();
   if(e.code==='KeyH'||e.code==='Digit1')potion();
   if(e.code==='KeyV'||e.code==='KeyC')cycleCamera();
+  if(e.code==='KeyG')toggleGuildModal(true);
   if(e.code==='Escape')closeDialogue();
 });
 window.addEventListener('keyup',e=>keys[e.code]=false);
 window.addEventListener('blur',()=>Object.keys(keys).forEach(k=>keys[k]=false));
 window.addEventListener('contextmenu',e=>e.preventDefault());
+window.addEventListener('pagehide',()=>saveGame(true));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)saveGame(true)});
 
-for(const b of document.querySelectorAll('[data-dir]')){const code={up:'KeyW',down:'KeyS',left:'KeyA',right:'KeyD'}[b.dataset.dir];b.addEventListener('pointerdown',e=>{e.preventDefault();keys[code]=true;b.setPointerCapture?.(e.pointerId)});b.addEventListener('pointerup',()=>keys[code]=false);b.addEventListener('pointercancel',()=>keys[code]=false)}
-document.getElementById('touch-interact')?.addEventListener('pointerdown',e=>{e.preventDefault();interact()});
-document.getElementById('touch-attack')?.addEventListener('pointerdown',e=>{e.preventDefault();attack()});
+function bindHoldButton(el,code){
+  const down=e=>{e.preventDefault();e.stopPropagation();keys[code]=true;el.classList.add('pressed');try{el.setPointerCapture?.(e.pointerId)}catch(_){}};
+  const up=e=>{if(e)e.stopPropagation();keys[code]=false;el.classList.remove('pressed')};
+  el.addEventListener('pointerdown',down);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);el.addEventListener('lostpointercapture',up);el.addEventListener('contextmenu',e=>e.preventDefault());
+}
+for(const b of document.querySelectorAll('[data-dir]')){const code={up:'KeyW',down:'KeyS',left:'KeyA',right:'KeyD'}[b.dataset.dir];bindHoldButton(b,code)}
+function bindActionButton(el,fn){
+  if(!el)return;
+  el.addEventListener('pointerdown',e=>{
+    e.preventDefault();e.stopPropagation();
+    el.classList.add('pressed');fn();
+    setTimeout(()=>el.classList.remove('pressed'),150);
+  });
+  el.addEventListener('click',e=>{e.preventDefault();e.stopPropagation()});
+  el.addEventListener('contextmenu',e=>e.preventDefault());
+}
+bindActionButton(document.getElementById('touch-interact'),interact);
+bindActionButton(document.getElementById('touch-attack'),attack);
+bindActionButton(document.getElementById('touch-spell'),castSpell);
 document.getElementById('dialogue-choice')?.addEventListener('click',closeDialogue);
+document.getElementById('guild-toggle')?.addEventListener('click',e=>{e.preventDefault();toggleGuildModal(true)});
+document.getElementById('guild-close')?.addEventListener('click',e=>{e.preventDefault();toggleGuildModal(false)});
+document.getElementById('guild-modal')?.addEventListener('click',e=>{if(e.target.id==='guild-modal')toggleGuildModal(false)});
+document.getElementById('guild-body')?.addEventListener('click',e=>{
+  const btn=e.target.closest?.('[data-guild]');if(btn){e.preventDefault();joinGuild(btn.dataset.guild)}
+});
 document.getElementById('camera-toggle')?.addEventListener('click',cycleCamera);
 
-try{
-  const s=JSON.parse(localStorage.getItem('velaria-3d-save'));
-  if(s?.state){Object.assign(state,s.state);gameEnded=state.chapter>=3;if(gameEnded){document.getElementById('objective').innerHTML='<span class="pin">◆</span><b>Missione compiuta</b><div style="margin-top:7px;color:#a8b89f">La campana sommersa tace. Velaria può attendere l’alba.</div>';document.getElementById('main-quest-title').textContent='Il crepuscolo infranto';document.getElementById('main-quest-copy').textContent='Hai restituito il sigillo alla guardia del ponte. L’ombra si ritira dal lago.'}else if(state.chapter>=2){document.getElementById('objective').innerHTML='<span class="pin">◆</span><b>Torna da Elian</b><div style="margin-top:7px;color:#909789;font-size:10px">Tre rune formano il sigillo del Nord.</div>';document.getElementById('main-quest-title').textContent='La corona di ghiaccio';document.getElementById('main-quest-copy').textContent='La prova del dio del Nord è incompleta finché il sigillo non raggiunge il ponte.'}}
+function normalizeGuildCampaigns(raw){
+  const out=defaultGuildCampaigns();
+  if(raw&&typeof raw==='object'){
+    for(const id of Object.keys(out)){
+      const src=raw[id];
+      if(src&&typeof src==='object')out[id]={tier:Number.isFinite(Number(src.tier))?Math.max(0,Math.min(GUILDS[id].targets.length,Math.floor(Number(src.tier)))):0,progress:Math.max(0,Number(src.progress)||0),done:!!src.done};
+    }
+  }
+  return out;
+}
+function applyLoadedState(s){
+  if(s?.state&&typeof s.state==='object'){
+    const incoming=s.state;
+    Object.assign(state,incoming);
+    const fresh=defaultState();
+    state.rep={...fresh.rep,...(incoming.rep||{})};
+    state.stats={...fresh.stats,...(incoming.stats||{})};
+    state.equipment={...fresh.equipment,...(incoming.equipment||{})};
+    state.collectedRunes=Array.isArray(incoming.collectedRunes)?incoming.collectedRunes.filter(n=>Number.isInteger(n)&&n>=0&&n<runeLocations.length):[];
+    if(Number(incoming.runes)>state.collectedRunes.length){
+      const n=Math.min(runeLocations.length,Math.max(0,Math.floor(Number(incoming.runes)||0)));
+      state.collectedRunes=[];for(let i=0;i<n;i++)state.collectedRunes.push(i);
+    }
+    state.runes=Math.min(3,state.collectedRunes.length);
+    state.guildCampaigns=normalizeGuildCampaigns(incoming.guildCampaigns);
+    if(!GUILDS[state.guild])state.guild=null;
+    state.clock=((Number(state.clock)||0)%1440+1440)%1440;state.day=Math.max(1,Math.floor(Number(state.day)||1));
+    state.maxHp=Math.max(1,Number(state.maxHp)||100);state.hp=Math.max(1,Math.min(Number(state.hp)||state.maxHp,state.maxHp));
+    state.stamina=Math.max(0,Math.min(100,Number(state.stamina)||100));
+    state.gold=Math.max(0,Number(state.gold)||0);state.potions=Math.max(0,Math.floor(Number(state.potions)||0));
+    state.level=Math.max(1,Math.floor(Number(state.level)||1));state.xp=Math.max(0,Number(state.xp)||0);
+    state.aldroKills=Math.max(0,Math.min(3,Math.floor(Number(state.aldroKills)||0)));state.kills=Math.max(0,Math.floor(Number(state.kills)||0));
+    if(state.sideLamp)state.lampVisited=true;
+    gameEnded=state.chapter>=3;
+  }
   if(s?.player){
     player.position.set(Number(s.player.x)||0,Number(s.player.y)||0,Number(s.player.z)||18);
+    player.rotation.y=Number(s.player.rotation)||0;
     if(s.player.inside){
       const idx=Number.isInteger(s.player.interior)?s.player.interior:0;
       activeInterior=interiors[idx]||interiors[0];inside=true;
@@ -512,8 +927,12 @@ try{
     }
   }
   if(Array.isArray(s?.defeated)){for(const idx of s.defeated){if(Number.isInteger(idx)&&enemies[idx]){enemies[idx].visible=false;enemies[idx].userData.hp=0}}}
-}catch(e){}
+  for(const rune of runePickups)rune.visible=!state.collectedRunes.includes(rune.userData.runeId);
+  if(lanternGroup){lanternGroup.userData.light.intensity=state.sideLamp?.6:3.2;lanternGroup.userData.lamp.material.emissiveIntensity=state.sideLamp?.35:1.5}
+}
+try{applyLoadedState(JSON.parse(localStorage.getItem('velaria-3d-save')))}catch(e){}
 updateHUD();notify('Benvenuto nella Frontiera di Velaria');
+saveGame(true);
 
 const sky=new THREE.Mesh(new THREE.SphereGeometry(240,32,16),new THREE.MeshBasicMaterial({color:0x91a7a8,side:THREE.BackSide}));scene.add(sky);
 
@@ -522,57 +941,220 @@ const rainGeo=new THREE.BufferGeometry();const rainCount=700;const rainPositions
 
 function resize(){const r=canvas.getBoundingClientRect();renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix()}window.addEventListener('resize',resize);
 
-function animate(now){requestAnimationFrame(animate);const dt=Math.min(.033,(now-last)/1000||0);last=now;
-if(!dialogue){let dx=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0),dz=(keys.KeyS||keys.ArrowDown?1:0)-(keys.KeyW||keys.ArrowUp?1:0);if(dx||dz){const len=Math.hypot(dx,dz);dx/=len;dz/=len;const sprint=keys.ShiftLeft||keys.ShiftRight;player.position.x+=dx*(sprint?10:5.8)*dt;player.position.z+=dz*(sprint?10:5.8)*dt;if(!inside)player.position.y=terrainHeight(player.position.x,player.position.z);player.rotation.y=Math.atan2(dx,dz);state.stamina=Math.max(0,state.stamina+(sprint?-24:18)*dt);const walk=now*.012;const stride=Math.sin(walk)*.58;player.userData.parts.leftLeg.rotation.x=stride;player.userData.parts.rightLeg.rotation.x=-stride;player.userData.parts.leftLeg.children[1]?.rotation.set(Math.max(0,-stride)*.75,0,0);player.userData.parts.rightLeg.children[1]?.rotation.set(Math.max(0,stride)*.75,0,0);player.userData.parts.leftArm.rotation.x=-stride*.60;player.userData.parts.rightArm.rotation.x=stride*.60;player.userData.parts.leftArm.children[1]?.rotation.set(-.12-Math.max(0,stride)*.35,0,0);player.userData.parts.rightArm.children[1]?.rotation.set(-.12-Math.max(0,-stride)*.35,0,0)}else{for(const side of ['leftLeg','rightLeg','leftArm','rightArm'])player.userData.parts[side].rotation.x*=.82;if(player.userData.parts.leftLeg.children[1])player.userData.parts.leftLeg.children[1].rotation.x*=.82;if(player.userData.parts.rightLeg.children[1])player.userData.parts.rightLeg.children[1].rotation.x*=.82;if(player.userData.parts.leftArm.children[1])player.userData.parts.leftArm.children[1].rotation.x*=.82;if(player.userData.parts.rightArm.children[1])player.userData.parts.rightArm.children[1].rotation.x*=.82;state.stamina=Math.min(100,state.stamina+14*dt)}player.position.x=Math.max(-145,Math.min(145,player.position.x));player.position.z=Math.max(-145,Math.min(145,player.position.z));resolveBuildingCollision();state.clock=(state.clock+dt*18)%1440}
-
-attacking=Math.max(0,attacking-dt);if(attacking>0){player.userData.parts.rightArm.rotation.x=-1.8;player.userData.parts.rightArm.rotation.z=-.30;if(player.userData.parts.rightArm.children[1])player.userData.parts.rightArm.children[1].rotation.x=-1.05;player.userData.weapon.rotation.z=-.8}else{player.userData.parts.rightArm.rotation.z=0;if(player.userData.parts.rightArm.children[1])player.userData.parts.rightArm.children[1].rotation.x*=.82;player.userData.weapon.rotation.z=-.12}
-
-const sunAngle=(state.clock/1440)*Math.PI*2-Math.PI/2,sunHeight=Math.sin(sunAngle),day=Math.max(.06,Math.min(1,(sunHeight+.28)/1.28));sun.position.set(Math.cos(sunAngle)*120,sunHeight*120+25,60);sun.intensity=inside?.25:.12+day*2.15;hemi.intensity=inside?.45:.18+day*.85;
-const rainIntensity=.38+Math.sin(state.clock*.003)*.12;scene.fog.density=inside?0.012:(day<.35?0.018:.009);scene.fog.color.set(day<.35?0x111923:0x778a85);sky.material.color.set(day<.35?0x101722:(day>.75?0x91a9aa:0x8c9c90));rain.visible=!inside;
-const h=Math.floor(state.clock/60),minute=Math.floor(state.clock%60);document.getElementById('daytime').textContent='GIORNO I · '+String(h).padStart(2,'0')+':'+String(minute).padStart(2,'0');document.getElementById('weather').textContent=h>19||h<5?'NEBBIA NOTTURNA':rainIntensity>.4?'PIOGGIA LEGGERA':'NUVOLE BASSE';
-
-const rp=rain.geometry.attributes.position.array;for(let i=0;i<rainCount;i++){rp[i*3+1]-=dt*24;rp[i*3]-=dt*2;if(rp[i*3+1]<0){rp[i*3+1]=30;rp[i*3]=(Math.random()-.5)*90;rp[i*3+2]=(Math.random()-.5)*90}}rain.geometry.attributes.position.needsUpdate=true;rain.position.copy(player.position);
-
-let danger=false;
-for(const e of enemies){
-  if(!e.visible||inside)continue;
-  e.userData.phase+=dt*.5;
-  e.userData.attackCooldown=Math.max(0,(e.userData.attackCooldown||0)-dt);
-  const d=e.position.distanceTo(player.position);
-  const isAggro=e.userData.aggro===true;
-  if(isAggro&&d<22){
-    if(d>1.65){
-      const dir=player.position.clone().sub(e.position).normalize();
-      e.position.add(dir.multiplyScalar(dt*(e.userData.speed||3.1)));e.rotation.y=Math.atan2(dir.x,dir.z);
-      if(e.userData.archetype==='band'&&e.userData.parts){
-        e.userData.parts.leftLeg.rotation.x=Math.sin(e.userData.phase*4)*.5;
-        e.userData.parts.rightLeg.rotation.x=-Math.sin(e.userData.phase*4)*.5;
-      }else if(e.userData.archetype==='animal'){
-        for(const leg of e.userData.legs||[])leg.rotation.x=Math.sin(e.userData.phase*4+(leg.position.z>0?0:Math.PI))*.18;
-      }else if(e.userData.archetype==='magical'){
-        for(let i=0;i<(e.userData.wings||[]).length;i++)e.userData.wings[i].rotation.z=Math.sin(e.userData.phase*5+i*Math.PI)*.32;
-      }
-    }
-    danger=true;
-    if(d<1.8&&e.userData.attackCooldown<=0){state.hp=Math.max(0,state.hp-(e.userData.damage||7));e.userData.attackCooldown=1.05;updateHUD();if(state.hp<=0)notify('Sei caduto · riposa al letto per recuperare')}
-  }else{
-    e.position.x+=Math.sin(e.userData.phase)*dt*.12;
-    if(e.userData.archetype==='animal'){
-      for(const leg of e.userData.legs||[])leg.rotation.x=Math.sin(e.userData.phase*2+(leg.position.z>0?0:Math.PI))*.08;
-    }else if(e.userData.archetype==='magical'){
-      e.position.y+=Math.sin(e.userData.phase*2)*dt*.15;
-      for(const wing of e.userData.wings||[])wing.rotation.z=Math.sin(e.userData.phase*5)*.22;
+function updateNearbyPrompt(){
+  const el=document.getElementById('nearby'),txt=document.getElementById('nearby-text');if(!el||!txt)return;
+  let text='';
+  if(!dialogue&&!guildModalOpen()){
+    if(inside&&activeInterior){
+      const bed=bedObjects.find(b=>b.parent===activeInterior.room&&b.getWorldPosition(new THREE.Vector3()).distanceTo(player.position)<4);
+      if(bed)text='Riposa e salva';
+      else{const b=activeInterior.building;if(b.door.getWorldPosition(new THREE.Vector3()).distanceTo(player.position)<4.5)text='Esci';}
+    }else{
+      let found='',dist=4.8;
+      for(const r of runePickups){if(!r.visible)continue;const d=r.position.distanceTo(player.position);if(d<dist){dist=d;found='Raccogli la runa · '+r.userData.name}}
+      if(!found){let dd=4.5;for(const b of buildingSolids){const d=b.door.getWorldPosition(new THREE.Vector3()).distanceTo(player.position);if(d<dd){dd=d;found='Entra: '+b.name}}}
+      if(!found){let nd=7;for(const n of npcs){const d=n.position.distanceTo(player.position);if(d<nd){nd=d;found='Parla con '+n.userData.name}}}
+      text=found;
     }
   }
+  txt.textContent=text;el.classList.toggle('show',!!text);
 }
-if(state.hp<=0){state.hp=state.maxHp;player.position.set(0,terrainHeight(0,18),18);notify('I custodi ti riportano a Rivaquieta')}
-document.getElementById('combat')?.classList.toggle('show',danger);
-for(const n of npcs){n.userData.phase+=dt;n.rotation.y=Math.sin(n.userData.phase*.4)*.3}
 
-let target=new THREE.Vector3(player.position.x,inside?2.2:2.4,player.position.z),desired;if(cameraMode===0){desired=target.clone().add(new THREE.Vector3(0,1.5,0));camera.position.lerp(desired,1-Math.pow(.0001,dt));camera.lookAt(target.clone().add(new THREE.Vector3(Math.sin(player.rotation.y)*12,0,Math.cos(player.rotation.y)*12)))}else if(cameraMode===1){desired=new THREE.Vector3(player.position.x-6,6,player.position.z+9);camera.position.lerp(desired,1-Math.pow(.001,dt));camera.lookAt(target)}else{desired=new THREE.Vector3(player.position.x-10,7,player.position.z+13);camera.position.lerp(desired,1-Math.pow(.001,dt));camera.lookAt(target)}
+function animate(now){
+  requestAnimationFrame(animate);
+  const elapsed=Math.max(0,(now-last)/1000||0);
+  const dt=Math.min(.033,elapsed);
+  const timerDt=Math.min(.5,elapsed);last=now;
+  const blocked=!!dialogue||guildModalOpen();
+  // 1 game hour = 20 real minutes -> 1440 game minutes / 28800 real seconds = 0.05 game min/s.
+  // Use real elapsed time (not the physics clamp) so slow devices keep an exact 20-minute hour.
+  state.clock+=Math.min(1,elapsed)*GAME_MINUTES_PER_REAL_SECOND;
+  if(state.clock>=1440){
+    state.clock-=1440;state.day=(state.day||1)+1;
+    notify('Giorno '+state.day+' · l’alba si leva su Velaria');
+  }
+  const joints=player.userData.joints;
+  let moving=false;
+  if(!blocked){
+    let dx=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0),dz=(keys.KeyS||keys.ArrowDown?1:0)-(keys.KeyW||keys.ArrowUp?1:0);
+    if(dx||dz){
+      moving=true;
+      const len=Math.hypot(dx,dz);dx/=len;dz/=len;
+      const sprint=keys.ShiftLeft||keys.ShiftRight;
+      player.position.x+=dx*(sprint?10:5.8)*dt;
+      player.position.z+=dz*(sprint?10:5.8)*dt;
+      if(!inside)player.position.y=terrainHeight(player.position.x,player.position.z);
+      player.rotation.y=Math.atan2(dx,dz);
+      state.stamina=Math.max(0,state.stamina+(sprint?-24:18)*dt);
+      const stride=Math.sin(now*.012)*.58;
+      if(joints){
+        joints.leftHip.rotation.x=stride;joints.rightHip.rotation.x=-stride;
+        joints.leftKnee.rotation.x=Math.max(0,-stride)*.75;joints.rightKnee.rotation.x=Math.max(0,stride)*.75;
+        joints.leftShoulder.rotation.x=-stride*.56;joints.rightShoulder.rotation.x=stride*.56;
+        joints.leftUpper.rotation.x=-.10-Math.max(0,stride)*.30;joints.rightUpper.rotation.x=-.10-Math.max(0,-stride)*.30;
+        joints.head.rotation.z=Math.sin(now*.006)*.018;
+      }
+    }else{
+      state.stamina=Math.min(100,state.stamina+14*dt);
+    }
+    player.position.x=Math.max(-145,Math.min(145,player.position.x));
+    player.position.z=Math.max(-145,Math.min(145,player.position.z));
+    resolveBuildingCollision();
+  }else{
+    state.stamina=Math.min(100,state.stamina+8*dt);
+  }
+  state.stamina=Math.max(0,Math.min(100,state.stamina));
+  if(!moving&&joints&&attacking<=0){
+    const damp=Math.min(1,dt*8);
+    const rest={leftHip:0,rightHip:0,leftKnee:0,rightKnee:0,leftShoulder:0,rightShoulder:0,leftUpper:-.08,rightUpper:-.08};
+    for(const [k,v] of Object.entries(rest)){const j=joints[k];if(j)j.rotation.x+=(v-j.rotation.x)*damp}
+    joints.leftShoulder.rotation.z*=1-damp;joints.rightShoulder.rotation.z*=1-damp;
+    joints.head.rotation.z+=(0-joints.head.rotation.z)*damp;
+  }
+  attacking=Math.max(0,attacking-Math.max(timerDt,Math.min(1,elapsed)));
+  if(attacking>0&&joints){
+    joints.rightShoulder.rotation.x=-1.65;joints.rightShoulder.rotation.z=-.28;
+    joints.rightUpper.rotation.x=-.95;
+    if(player.userData.weapon)player.userData.weapon.rotation.z=-.7;
+  }else if(joints){
+    joints.rightShoulder.rotation.z+=(0-joints.rightShoulder.rotation.z)*Math.min(1,dt*10);
+    if(player.userData.weapon)player.userData.weapon.rotation.z+=(-.12-player.userData.weapon.rotation.z)*Math.min(1,dt*10);
+  }
+  const stFill=document.getElementById('st-fill'),stLabel=document.getElementById('st-label');
+  if(stFill)stFill.style.width=Math.round(state.stamina)+'%';
+  if(stLabel)stLabel.textContent=Math.round(state.stamina)+' / 100';
 
-const mini=document.getElementById('minimap'),ctx=mini?.getContext('2d');if(ctx){ctx.fillStyle='#26342f';ctx.fillRect(0,0,188,122);ctx.fillStyle='#405d48';for(let i=0;i<18;i++)ctx.fillRect(8+i*10,64+Math.sin(i)*18,6,6);for(const n of npcs){ctx.fillStyle='#91c9a1';ctx.fillRect(94+n.position.x*.35,61+n.position.z*.35,4,4)}for(const e of enemies){if(e.visible){ctx.fillStyle='#d07858';ctx.fillRect(94+e.position.x*.35,61+e.position.z*.35,3,3)}}ctx.fillStyle='#f2dfad';ctx.beginPath();ctx.arc(94+player.position.x*.35,61+player.position.z*.35,3,0,Math.PI*2);ctx.fill()}
-document.getElementById('coords').textContent='N '+(41+player.position.z/100).toFixed(2)+'° · E '+(12+player.position.x/100).toFixed(2)+'°';const region=inside?activeInterior?.building.name.toUpperCase():player.position.z<-55?'ROVINE DI VEL':player.position.z<5?'RIVAQUIETA':'FOSSA DELLE FELCI';document.getElementById('location').textContent=region;document.getElementById('region-label').textContent=region;if(!state.lampVisited&&!inside&&player.position.z<-55&&player.position.x<-45){state.lampVisited=true;state.sideLamp=true;state.rep.cacciatori+=2;state.gold+=35;gainXp(30,'Luci tra i salici');notify('MISSIONE COMPLETA · Luci tra i salici · +35 corone · +30 PE')}saveTimer-=dt;if(saveTimer<=0){saveTimer=8;try{saveGame()}catch(e){}}resize();renderer.render(scene,camera)}
+  const sunAngle=(state.clock/1440)*Math.PI*2-Math.PI/2,sunHeight=Math.sin(sunAngle),day=Math.max(.06,Math.min(1,(sunHeight+.28)/1.28));
+  sun.position.set(Math.cos(sunAngle)*120,sunHeight*120+25,60);
+  sun.intensity=inside?.25:.12+day*2.15;hemi.intensity=inside?.45:.18+day*.85;
+  const rainIntensity=.38+Math.sin(state.clock*.003)*.12;
+  scene.fog.density=inside?0.012:(day<.35?0.018:.009);
+  scene.fog.color.set(day<.35?0x111923:0x778a85);
+  sky.material.color.set(day<.35?0x101722:(day>.75?0x91a9aa:0x8c9c90));rain.visible=!inside;
+  const h=Math.floor(state.clock/60),minute=Math.floor(state.clock%60);
+  document.getElementById('daytime').textContent='GIORNO '+(state.day||1)+' · '+String(h).padStart(2,'0')+':'+String(minute).padStart(2,'0');
+  document.getElementById('weather').textContent=h>19||h<5?'NEBBIA NOTTURNA':rainIntensity>.4?'PIOGGIA LEGGERA':'NUVOLE BASSE';
+
+  const rp=rain.geometry.attributes.position.array;
+  for(let i=0;i<rainCount;i++){rp[i*3+1]-=dt*24;rp[i*3]-=dt*2;if(rp[i*3+1]<0){rp[i*3+1]=30;rp[i*3]=(Math.random()-.5)*90;rp[i*3+2]=(Math.random()-.5)*90}}
+  rain.geometry.attributes.position.needsUpdate=true;rain.position.copy(player.position);
+
+  // Rune pickups float and glow; lantern flickers until its quest is found.
+  for(const rune of runePickups){
+    if(!rune.visible)continue;
+    rune.rotation.y+=dt*.9;
+    rune.position.y=rune.userData.baseY+Math.sin(now*.0022+rune.userData.runeId)*.16;
+    rune.userData.ring.rotation.z+=dt*1.4;
+    rune.userData.light.intensity=1.8+Math.sin(now*.004+rune.userData.runeId)*.5;
+  }
+  if(lanternGroup){
+    lanternGroup.userData.lamp.rotation.y+=dt*1.2;
+    lanternGroup.userData.lamp.material.emissiveIntensity=state.sideLamp?.35:1.35+Math.sin(now*.004)*.45;
+    lanternGroup.userData.light.intensity=state.sideLamp?.6:2.8+Math.sin(now*.004)*.7;
+  }
+
+  // Spell effect meshes fade out and are disposed.
+  for(let i=spellFx.length-1;i>=0;i--){
+    const fx=spellFx[i],m=fx.mesh;fx.life-=dt;
+    if(m.isLight)m.intensity=Math.max(0,3.5*fx.life/.45);
+    else{m.scale.addScalar(dt*2.2);m.material.opacity=Math.max(0,fx.life/.65);m.rotation.z+=dt*4}
+    if(fx.life<=0){scene.remove(m);if(m.geometry)m.geometry.dispose();if(m.material)m.material.dispose();spellFx.splice(i,1)}
+  }
+
+  let danger=false;
+  for(const e of enemies){
+    if(!e.visible||inside)continue;
+    e.userData.phase+=dt*.5;
+    e.userData.attackCooldown=Math.max(0,(e.userData.attackCooldown||0)-timerDt);
+    const d=e.position.distanceTo(player.position);
+    const isAggro=e.userData.aggro===true;
+    if(isAggro&&d<22){
+      if(d>1.65){
+        const dir=player.position.clone().sub(e.position);dir.y=0;
+        if(dir.lengthSq()>0)dir.normalize();
+        e.position.addScaledVector(dir,dt*(e.userData.speed||3.1));
+        if(!inside)e.position.y=terrainHeight(e.position.x,e.position.z);
+        e.rotation.y=Math.atan2(dir.x,dir.z);
+        if(e.userData.archetype==='band'&&e.userData.joints){
+          const stride=Math.sin(e.userData.phase*8)*.5,ej=e.userData.joints;
+          ej.leftHip.rotation.x=stride;ej.rightHip.rotation.x=-stride;
+          ej.leftKnee.rotation.x=Math.max(0,-stride)*.65;ej.rightKnee.rotation.x=Math.max(0,stride)*.65;
+          ej.leftShoulder.rotation.x=-stride*.5;ej.rightShoulder.rotation.x=stride*.5;
+        }else if(e.userData.archetype==='animal'){
+          for(const leg of e.userData.legs||[])leg.rotation.x=Math.sin(e.userData.phase*8+(leg.position.z>0?0:Math.PI))*.22;
+        }else if(e.userData.archetype==='magical'){
+          for(let i=0;i<(e.userData.wings||[]).length;i++)e.userData.wings[i].rotation.z=Math.sin(e.userData.phase*10+i*Math.PI)*.36;
+        }
+      }
+      danger=true;
+      if(d<1.8&&e.userData.attackCooldown<=0){
+        state.hp=Math.max(0,state.hp-(e.userData.damage||7));e.userData.attackCooldown=1.05;updateHUD();
+        if(state.hp<=0)notify('Sei caduto · riposa al letto per recuperare');
+      }
+    }else{
+      if(e.userData.archetype==='animal'){
+        for(const leg of e.userData.legs||[])leg.rotation.x=Math.sin(e.userData.phase*2+(leg.position.z>0?0:Math.PI))*.08;
+      }else if(e.userData.archetype==='magical'){
+        e.position.y=(e.userData.baseY||0)+.45+Math.sin(e.userData.phase*2)*.35;
+        for(const wing of e.userData.wings||[])wing.rotation.z=Math.sin(e.userData.phase*5)*.22;
+      }else if(e.userData.archetype==='band'&&e.userData.joints){
+        const ej=e.userData.joints,damp=Math.min(1,dt*6);
+        ej.leftHip.rotation.x*=1-damp;ej.rightHip.rotation.x*=1-damp;ej.leftKnee.rotation.x*=1-damp;ej.rightKnee.rotation.x*=1-damp;
+        ej.leftShoulder.rotation.x+=(0-ej.leftShoulder.rotation.x)*damp;ej.rightShoulder.rotation.x+=(0-ej.rightShoulder.rotation.x)*damp;
+        e.position.x+=Math.sin(e.userData.phase)*dt*.08;
+      }
+    }
+  }
+  if(state.hp<=0){
+    state.hp=state.maxHp;state.stamina=100;player.position.set(0,terrainHeight(0,18),18);
+    notify('Ti risvegli a Rivaquieta · i custodi hanno placato le tue ferite');updateHUD();
+  }
+  document.getElementById('combat')?.classList.toggle('show',danger);
+  for(const n of npcs){
+    n.userData.phase+=dt;n.rotation.y=Math.sin(n.userData.phase*.4)*.3;
+    const nj=n.userData.joints;
+    if(nj){const sw=Math.sin(n.userData.phase*1.1);nj.leftShoulder.rotation.x=sw*.04;nj.rightShoulder.rotation.x=-sw*.04;nj.head.rotation.y=Math.sin(n.userData.phase*.6)*.10}
+  }
+
+  let target=new THREE.Vector3(player.position.x,inside?2.2:2.4,player.position.z),desired;
+  if(cameraMode===0){
+    desired=target.clone().add(new THREE.Vector3(0,1.5,0));
+    camera.position.lerp(desired,1-Math.pow(.0001,dt));
+    camera.lookAt(target.clone().add(new THREE.Vector3(Math.sin(player.rotation.y)*12,0,Math.cos(player.rotation.y)*12)));
+  }else if(cameraMode===1){
+    desired=new THREE.Vector3(player.position.x-6,6,player.position.z+9);
+    camera.position.lerp(desired,1-Math.pow(.001,dt));camera.lookAt(target);
+  }else{
+    desired=new THREE.Vector3(player.position.x-10,7,player.position.z+13);
+    camera.position.lerp(desired,1-Math.pow(.001,dt));camera.lookAt(target);
+  }
+
+  const mini=document.getElementById('minimap'),ctx=mini?.getContext('2d');
+  if(ctx){
+    ctx.fillStyle='#26342f';ctx.fillRect(0,0,188,122);
+    ctx.fillStyle='#405d48';for(let i=0;i<18;i++)ctx.fillRect(8+i*10,64+Math.sin(i)*18,6,6);
+    for(const n of npcs){ctx.fillStyle='#91c9a1';ctx.fillRect(94+n.position.x*.35,61+n.position.z*.35,4,4)}
+    for(const e of enemies){if(e.visible){ctx.fillStyle='#d07858';ctx.fillRect(94+e.position.x*.35,61+e.position.z*.35,3,3)}}
+    for(const r of runePickups){if(r.visible){ctx.fillStyle='#8fe4cf';ctx.fillRect(93+r.position.x*.35,60+r.position.z*.35,4,4)}}
+    if(lanternGroup&&!state.sideLamp){ctx.fillStyle='#ffd07b';ctx.fillRect(93+lanternGroup.position.x*.35,60+lanternGroup.position.z*.35,4,4)}
+    ctx.fillStyle='#f2dfad';ctx.beginPath();ctx.arc(94+player.position.x*.35,61+player.position.z*.35,3,0,Math.PI*2);ctx.fill();
+  }
+  document.getElementById('coords').textContent='N '+(41+player.position.z/100).toFixed(2)+'° · E '+(12+player.position.x/100).toFixed(2)+'°';
+  const region=inside?activeInterior?.building.name.toUpperCase():player.position.z<-55?'ROVINE DI VEL':player.position.z<5?'RIVAQUIETA':'FOSSA DELLE FELCI';
+  document.getElementById('location').textContent=region;document.getElementById('region-label').textContent=region;
+  if(!state.sideLamp&&!inside&&Math.hypot(player.position.x+58,player.position.z+62)<7.5)completeLampQuest();
+  updateNearbyPrompt();
+  saveTimer-=timerDt;
+  if(saveTimer<=0){saveTimer=8;saveGame(true)}
+  resize();renderer.render(scene,camera);
+}
+window.__VELARIA__={
+  state,player,enemies,npcs,runePickups,lantern:lanternGroup,guilds:GUILDS,joints:player.userData.joints,muscles:player.userData.muscles,
+  timeRate:GAME_MINUTES_PER_REAL_SECOND,realMinutesPerGameHour:60/GAME_MINUTES_PER_REAL_SECOND/60,
+  teleportTo(x,z){player.position.set(x,inside?0:terrainHeight(x,z),z)},
+  setTime(minutes){state.clock=((Number(minutes)||0)%1440+1440)%1440},
+  interact,attack,castSpell,joinGuild,save:()=>saveGame(true)
+};
 resize();requestAnimationFrame(animate);
 
 </script></body></html>
